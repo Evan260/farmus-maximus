@@ -3,7 +3,8 @@
 The interface wraps most of its text in tr("...") or TranslationServer.translate("..."). Other text sits in the
 scripts' own tables, such as the weather names or the market's buildings, and Godot translates it where a label or
 button shows it, so every string literal that reads like words is collected too; a row nobody sees costs nothing.
-Names and descriptions come from game/data/balance.json. Existing translations are kept, new strings are added with
+Names and descriptions come from game/data/balance.json, and the other games' pitches from game/data/more_games.json,
+whose game names stay as they are. Existing translations are kept, new strings are added with
 the English filled in, and rows for text the game no longer has are dropped.
 Usage: python tools/extract_strings.py
 """
@@ -93,6 +94,8 @@ def from_data():
     for lines in data.get("sayings", {}).values():
         found += lines
     found.append(data.get("tutorial_farewell", ""))
+    games = json.loads((ROOT / "data" / "more_games.json").read_text(encoding="utf-8"))
+    found += [g.get("pitch", "") for g in games.get("games", [])]
     return [f for f in found if f and f not in data.get("farm_names", [])]
 
 

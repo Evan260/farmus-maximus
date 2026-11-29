@@ -86,6 +86,11 @@ func send_to_play_games(id: String) -> void:
 	PhoneServices.unlock_achievement(String(Data.get_value("play_games.achievements." + id, "")))
 
 
+## Whether the game is connected to a running Steam client, which opens store pages in Steam itself.
+func steam_running() -> bool:
+	return _steam != null
+
+
 ## The full game's Steam app id, which the demo's wishlist buttons open; 0, which hides them, until Steamworks gives it.
 func full_game_app_id() -> int:
 	return int(Dev.get_arg("app-id", str(Data.get_value("demo.full_game_app_id", 0))))
@@ -93,7 +98,7 @@ func full_game_app_id() -> int:
 
 ## The full game's store page: in the Steam client when Steam is running, otherwise on the Steam website.
 func store_url() -> String:
-	return ("steam://store/%d" if _steam else "https://store.steampowered.com/app/%d/") % full_game_app_id()
+	return ("steam://store/%d" if steam_running() else "https://store.steampowered.com/app/%d/") % full_game_app_id()
 
 
 func open_store() -> void:

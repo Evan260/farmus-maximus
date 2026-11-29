@@ -1,10 +1,12 @@
 extends Control
 ## The title screen, laid over the live estate when the game opens: the game's name, and a small menu to carry on
-## with the last farm, start a new one and name it, pick another farm, change settings or quit.
+## with the last farm, start a new one and name it, pick another farm, change settings, see the studio's other games or
+## quit.
 
 signal closed
 
 const FarmsPanel := preload("res://scripts/ui/farms_panel.gd")
+const MoreGamesPanel := preload("res://scripts/ui/more_games_panel.gd")
 ## The game's logo drawn three screen pixels to each of its own.
 const SPLASH := preload("res://assets/splash/boot_splash.png")
 const SPLASH_PIXEL := 3
@@ -23,6 +25,9 @@ var _card: PanelContainer
 var _column: VBoxContainer
 var _logo: Logo
 var _farms: Node
+## The studio's other games on this copy's store; the menu offers them only when there are some.
+var more_games: Array = MoreGamesPanel.others()
+var _more: Node
 ## True while the menu asks for a new farm's name.
 var _naming := false
 ## True while the menu asks for Google Play's reviewer code.
@@ -78,6 +83,10 @@ func _ready() -> void:
 	add_child(_farms)
 	# The farm list takes the menu's place while it is open.
 	_farms.closed.connect(func(): _column.visible = true)
+	_more = MoreGamesPanel.new()
+	_more.games = more_games
+	add_child(_more)
+	_more.closed.connect(_on_more_games_closed)
 	_show_menu()
 	FullGame.changed.connect(_on_store_changed)
 	var version := Ui.label(self, "v" + str(ProjectSettings.get_setting("application/config/version", "")), true)
@@ -143,11 +152,15 @@ func _show_menu() -> void:
 		Ui.tip_on(fresh, "You already keep three farms. Delete one to start another.")
 	if Saves.any_farm():
 		Ui.button(_menu, tr("Farms"), _open_farms)
-	# A phone's short screen has no room for one more line, so there the unlock sits beside Settings.
+	# A phone's short screen has no room for one more line, so there More games and the unlock sit beside Settings.
 	var last: Container = _menu
-	if Windowing.phone and FullGame.locked():
+	if Windowing.phone and (FullGame.locked() or not more_games.is_empty()):
 		last = Ui.row(_menu)
 	Ui.button(last, tr("Settings"), func(): open_window.call("settings")).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if not more_games.is_empty():
+		var more := Ui.button(last, tr("More games"), _open_more_games)
+		more.name = "MoreGamesButton"
+		more.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var unlock := Ui.full_game_button(last)
 	if unlock:
 		unlock.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -185,6 +198,20 @@ func _new_farm() -> void:
 func _open_farms() -> void:
 	_column.visible = false
 	_farms.open()
+
+
+func _open_more_games() -> void:
+	_column.visible = false
+	_more.open()
+
+
+## The keyboard and the gamepad go back to the button that opened the list.
+func _on_more_games_closed() -> void:
+	_column.visible = true
+	var more := _menu.find_child("MoreGamesButton", true, false) as Button
+	if more and KeyNav.active():
+		more.focus_mode = Control.FOCUS_ALL
+		more.grab_focus()
 
 
 ## Asks for the new farm's name, offering a Roman one to start from, then starts the farm in that slot.
@@ -270,10 +297,14 @@ func _review_code() -> void:
 	field.grab_focus.call_deferred()
 
 
-## Escape or B steps back from the farm list, a farm's naming or the reviewer's code to the menu; true if there was a step.
+## Escape or B steps back from the farm list, the other games, a farm's naming or the reviewer's code to the menu; true
+## if there was a step.
 func go_back() -> bool:
 	if _farms.visible:
 		_farms.close()
+		return true
+	if _more.visible:
+		_more.close()
 		return true
 	if _naming or _reviewing:
 		_show_menu()

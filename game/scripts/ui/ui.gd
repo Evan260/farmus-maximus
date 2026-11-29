@@ -360,7 +360,7 @@ static func pad_focus(root: Control, was := {}) -> void:
 	var pick := usable[0]
 	# A window's close button comes first, but a reflex press of A should not shut the window it just opened.
 	for b in usable:
-		if b.text != "":
+		if b.text != "" or b.has_meta("card"):
 			pick = b
 			break
 	if not was.is_empty():
