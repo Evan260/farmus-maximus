@@ -400,3 +400,61 @@ func test_the_choice_of_pets_fits_a_phone_without_scrolling() -> void:
 	Windowing.phone_preview = was[1]
 	Windowing.safe_top_left = was[2]
 	Windowing.safe_bottom_right = was[3]
+
+
+func test_a_phones_own_gestures_press_nothing() -> void:
+	var was := [Windowing.phone, Windowing.phone_preview]
+	Windowing.phone = true
+	Windowing.phone_preview = true
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	root.add_child(layer)
+	var hits := [0]
+	var b := Button.new()
+	b.text = "Go"
+	b.position = Vector2(100, 100)
+	b.size = Vector2(80, 30)
+	b.pressed.connect(func() -> void: hits[0] += 1)
+	layer.add_child(b)
+	await process_frame
+	var at := b.get_global_transform_with_canvas() * (b.size * 0.5)
+	for i in 3:
+		_touch(i, at + Vector2(i * 20, 0), true)
+	for k in range(1, 5):
+		await process_frame
+		for i in 3:
+			_drag(i, at + Vector2(i * 20, k * 3))
+	for i in [2, 1, 0]:
+		_touch(i, at + Vector2(i * 20, 12), false)
+	await process_frame
+	check(hits[0] == 0, "three fingers swiping down for a screenshot press nothing")
+	_touch(0, at, true)
+	await process_frame
+	_touch(0, at, false, true)
+	await process_frame
+	check(hits[0] == 0, "nor does a touch the phone takes over for itself")
+	_touch(0, at, true)
+	await process_frame
+	_touch(0, at, false)
+	await process_frame
+	check(hits[0] == 1, "a quick tap still presses it")
+	layer.free()
+	Windowing.phone = was[0]
+	Windowing.phone_preview = was[1]
+
+
+## A finger touching down or lifting; `canceled` is the release Android sends when it takes a touch over for itself.
+func _touch(index: int, at: Vector2, down: bool, canceled := false) -> void:
+	var t := InputEventScreenTouch.new()
+	t.index = index
+	t.position = at
+	t.pressed = down
+	t.canceled = canceled
+	Input.parse_input_event(t)
+
+
+func _drag(index: int, at: Vector2) -> void:
+	var d := InputEventScreenDrag.new()
+	d.index = index
+	d.position = at
+	Input.parse_input_event(d)

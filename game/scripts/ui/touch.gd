@@ -22,3 +22,18 @@ static func back_step(something_open: bool, away_from_farm: bool, on_title: bool
 	if away_from_farm:
 		return "leave"
 	return "background" if on_title else "title"
+
+
+## The button `c` lies on, up to a few parents up, forgets its press, as disabling it for a moment makes it do, so lifting
+## the finger from it clicks nothing.
+static func cancel_press(c: Control) -> void:
+	var n: Node = c
+	for i in 4:
+		if n is BaseButton:
+			if not n.disabled:
+				n.disabled = true
+				n.disabled = false
+			return
+		if not n is Control:
+			return
+		n = n.get_parent()

@@ -277,6 +277,60 @@ func test_scene() -> void:
 	_check(hooks.map(func(s: Signal): return s.get_connections().size()) == hooked, "the farm's handlers on the game's signals go when the scene does")
 
 
+func test_a_phones_own_gestures_leave_the_farm_alone() -> void:
+	var game: Node = root.get_node("Game")
+	var windowing: Node = root.get_node("Windowing")
+	root.get_node("Saves").enabled = false
+	var was := [windowing.phone, windowing.phone_preview]
+	windowing.phone = true
+	windowing.phone_preview = true
+	game.new_game()
+	game.pets_chosen = true
+	game.day_time = 8.0
+	var main: Node2D = load("res://scenes/main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	await process_frame
+	var hud: CanvasLayer = main.hud
+	hud.close_windows()
+	hud._open(hud._journal)
+	await process_frame
+	# A spot on the farm beside the open window, where a tap closes it.
+	var beside: Rect2 = hud._journal.get_global_rect()
+	var at := Vector2(beside.position.x * 0.5, beside.get_center().y)
+	# Three fingers that land and lift before they move far enough to drag the farm would otherwise tap it.
+	for i in 3:
+		_finger(i, at + Vector2(0, i * 30), true)
+	await process_frame
+	for i in [2, 1, 0]:
+		_finger(i, at + Vector2(0, i * 30), false)
+	await process_frame
+	_check(hud._journal.visible, "three fingers at once leave the farm alone")
+	_finger(0, at, true)
+	await process_frame
+	_finger(0, at, false, true)
+	await process_frame
+	_check(hud._journal.visible, "and so does a touch the phone takes over for itself")
+	_finger(0, at, true)
+	await process_frame
+	_finger(0, at, false)
+	await process_frame
+	_check(not hud._journal.visible, "while a quick tap on the farm still closes the window")
+	main.queue_free()
+	await process_frame
+	windowing.phone = was[0]
+	windowing.phone_preview = was[1]
+
+
+func _finger(index: int, at: Vector2, down: bool, canceled := false) -> void:
+	var t := InputEventScreenTouch.new()
+	t.index = index
+	t.position = at
+	t.pressed = down
+	t.canceled = canceled
+	Input.parse_input_event(t)
+
+
 func test_a_phones_tools_fold_into_a_corner_button() -> void:
 	var game: Node = root.get_node("Game")
 	var windowing: Node = root.get_node("Windowing")

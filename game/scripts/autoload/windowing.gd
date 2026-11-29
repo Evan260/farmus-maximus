@@ -57,6 +57,10 @@ var phone_preview := phone and not OS.has_feature("mobile")
 ## and camera; zero on a computer.
 var safe_top_left := Vector2.ZERO
 var safe_bottom_right := Vector2.ZERO
+## The fingers on the screen by touch index, and whether they make a gesture of the phone's own, such as three fingers
+## swiping down for a screenshot, which presses nothing until every finger has lifted.
+var _fingers := {}
+var phone_gesture := false
 var _dragging := false
 var _drag_from := Vector2i.ZERO
 var _drag_start_x := 0
@@ -233,6 +237,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _in_phone_gesture(event):
+		get_viewport().set_input_as_handled()
+		return
 	if not strip:
 		return
 	# A borderless strip has no title bar, so dragging with the right mouse button slides it along the screen.
@@ -245,6 +252,37 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and _dragging:
 		offset_x = _drag_start_x + DisplayServer.mouse_get_position().x - _drag_from.x
 		_place_strip()
+
+
+## Whether `event` is the first finger's made-up mouse click within a gesture of the phone's own: three fingers at once,
+## or a touch Android takes over and cancels. The fingers' touches still reach the lists, which count fingers themselves.
+func _in_phone_gesture(event: InputEvent) -> bool:
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_fingers[event.index] = true
+		else:
+			_fingers.erase(event.index)
+		if (event.pressed and _fingers.size() >= 3) or event.is_canceled():
+			_let_go_of_press()
+			phone_gesture = true
+		if _fingers.is_empty():
+			phone_gesture = false
+		return false
+	if event is InputEventMouseButton and event.is_canceled():
+		_let_go_of_press()
+		return true
+	return phone_gesture and event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION
+
+
+## Whatever the first finger pressed lets go without being clicked: a button forgets its press, and the rest feel a
+## release far off the screen, too far from the press to count as a tap.
+func _let_go_of_press() -> void:
+	Touch.cancel_press(get_viewport().gui_get_hovered_control())
+	var away := InputEventMouseButton.new()
+	away.button_index = MOUSE_BUTTON_LEFT
+	away.pressed = false
+	away.position = Vector2(-10000, -10000)
+	Input.parse_input_event(away)
 
 
 ## Full screen belongs to the full window: the strip is always a plain window, so F11 there goes back to the full window.

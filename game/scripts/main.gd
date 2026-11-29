@@ -1163,7 +1163,7 @@ func _world_input(event: InputEvent) -> void:
 				_drag_start_cam = cam_x
 			else:
 				# A press that did not move far is a click; one that moved was a drag across the estate.
-				if _pressed and not _dragging and event.button_index == MOUSE_BUTTON_LEFT:
+				if _pressed and not _dragging and event.button_index == MOUSE_BUTTON_LEFT and event.position.distance_to(_drag_from) <= _drag_slop():
 					# A finger held still on something shows what it is, which a pointer shows by resting there.
 					if Windowing.phone and Tips.long_press and hud.info_showing():
 						pass
