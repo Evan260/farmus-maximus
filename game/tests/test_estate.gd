@@ -22,7 +22,36 @@ func test_building_and_resizing_write_no_warnings() -> void:
 	await process_frame
 
 
-func test_a_phone_shows_every_bed_of_a_zone_and_the_parked_cart_across_its_screen() -> void:
+func test_a_phones_home_beds_fill_the_field_from_its_left_edge() -> void:
+	var game: Node = root.get_node("Game")
+	root.get_node("Saves").enabled = false
+	game.new_game()
+	game.pets_chosen = true
+	game.intro_seen = true
+	var windowing: Node = root.get_node("Windowing")
+	var was: bool = windowing.phone
+	windowing.phone = true
+	var main: Node2D = load("res://scenes/main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	var near: Array = []
+	for v in main.plot_views:
+		if game.plots[v.index]["zone"] == "home" and v.position.x < 840.0:
+			near.append(v.position.x)
+	near.sort()
+	var widest := 0.0
+	for i in range(1, near.size()):
+		widest = maxf(widest, near[i] - near[i - 1])
+	check(near[0] <= main.HOME + 12.0, "the home farm's beds start at the field's left edge (%d)" % int(near[0]))
+	check(near[-1] >= 780.0 and widest <= 24.0, "and stand close together all the way to the walkway (%d to %d, gaps up to %d)" % [int(near[0]), int(near[-1]), int(widest)])
+	var left: float = main._zone_centre("home") - main._view_size().x / 2.0
+	check(left <= near[0] + 0.5, "and the home farm's view starts with them, not with bare soil (%d)" % int(left))
+	windowing.phone = was
+	main.queue_free()
+	await process_frame
+
+
+func test_a_phone_shows_every_bed_of_the_other_zones_in_three_rows_at_home() -> void:
 	var game: Node = root.get_node("Game")
 	root.get_node("Saves").enabled = false
 	game.new_game()
@@ -35,13 +64,11 @@ func test_a_phone_shows_every_bed_of_a_zone_and_the_parked_cart_across_its_scree
 	root.add_child(main)
 	await process_frame
 	windowing.phone = was
-	var home: Vector2 = main._beds_span("home")
-	# The cart's body is its first 38 pixels; its shafts and the donkey reach on past it.
-	var reach: float = main.CART_HOME_X + 38.0 - home.x
-	check(reach <= windowing.PHONE_WIDTH, "the home farm's beds and the parked cart fit across a phone (%d)" % int(reach))
 	for z in game.zones():
+		if z["id"] == "home":
+			continue
 		var beds: Vector2 = main._beds_span(z["id"])
-		check(beds.y - beds.x <= windowing.PHONE_WIDTH, "and so do the beds of the %s (%d)" % [z["id"], int(beds.y - beds.x)])
+		check(beds.y - beds.x <= windowing.PHONE_WIDTH, "the beds of the %s fit across a phone (%d)" % [z["id"], int(beds.y - beds.x)])
 	var rows := {}
 	for v in main.plot_views:
 		if game.plots[v.index]["zone"] == "home":

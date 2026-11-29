@@ -17,7 +17,8 @@ const MIN_WINDOW := Vector2i(640, 400)
 ## How many rows of the scene a phone shows: fewer than a computer's 270, so its crops are drawn about 40% larger on
 ## its small screen and the sky and hills take less of it.
 const PHONE_ROWS := 193
-## The narrowest stretch of the estate a phone or tablet shows: what a 20:9 phone shows, room for every bed of a zone.
+## The narrowest stretch of the estate a phone or tablet shows: what a 20:9 phone shows, room for every bed of a zone but
+## the home farm, whose field is a little wider.
 const PHONE_WIDTH := 432
 
 var strip := false

@@ -933,11 +933,13 @@ func _build_plots() -> void:
 ## A phone draws the estate larger, so there the home farm's beds stand in three rows and take less of its width.
 func _phone_home_spots(spots: Array) -> void:
 	var rows := [FRONT_ROW, FRONT_ROW - 11, FRONT_ROW - 22]
-	# Six columns up to the walkway hold the first seventeen beds and the one by it, front row first.
+	# The first seventeen beds and the one by the walkway stand six to a row across the whole field, front row first,
+	# each row a third of a gap along from the one in front, so a plant shows every few pixels across the field.
 	var near: Array = range(17) + [40]
+	var shift := [0, 36, 18]
 	for k in near.size():
 		var row := int(k / 6.0)
-		spots[near[k]] = Vector2(606 + (k % 6) * 34 + (17 if row == 1 else 0), rows[row])
+		spots[near[k]] = Vector2(HOME + 8 + (k % 6) * 55 + shift[row], rows[row])
 	var far := [Vector2(866, rows[0]), Vector2(900, rows[0]), Vector2(883, rows[1]), Vector2(917, rows[1]), Vector2(900, rows[2])]
 	for k in far.size():
 		spots[29 + k] = far[k]
@@ -1057,6 +1059,9 @@ func _zone_centre(zone_id: String) -> float:
 	if beds.x > beds.y:
 		return middle
 	var half := _view_size().x / 2.0
+	# Beds wider than the view, as the home farm's field is, are shown from their left edge and panned to for the rest.
+	if beds.y - beds.x > half * 2.0:
+		return beds.x + half
 	return clampf(middle, beds.y - half, beds.x + half)
 
 
