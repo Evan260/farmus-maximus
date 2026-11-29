@@ -2,7 +2,7 @@
 
 Prices are in CAD.
 
-What the Android version's native plugin has to offer for notifications and Google Play Games achievements. The game's side is built: `game/scripts/autoload/phone_services.gd` (`PhoneServices`) talks to a plugin singleton named `SlowSundayPhone` whenever `Engine.has_singleton("SlowSundayPhone")` finds one, and does nothing otherwise. A build without the plugin, and every computer, plays exactly as before.
+What the phone versions' native plugins have to offer for notifications and achievements. The game's side is built: `game/scripts/autoload/phone_services.gd` (`PhoneServices`) talks to a plugin singleton named `SlowSundayPhone` for notifications whenever `Engine.has_singleton("SlowSundayPhone")` finds one, and `game/scripts/phone_achievements.gd` (`PhoneAchievements`) sends achievements to Google Play Games through the same plugin and to Game Center through `SlowSundayGameCenter` on an iPhone. Each does nothing without its plugin, so a build without one, and every computer, plays exactly as before.
 
 ## The plugin
 
@@ -16,7 +16,7 @@ A Godot 4 Android plugin (version 2: an `.aar` whose `GodotPlugin` subclass retu
 | `request_notifications()` | Asks for `POST_NOTIFICATIONS` on Android 13 and later. Older phones allow notifications without asking. |
 | `open_notification_settings()` | Opens the phone's notification settings for the game (`Settings.ACTION_APP_NOTIFICATION_SETTINGS`). |
 | `unlock_achievement(id: String)` | Unlocks a Play Games achievement by its Play Console id. One asked for before sign-in has finished is kept and sent once it has. |
-| `sign_in()` | Signs the player in to Play Games if they are not already. The game calls it once at every start, so it must not ask a player again who has turned it down. |
+| `sign_in()` | Signs the player in to Play Games if they are not already. The game calls it once at every start (`PhoneAchievements.start()`, from `Awards`), so it must not ask a player again who has turned it down. |
 
 Building it:
 
@@ -46,6 +46,12 @@ Nothing is scheduled past `offline.max_hours` (12 hours), after which the farm s
 4. The Play Console gives each achievement an id such as `CgkI...`. Put each in `play_games.achievements` in `game/data/balance.json`, beside the game's own id. Blank ids are skipped, so they can be filled in as they come, and a test checks that every achievement has an entry.
 
 Achievements earned before then are sent the next time the game starts, as they are on Steam.
+
+## Game Center
+
+On an iPhone the achievements go to Game Center through a second plugin, a singleton named `SlowSundayGameCenter` with `sign_in()` and `unlock_achievement(id: String)`, being built on the Mac. Game Center knows each achievement by the game's own id, the same one Steam uses, so it needs no list of its own: create each achievement in App Store Connect with that id and the names in `docs/Steam-setup.md`. Until the plugin is in the iPhone build, nothing is sent there.
+
+`game/scripts/phone_achievements.gd` is the same file in all four games. Fishus, Mosaicus and Legionus Maximus now send their achievements to both services the same way, each with its own `play_games` list for the Play Console ids.
 
 ## The full game on Google Play
 

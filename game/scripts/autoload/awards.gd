@@ -1,11 +1,13 @@
 extends Node
-## The link to the store and the desktop: Steam achievements and rich presence when the game runs through Steam, Google
-## Play Games achievements on a phone, the demo's store page, and taskbar alerts.
+## The link to the store and the desktop: Steam achievements and rich presence when the game runs through Steam, the
+## phone's own achievements (Google Play Games or Game Center), the demo's store page, and taskbar alerts.
 
 ## How often, in seconds, the rich presence is looked at; Steam is only told when it has changed.
 const PRESENCE_EVERY := 2.0
 
 var _steam: Object = null
+## The phone's achievement services this build reaches, by singleton name; none on a computer.
+var phones := {}
 ## The rich presence keys last sent to Steam.
 var _presence := {}
 var _presence_wait := 0.0
@@ -20,6 +22,8 @@ func _ready() -> void:
 			_steam = steam
 		else:
 			print_verbose("Steam unavailable: ", started.get("verbal", ""))
+	phones = PhoneAchievements.found()
+	PhoneAchievements.start(phones)
 	Game.achievement_unlocked.connect(_on_achievement)
 	Game.cart_returned.connect(func(_c): alert())
 	Game.storage_full.connect(alert)
@@ -61,7 +65,7 @@ func update_presence() -> void:
 	_presence = now
 
 
-## Sends every achievement in the save to Steam and Google Play, so ones earned offline or before either was available still count.
+## Sends every achievement in the save to Steam and the phone's service, so ones earned offline or before either was available still count.
 func sync_achievements() -> void:
 	for id in Game.journal.achievements:
 		_unlock(String(id))
@@ -71,19 +75,20 @@ func _on_achievement(a: Dictionary) -> void:
 	_unlock(String(a["id"]))
 
 
-func _unlock(id: String) -> void:
+func _unlock(id: String, trial := Dev.no_save()) -> void:
 	# The demo and maxed farms, tests and other trial runs grant achievements freely, so none of theirs reach a store.
-	if Dev.no_save():
+	if trial:
 		return
 	if _steam:
 		_steam.call("setAchievement", id)
 		_steam.call("storeStats")
-	send_to_play_games(id)
+	send_to_phone(id)
 
 
-## Unlocks an achievement on Google Play Games, once the Play Console has given it an id in balance.json.
-func send_to_play_games(id: String) -> void:
-	PhoneServices.unlock_achievement(String(Data.get_value("play_games.achievements." + id, "")))
+## Unlocks an achievement on the phone's service: Game Center by the game's own id, and Play Games by its Play Console id
+## in balance.json once it has one.
+func send_to_phone(id: String) -> void:
+	PhoneAchievements.unlock(id, Data.get_value("play_games.achievements", {}), phones)
 
 
 ## Whether the game is connected to a running Steam client, which opens store pages in Steam itself.

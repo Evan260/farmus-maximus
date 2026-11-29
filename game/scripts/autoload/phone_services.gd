@@ -1,8 +1,8 @@
 extends Node
-## The link to a phone's own services through the native SlowSundayPhone plugin: notifications for the moments the farm
-## wants the player while the game is put away, none until the player taps Allow, and Google Play Games achievements.
-## Without the plugin, as on a computer or an iPhone, every call does nothing. docs/Phone-services.md lists what the
-## plugin offers.
+## The link to a phone's notifications through the native SlowSundayPhone plugin: the moments the farm wants the player
+## while the game is put away, none until the player taps Allow. Without the plugin, as on a computer or an iPhone, every
+## call does nothing. Achievements go through PhoneAchievements (Awards), which also signs in to Play Games once at
+## every start. docs/Phone-services.md lists what the plugin offers.
 
 const PhoneNotices := preload("res://scripts/game/phone_notices.gd")
 const SINGLETON := "SlowSundayPhone"
@@ -14,10 +14,14 @@ var _away := false
 
 func _ready() -> void:
 	if Engine.has_singleton(SINGLETON):
-		_phone = Engine.get_singleton(SINGLETON)
-		# Notices left from a game the phone closed while it was put away are out of date once it opens again.
-		cancel_all()
-		sign_in()
+		attach(Engine.get_singleton(SINGLETON))
+
+
+## Takes the plugin for notifications.
+func attach(phone: Object) -> void:
+	_phone = phone
+	# Notices left from a game the phone closed while it was put away are out of date once it opens again.
+	cancel_all()
 
 
 func _notification(what: int) -> void:
@@ -87,13 +91,3 @@ func open_notification_settings() -> void:
 	if _phone:
 		_phone.call("open_notification_settings")
 
-
-## Unlocks an achievement on Google Play Games by its Play Console id.
-func unlock_achievement(play_id: String) -> void:
-	if _phone and play_id != "":
-		_phone.call("unlock_achievement", play_id)
-
-
-func sign_in() -> void:
-	if _phone:
-		_phone.call("sign_in")

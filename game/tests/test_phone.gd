@@ -174,11 +174,12 @@ func test_the_phone_link_does_nothing_without_the_plugin() -> void:
 	phone.schedule("cart", 10.0, "The cart is home", "Back")
 	phone.cancel_all()
 	phone.open_notification_settings()
-	phone.unlock_achievement("CgkI")
-	phone.sign_in()
 	phone.put_away()
 	phone.came_back()
 	check(not phone._away, "and every call does nothing at all")
+	check(PhoneAchievements.found().is_empty() and Awards.phones.is_empty(), "nor is there a phone achievement service to send to")
+	PhoneAchievements.start()
+	PhoneAchievements.unlock("first_harvest", {"first_harvest": "CgkI"})
 
 
 func test_putting_the_game_away_schedules_what_the_farm_will_need() -> void:
@@ -243,27 +244,60 @@ func test_every_achievement_has_a_google_play_entry() -> void:
 	check(play.values().all(func(v): return v is String), "each id is text, blank until the Play Console gives it")
 
 
-func test_an_achievement_reaches_google_play_once_it_has_an_id() -> void:
-	var phone := _phone()
+func test_play_games_gets_its_own_id_and_game_center_the_games() -> void:
+	var play := FakePhone.new()
+	var center := FakePhone.new()
+	var both := {PhoneAchievements.PLAY_GAMES: play, PhoneAchievements.GAME_CENTER: center}
+	PhoneAchievements.unlock("first_harvest", {"first_harvest": "CgkIexample"}, both)
+	check(play.calls == [["unlock_achievement", "CgkIexample"]], "Play Games is sent the achievement's Play Console id")
+	check(center.calls == [["unlock_achievement", "first_harvest"]], "and Game Center the game's own id, the one Steam knows it by")
+	play.calls.clear()
+	center.calls.clear()
+	PhoneAchievements.unlock("first_harvest", {"first_harvest": ""}, both)
+	PhoneAchievements.unlock("harvest_100", {}, both)
+	check(play.calls.is_empty(), "an achievement without a Play id yet is skipped on Play Games")
+	check(center.calls.size() == 2, "but still reaches Game Center")
+
+
+func test_a_start_signs_in_to_each_phone_service_once() -> void:
+	var play := FakePhone.new()
+	var center := FakePhone.new()
+	PhoneAchievements.start({PhoneAchievements.PLAY_GAMES: play, PhoneAchievements.GAME_CENTER: center})
+	check(play.calls == [["sign_in"]] and center.calls == [["sign_in"]], "each service is signed in to once")
+	# The notifications take the same Play plugin at start, and must leave its sign-in to PhoneAchievements.
+	var notices: Node = load("res://scripts/autoload/phone_services.gd").new()
+	var phone := FakePhone.new()
+	notices.attach(phone)
+	PhoneAchievements.start({PhoneAchievements.PLAY_GAMES: phone})
+	check(phone.calls.count(["sign_in"]) == 1, "so Play Games is asked to sign in only once a start: %s" % str(phone.calls))
+	notices.free()
+
+
+func test_an_achievement_reaches_the_phones_service() -> void:
 	var data: Node = root.get_node("Data")
-	var play: Dictionary = data.data.get("play_games", {}).get("achievements", {})
-	if phone == null or not play.has("first_harvest") or not Awards.has_method("send_to_play_games"):
-		check(false, "Awards sends achievements to Google Play through PhoneServices")
+	var play_ids: Dictionary = data.data.get("play_games", {}).get("achievements", {})
+	if not play_ids.has("first_harvest"):
+		check(false, "first_harvest has a Play Games entry")
 		return
-	var fake := FakePhone.new()
-	phone._phone = fake
-	var was: String = play["first_harvest"]
-	play["first_harvest"] = ""
+	var play := FakePhone.new()
+	var center := FakePhone.new()
+	var had: Dictionary = Awards.phones
+	Awards.phones = {PhoneAchievements.PLAY_GAMES: play, PhoneAchievements.GAME_CENTER: center}
+	var was: String = play_ids["first_harvest"]
+	play_ids["first_harvest"] = "CgkIexample"
 	data._found = {}
-	Awards.send_to_play_games("first_harvest")
-	check(fake.calls.is_empty(), "an achievement without a Google Play id yet is skipped")
-	play["first_harvest"] = "CgkIexample"
+	Awards._unlock("first_harvest")
+	check(play.calls.is_empty() and center.calls.is_empty(), "a trial run such as the tests sends nothing")
+	# Steam stays out of it, since a developer's machine may have it running.
+	var steam: Object = Awards._steam
+	Awards._steam = null
+	Awards._unlock("first_harvest", false)
+	Awards._steam = steam
+	check(play.calls == [["unlock_achievement", "CgkIexample"]] and center.calls == [["unlock_achievement", "first_harvest"]],
+		"an earned achievement reaches Play Games by its balance.json id and Game Center by its own")
+	play_ids["first_harvest"] = was
 	data._found = {}
-	Awards.send_to_play_games("first_harvest")
-	check(fake.calls == [["unlock_achievement", "CgkIexample"]], "one with an id is unlocked by that id")
-	play["first_harvest"] = was
-	data._found = {}
-	phone._phone = null
+	Awards.phones = had
 
 
 func test_phones_get_a_notifications_tab() -> void:
