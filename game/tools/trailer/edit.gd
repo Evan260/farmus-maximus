@@ -61,6 +61,20 @@ const PLAY_STORE := [
 	{"shot": "night", "from": 1.5, "beats": 3},
 	{"end": "endcard", "from": 1.0, "beats": 6},
 ]
+## The App Store listing's preview: the Google Play video shortened to Apple's half minute, the same shots in the same
+## order with two dropped and the rest a beat shorter. Its 34 beats start 53.1 into the music so it still ends with it.
+const APP_STORE := [
+	{"shot": "estate", "from": 1.2, "beats": 3, "amb": "day"},
+	{"shot": "rebuild", "from": 1.0, "beats": 3, "caption": "Uncle Marcus has left you\nhis farm.", "caption_at": 0.3},
+	{"shot": "rebuild", "from": 6.142, "beats": 4, "caption": "Make it the finest estate\nin the hills.", "caption_at": 0.1},
+	{"shot": "plant", "from": 1.5, "beats": 3},
+	{"shot": "market_ui", "from": 0.9, "beats": 3},
+	{"shot": "bakery_ui", "from": 1.7, "beats": 3},
+	{"shot": "vineyard", "from": 1.5, "beats": 3},
+	{"shot": "timelapse", "from": 1.5, "beats": 3, "caption": "Your helpers work while you rest.", "mute": true},
+	{"shot": "night", "from": 1.5, "beats": 3, "amb": "night"},
+	{"end": "endcard", "from": 1.0, "beats": 6},
+]
 ## The short cut for phones: no cards, a caption from the first frame, and quicker cuts.
 const SHORT := [
 	{"shot": "ruin", "from": 1.0, "beats": 4, "caption": "POV: your uncle
@@ -143,6 +157,7 @@ const ONE_DAY := [
 const CUTS := {
 	"trailer": {"edit": TRAILER, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 16, "caption_y": 20, "logo_y": 30, "scroll_y": 134, "music_from": 0.0},
 	"play_store": {"edit": PLAY_STORE, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 16, "caption_y": 20, "logo_y": 30, "scroll_y": 134, "music_from": 41.1, "line": "Restore a Roman farm"},
+	"app_store": {"edit": APP_STORE, "size": Vector2i(1920, 888), "pixel": 4, "caption_size": 16, "caption_y": 20, "logo_y": 30, "scroll_y": 134, "music_from": 53.1, "line": "Restore a Roman farm"},
 	"ruin_to_life": {"edit": SHORT, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 24, "caption_y": 100, "logo_y": 150, "scroll_y": 262, "music_from": 41.1},
 	"day_1_vs_day_120": {"edit": TRANSFORM, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 24, "caption_y": 100, "logo_y": 150, "scroll_y": 262, "music_from": 41.1},
 	"pet_the_dog": {"edit": PETS, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 24, "caption_y": 100, "logo_y": 150, "scroll_y": 262, "music_from": 0.0},
