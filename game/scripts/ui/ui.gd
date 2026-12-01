@@ -53,10 +53,13 @@ static func unlock_button(parent: Node) -> Button:
 	if not FullGame.locked():
 		return null
 	var text := TranslationServer.translate("Unlock the full game")
-	if FullGame.price() != "":
+	if FullGame.buying():
+		text = TranslationServer.translate("Buying...")
+	elif FullGame.price() != "":
 		text = TranslationServer.translate("Unlock the full game: %s") % FullGame.price()
 	var b := button(parent, text, func(): FullGame.buy())
 	b.name = "UnlockButton"
+	b.disabled = FullGame.buying()
 	return b
 
 
