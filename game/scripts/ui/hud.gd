@@ -526,8 +526,9 @@ func news(text: String) -> void:
 	toast(text, false, true)
 
 
+## Uncle Marcus counts as covered: his advice is being read, and news slid in over it talks across the tutorial.
 func _covered() -> bool:
-	return _any_window() or not _open_cards().is_empty()
+	return _any_window() or not _open_cards().is_empty() or _uncle.visible
 
 
 ## Shows the next waiting message once the last has gone: an answer to the player at once, news once nothing is open.
