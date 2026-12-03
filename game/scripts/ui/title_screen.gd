@@ -228,7 +228,9 @@ func _name_farm(n: int) -> void:
 	field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	r.add_child(field)
 	Ui.button(r, tr("Another"), func(): field.text = _suggestion())
-	field.grab_focus.call_deferred()
+	# A phone's keyboard would cover Begin and Back, and the name has a suggestion, so it waits to be tapped.
+	if not Windowing.phone:
+		field.grab_focus.call_deferred()
 	var start := func():
 		var chosen := field.text.strip_edges()
 		Saves.create(n, chosen if chosen != "" else _suggestion())
