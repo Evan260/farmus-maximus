@@ -224,7 +224,9 @@ func test_the_boot_splash_is_the_crisp_loading_screen() -> void:
 	var rect: ColorRect = cover.get_child(0)
 	check(rect.color == ProjectSettings.get_setting("application/boot_splash/bg_color"), "the first frame is the splash's colour")
 	var picture: TextureRect = rect.get_child(0)
-	check(picture.texture.resource_path == path, "with the loading screen on it")
+	# Godot's splash has the empty bar baked in; the cover carries on from the boot screen's picture, which draws its own.
+	check(picture.texture == load("res://scripts/boot.gd").PICTURE, "with the loading screen on it")
+	check(rect.get_child(1).progress == 1.0, "and the bar still full, as the boot screen left it")
 	check(picture.get_rect().grow(0.01).encloses(Rect2(Vector2.ZERO, rect.size)), "covering the whole window")
 	cover.free()
 

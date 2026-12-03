@@ -3,6 +3,7 @@ extends CanvasLayer
 ## jumps from the loading screen straight to the live estate.
 
 const PICTURE := preload("res://assets/splash/loading_screen.png")
+const LoadBar := preload("res://scripts/ui/load_bar.gd")
 const HOLD := 0.2
 const FADE := 0.6
 
@@ -28,6 +29,11 @@ func _ready() -> void:
 		picture.position = (cover.size - picture.size) / 2.0
 	cover.resized.connect(place)
 	place.call()
+	# The bar was full when the loading screen handed over, so it stays full here rather than blinking away.
+	var bar := LoadBar.new()
+	bar.picture_size = PICTURE.get_size()
+	bar.progress = 1.0
+	cover.add_child(bar)
 	var fade := create_tween()
 	fade.tween_interval(HOLD)
 	fade.tween_property(cover, "modulate:a", 0.0, FADE)
