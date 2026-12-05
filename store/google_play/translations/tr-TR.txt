@@ -1,0 +1,49 @@
+FARMUS MAXIMUS: GOOGLE PLAY LISTING TEXT, TURKISH, tr-TR
+
+For Play Console > Grow users > Store presence > Main store listing > Manage translations. Translated from
+../listing.txt. Each count is the number of characters Play counts for that field, line breaks included,
+against the field's limit.
+
+
+APP NAME (29 of 30 characters)
+
+Farmus Maximus: Şirin Çiftlik
+
+
+SHORT DESCRIPTION (79 of 80 characters)
+
+Yıkık bir Roma çiftliğini büyük malikaneye çevir. Reklamsız, huzurlu idle oyun.
+
+
+FULL DESCRIPTION (3,144 of 4,000 characters)
+
+Amcan sana çiftliğini bıraktı. Ama çiftlik, güzel günlerini çoktan geride bırakmış.
+
+Farmus Maximus, tepelerdeki bir Roma kır malikanesinde geçen huzurlu, yarı idle bir çiftlik oyunu. Lavanta ve buğday tarlaları ek, harabe atölyeleri yeniden canlandır ve eski çiftlik evini aşama aşama vadinin en görkemli villasına dönüştür. İster bir dakika oyna ister bütün bir akşam: çiftlik her durumda büyümeye devam eder.
+
+Ücretsiz başla, tek satın alımla oyunun tamamı
+Farmus Maximus'u ücretsiz indir; çiftlik evini ilk üç aşamasında restore ederken ana tarlaları ve zeytinliği işle. Hazır olduğunda tek bir satın alım tüm malikanenin kilidini açar: atölye avlusu, bağ yamacı, otlak ve villanın son dört aşaması. Çiftliğin kaldığı yerden devam eder. Hiçbir zaman reklam yok, satılan başka hiçbir şey de yok.
+
+Harabeden büyük malikaneye
+Çiftlik evi yıkılmak üzere olan bir harabe olarak başlar. Onu yedi aşamada restore et: sade bir çiftlik evinden revaklı villaya, peristil bahçeli villaya, hamam kanadına ve sonunda büyük malikaneye. Her adım gördüğün manzarayı değiştirir.
+
+Yetiştir, üret, sat
+• Buğday, zeytin, otlar ve üzümün yanı sıra, nadir beyaz lavanta da dahil dört çeşit lavanta yetiştir.
+• On atölyeyi ve bir ev sunağını restore et: lavanta kurut, değirmende un öğüt, ekmek pişir, arı besle, zeytinyağı ve şarap sık, şarabı mahzende dinlendir, kokulu yağlar yap, mandıra için tavuk ve keçi besle.
+• Mallar üç kalitede çıkar ve en iyileri en yüksek fiyatı bulur.
+• Arabanı pazar kasabasına gönder, ilan panosundaki müdavimlerin isteklerini karşıla ve satışlarını Floralia, Vinalia, Cerealia ve Saturnalia festivallerine göre ayarla.
+
+Yardımcılar işleri yürütür
+Her birinin bir adı ve söyleyecek bir sözü olan yedi yardımcı tut: bir çiftlik işçisi, bir değirmenci, bir arıcı, bir presçi, bir parfümcü, bir seyis ve bir tüccar. Hasadı toplamalarını, unu ekmek fırınına taşımalarını, arabayı yüklemelerini ve akşam olunca kendi kapılarından evlerine girmelerini izle. Oyunu kapatsan da malikane on iki saate kadar işlemeye devam eder. İstersen araba döndüğünde, depo dolduğunda ya da inşaatçılar işi bitirdiğinde sana haber verir.
+
+Dokunmatik ekran için tasarlandı
+Tohum ekmek, inşa etmek ve arabayı göndermek için dokun; günlükte ve pazarın listelerinde parmağınla kaydır. Her düğme parmak ucuna göre boyutlandırıldı ve telefonun kamerasından ve yuvarlak köşelerinden uzak tutuldu; telefonda da tablette de.
+
+Küçük mutluluklar
+• Birçok cins arasından seçip ad vereceğin ve okşayacağın bir köpek ve bir kedi. Köpek bazen eski sikkeler, trüf ya da nadir bir tohum çıkarır.
+• Çiftlik evini döşe, akşamlarını ocak başında geçir.
+• Ceres, Bacchus, Minerva, Pomona, Merkür ve Lares'in kutsamaları için ev sunağına adak bırak.
+• Mevsimler, yağmur ve sis, geceleri lavantaların üzerinde ateşböcekleri, çatıdaki leylek, nadir bir ibibik, geçip giden bir tilki ve birkaç şanslı gecede kuzey ışıkları.
+• Keşfettiğin her şeyin yazıldığı bir günlük, 46 başarı, ayrı ayrı yönetebileceğin üç çiftlik ve 14 dilde oynama imkânı.
+
+Hiçbir şey ölmez, hiçbir şey bozulmaz, kaygılandıran sayaçlar da yoktur. Sadece yeniden hayat vereceğin, Roma'nın sessiz bir köşesi.

@@ -1,0 +1,49 @@
+FARMUS MAXIMUS: GOOGLE PLAY LISTING TEXT, GERMAN, de-DE
+
+For Play Console > Grow users > Store presence > Main store listing > Manage translations. Translated from
+../listing.txt. Each count is the number of characters Play counts for that field, line breaks included,
+against the field's limit.
+
+
+APP NAME (26 of 30 characters)
+
+Farmus Maximus: Farm-Idyll
+
+
+SHORT DESCRIPTION (80 of 80 characters)
+
+Von der Hofruine zur römischen Prachtvilla: gemütliches Idle-Spiel ohne Werbung.
+
+
+FULL DESCRIPTION (3,468 of 4,000 characters)
+
+Dein Onkel hat dir seinen Hof vererbt. Er hat schon bessere Tage gesehen.
+
+Farmus Maximus ist ein gemütliches Semi-Idle-Farmspiel auf einem römischen Landgut in den Hügeln. Pflanze Felder voller Lavendel und Weizen, erwecke verfallene Werkstätten zu neuem Leben und restauriere das alte Bauernhaus Stufe für Stufe zur prächtigsten Villa im Tal. Spiel eine Minute oder einen ganzen Abend: Der Hof wächst so oder so weiter.
+
+Kostenlos starten, ein Kauf für das ganze Spiel
+Lade Farmus Maximus kostenlos herunter, bewirtschafte die Felder am Hof und den Olivenhain während du das Bauernhaus über die ersten drei Stufen restaurierst. Wenn du so weit bist, schaltet ein einziger Kauf das gesamte Anwesen frei: den Werkstatthof, den Weinberghang, die Weide und die letzten vier Stufen der Villa. Dein Hof läuft nahtlos weiter. Niemals Werbung und sonst nichts zu kaufen.
+
+Von der Ruine zum prächtigen Anwesen
+Anfangs ist das Bauernhaus eine bröckelnde Ruine. Restauriere es in sieben Stufen, vom einfachen Bauernhaus zur Villa mit Portikus, Peristylgarten und Badehausflügel und schließlich zum prächtigen Anwesen. Jeder Schritt verändert, was du siehst.
+
+Anbauen, herstellen, verkaufen
+• Baue vier Lavendelsorten an, darunter einen seltenen weißen, dazu Weizen, Oliven, Kräuter und Trauben.
+• Restauriere zehn Werkstätten und das Lararium der Hausgötter: Trockne Lavendel, mahle Mehl in der Mühle, backe Brot, halte Bienen, presse Olivenöl und Wein, lass Wein im Keller reifen, stelle Duftöle her und halte Hennen und Ziegen für die Molkerei.
+• Waren gibt es in drei Qualitäten, und die erlesensten erzielen die besten Preise.
+• Schick deinen Wagen in die Marktstadt, erfülle die Aufträge der Stammkunden am Anschlagbrett und plane deine Verkäufe rund um die Feste Floralia, Vinalia, Cerealia und Saturnalia.
+
+Helfer halten alles am Laufen
+Stell sieben Helfer ein, jeder mit eigenem Namen und etwas zu erzählen: einen Landarbeiter, eine Müllerin, einen Imker, einen Kelterer, eine Parfümeurin, eine Stallmagd und einen Händler. Sieh zu, wie sie ernten, Mehl zur Bäckerei tragen, den Wagen beladen und bei Einbruch der Nacht durch ihre eigene Haustür heimgehen. Leg das Spiel weg, und das Anwesen läuft bis zu zwölf Stunden weiter. Auf Wunsch erinnert es dich, wenn der Wagen zurück ist, das Lagerhaus voll ist oder die Bauarbeiter fertig sind.
+
+Für Touchscreens gemacht
+Tippe, um zu pflanzen, zu bauen und den Wagen loszuschicken, und wische mit dem Finger durch das Tagebuch und die Listen des Marktes. Jede Schaltfläche ist groß genug für eine Fingerspitze und liegt abseits der Kamera und der abgerundeten Ecken deines Handys, auf Handy und Tablet gleichermaßen.
+
+Kleine Freuden
+• Ein Hund und eine Katze zum Aussuchen, Benennen und Streicheln, in mehreren Rassen. Der Hund gräbt manchmal alte Münzen, Trüffel oder einen seltenen Samen aus.
+• Richte das Bauernhaus ein und verbringe die Abende am Feuer.
+• Bringe im Lararium Opfergaben dar und erhalte den Segen von Ceres, Bacchus, Minerva, Pomona, Merkur und den Laren.
+• Jahreszeiten, Regen und Nebel, Glühwürmchen nachts über dem Lavendel, der Storch auf dem Dach, ein seltener Wiedehopf, ein vorbeistreifender Fuchs und in einigen glücklichen Nächten das Nordlicht.
+• Ein Tagebuch mit allem, was du entdeckst, 46 Erfolge, drei Höfe zum Bewirtschaften und spielbar in 14 Sprachen.
+
+Nichts stirbt, nichts verdirbt, und keine Timer setzen dich unter Druck. Nur ein stiller Winkel Roms, den du wieder zum Leben erweckst.

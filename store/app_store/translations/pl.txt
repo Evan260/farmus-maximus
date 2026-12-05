@@ -1,0 +1,60 @@
+FARMUS MAXIMUS: APP STORE LISTING TEXT, POLISH, pl
+
+For App Store Connect > Apps > Farmus Maximus, this language's localization. The name and subtitle are
+under App Information, and the promotional text, description and keywords on the version being prepared.
+Translated from ../listing.txt, with the same changes from the Google Play text. Each count is the number
+of characters Apple counts for that field, line breaks included, against the field's limit.
+
+
+NAME (29 of 30 characters)
+
+Farmus Maximus: Sielska farma
+
+
+SUBTITLE (29 of 30 characters)
+
+Rzymski majątek w trybie idle
+
+
+PROMOTIONAL TEXT (162 of 170 characters)
+
+Wujek zostawił ci farmę. Uprawiaj lawendę, zatrudniaj pomocników i zmień zrujnowany dom w najwspanialszą willę w dolinie. Za darmo na start, nigdy żadnych reklam.
+
+
+DESCRIPTION (2,868 of 4,000 characters)
+
+Wujek zostawił ci swoją farmę. Widziała już lepsze dni.
+
+Farmus Maximus to przytulna gra rolnicza w stylu semi-idle, osadzona w rzymskiej posiadłości wśród wzgórz. Sadź pola lawendy i pszenicy, przywracaj do życia zrujnowane warsztaty i etap po etapie odnawiaj stary dom, aż stanie się najwspanialszą willą w dolinie. Graj minutę albo cały wieczór: farma i tak rośnie dalej.
+
+Za darmo na start, jeden zakup za całą grę
+Pobierz Farmus Maximus za darmo, uprawiaj pola przy domu i gaj oliwny, odnawiając dom przez pierwsze trzy etapy. Gdy zechcesz, jeden zakup odblokuje całą posiadłość: plac warsztatów, zbocze winnicy, pastwisko i cztery ostatnie etapy willi. Grasz dalej na tej samej farmie. Żadnych reklam, nigdy, i nic więcej na sprzedaż.
+
+Od ruiny do wielkiej posiadłości
+Na początku dom to rozpadająca się ruina. Odnów go w siedmiu etapach: od prostego domu, przez willę z portykiem, ogrodem w perystylu i skrzydłem łaźni, aż po wielką posiadłość. Każdy krok zmienia to, co widzisz.
+
+Uprawiaj, wytwarzaj, sprzedawaj
+• Uprawiaj cztery odmiany lawendy, w tym rzadką białą, a do tego pszenicę, oliwki, zioła i winogrona.
+• Odnów dziesięć warsztatów i lararium, domową kapliczkę: susz lawendę, miel mąkę w młynie, piecz chleb, hoduj pszczoły, tłocz oliwę i wino, leżakuj wino w piwnicy, rób olejki zapachowe i trzymaj kury i kozy dla mleczarni.
+• Towary mają trzy poziomy jakości, a najlepsze osiągają najwyższe ceny.
+• Wysyłaj wóz do miasteczka targowego, realizuj zamówienia stałych klientów z tablicy ogłoszeń i planuj sprzedaż pod święta Floralia, Vinalia, Cerealia i Saturnalia.
+
+Pomocnicy dbają o wszystko
+Zatrudnij siedmiu pomocników, każdego z własnym imieniem i czymś do powiedzenia: parobka, młynarkę, pszczelarza, tłoczarza, perfumiarkę, stajenną i handlarza. Patrz, jak zbierają plony, noszą mąkę do piekarni, ładują wóz, a o zmroku wracają do siebie przez własne drzwi. Odłóż grę, a posiadłość będzie pracować dalej nawet do dwunastu godzin.
+
+Z myślą o dotyku
+Stuknij, by sadzić, budować i wysyłać wóz, a dziennik i listy na targu przewijaj palcem. Każdy przycisk jest dopasowany do opuszka palca i leży z dala od aparatu i zaokrąglonych rogów ekranu, zarówno na iPhonie, jak i na iPadzie.
+
+Małe radości
+• Pies i kot do wybrania, nazwania i głaskania, w kilku rasach. Pies czasem wykopuje stare monety, trufle albo rzadkie nasiono.
+• Urządź dom i spędzaj wieczory przy ogniu.
+• Składaj ofiary w lararium, by zyskać błogosławieństwo Ceres, Bachusa, Minerwy, Pomony, Merkurego i Larów.
+• Pory roku, deszcz i mgła, świetliki nocą nad lawendą, bocian na dachu, rzadki dudek, przemykający lis, a w kilka szczęśliwych nocy zorza polarna.
+• Dziennik wszystkiego, co odkryjesz, 46 osiągnięć, trzy farmy do prowadzenia i gra w 14 językach.
+
+Nic nie umiera, nic się nie psuje i nie ma stresujących odliczań. Tylko spokojny zakątek Rzymu, który przywrócisz do życia.
+
+
+KEYWORDS (97 of 100 characters)
+
+gospodarstwo,rolnictwo,lawenda,willa,rzym,starożytny,żniwa,winnica,relaks,offline,symulator,pixel

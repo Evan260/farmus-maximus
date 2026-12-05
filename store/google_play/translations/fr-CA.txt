@@ -1,0 +1,49 @@
+FARMUS MAXIMUS: GOOGLE PLAY LISTING TEXT, FRENCH (CANADA), fr-CA
+
+For Play Console > Grow users > Store presence > Main store listing > Manage translations. Translated from
+../listing.txt. Each count is the number of characters Play counts for that field, line breaks included,
+against the field's limit.
+
+
+APP NAME (27 of 30 characters)
+
+Farmus Maximus : Ferme cosy
+
+
+SHORT DESCRIPTION (79 of 80 characters)
+
+Fais d’une ferme romaine en ruine un grand domaine. Un jeu idle cosy, sans pub.
+
+
+FULL DESCRIPTION (3,435 of 4,000 characters)
+
+Ton oncle t’a laissé sa ferme. Elle a connu des jours meilleurs.
+
+Farmus Maximus est un jeu de ferme cosy et semi-idle, sur un domaine romain niché dans les collines. Plante des champs de lavande et de blé, redonne vie aux ateliers en ruine et restaure la vieille ferme, étape par étape, jusqu’à en faire la plus belle villa de la vallée. Joue une minute ou toute une soirée : la ferme continue de grandir dans tous les cas.
+
+Gratuit pour commencer, un seul achat pour tout le jeu
+Télécharge Farmus Maximus gratuitement et cultive les champs de la ferme et l’oliveraie, tout en restaurant la ferme sur ses trois premières étapes. Le moment venu, un seul achat débloque tout le domaine : la cour des ateliers, le coteau des vignes, le pâturage et les quatre dernières étapes de la villa. Ta ferme continue là où tu en es. Aucune pub, jamais, et rien d’autre à acheter.
+
+De la ruine au grand domaine
+Au départ, la ferme n’est qu’une ruine délabrée. Restaure-la en sept étapes, d’une simple ferme à une villa dotée d’un portique, d’un jardin à péristyle et d’une aile des thermes, jusqu’au grand domaine. Chaque étape change ce que tu vois.
+
+Cultive, fabrique et vends
+• Cultive quatre sortes de lavande, dont une rare lavande blanche, ainsi que du blé, des olives, des herbes et du raisin.
+• Restaure dix ateliers et le laraire de la maison : fais sécher la lavande, mouds la farine au moulin, cuis le pain, installe des ruches, presse l’huile d’olive et le vin, fais vieillir le vin à la cave, prépare des huiles parfumées, et élève poules et chèvres pour la laiterie.
+• Les produits existent en trois qualités, et les meilleurs se vendent au prix fort.
+• Envoie ta charrette à la ville du marché, honore les commandes des habitués au tableau d’affichage, et cale tes ventes sur les fêtes : Floralies, Vinalia, Cerealia et Saturnales.
+
+Tes aides font tourner le domaine
+Embauche sept aides, chacun avec son nom et son mot à dire : un ouvrier agricole, une meunière, un apiculteur, un pressureur, une parfumeuse, une palefrenière et un marchand. Regarde-les faire la récolte, porter la farine au four à pain et charger la charrette, puis rentrer chez eux par leur propre porte à la tombée de la nuit. Quitte le jeu : le domaine continue de tourner jusqu’à douze heures. Si tu le souhaites, il peut te prévenir quand la charrette est rentrée, quand l’entrepôt est plein ou quand les ouvriers ont terminé.
+
+Pensé pour le tactile
+Appuie pour planter, construire et envoyer la charrette, et fais défiler du doigt le journal et les listes du marché. Chaque bouton est à la taille du doigt et se tient à l’écart de la caméra et des coins arrondis de ton téléphone, sur téléphone comme sur tablette.
+
+Petits bonheurs
+• Un chien et un chat à choisir, nommer et caresser, en plusieurs races. Le chien déterre parfois de vieilles pièces, des truffes ou une graine rare.
+• Meuble la ferme et passe tes soirées au coin du feu.
+• Dépose des offrandes au laraire pour recevoir les bénédictions de Cérès, Bacchus, Minerve, Pomona, Mercure et des Lares.
+• Les saisons, la pluie et la brume, les lucioles sur la lavande la nuit, la cigogne sur le toit, une huppe rare, un renard de passage et, certaines nuits de chance, des aurores boréales.
+• Un journal de tout ce que tu découvres, 46 succès, trois fermes à gérer, et 14 langues au choix.
+
+Rien ne meurt, rien ne se gâte, et aucun minuteur à redouter. Juste un coin tranquille de Rome à faire revivre.

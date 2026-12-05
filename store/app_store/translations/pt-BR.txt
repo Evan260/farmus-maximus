@@ -1,0 +1,60 @@
+FARMUS MAXIMUS: APP STORE LISTING TEXT, PORTUGUESE (BRAZIL), pt-BR
+
+For App Store Connect > Apps > Farmus Maximus, this language's localization. The name and subtitle are
+under App Information, and the promotional text, description and keywords on the version being prepared.
+Translated from ../listing.txt, with the same changes from the Google Play text. Each count is the number
+of characters Apple counts for that field, line breaks included, against the field's limit.
+
+
+NAME (26 of 30 characters)
+
+Farmus Maximus: Fazendinha
+
+
+SUBTITLE (27 of 30 characters)
+
+Fazenda idle na Roma Antiga
+
+
+PROMOTIONAL TEXT (168 of 170 characters)
+
+Seu tio deixou a fazenda para você. Cultive lavanda, contrate ajudantes e faça de uma casa em ruínas a villa mais grandiosa do vale. Grátis para começar e sem anúncios.
+
+
+DESCRIPTION (3,172 of 4,000 characters)
+
+Seu tio deixou a fazenda dele para você. Ela já viu dias melhores.
+
+Farmus Maximus é um jogo de fazenda aconchegante e semi-idle, numa propriedade romana entre as colinas. Plante campos de lavanda e trigo, traga oficinas em ruínas de volta à vida e restaure a velha casa da fazenda, fase por fase, até ela virar a villa mais grandiosa do vale. Jogue por um minuto ou por uma noite inteira: a fazenda continua crescendo do mesmo jeito.
+
+Grátis para começar, uma única compra pelo jogo completo
+Baixe Farmus Maximus de graça e cultive os campos da casa e o olival enquanto restaura a casa da fazenda nas três primeiras fases. Quando quiser, uma única compra desbloqueia a propriedade inteira: o pátio das oficinas, o vinhedo da encosta, o pasto e as quatro últimas fases da villa. Sua fazenda continua de onde parou. Sem anúncios, nunca, e nada mais à venda.
+
+Das ruínas à grande propriedade
+A casa da fazenda começa como uma ruína caindo aos pedaços. Restaure-a em sete fases, de uma simples casa de fazenda a uma villa com pórtico, jardim de peristilo, ala das termas e, por fim, uma grande propriedade. Cada passo muda o que você vê.
+
+Cultive, produza e venda
+• Cultive quatro tipos de lavanda, incluindo uma rara lavanda branca, além de trigo, azeitonas, ervas e uvas.
+• Restaure dez oficinas e o larário da casa: seque lavanda, moa farinha no moinho, asse pão, cuide das colmeias, prense azeite e vinho, envelheça o vinho na adega, faça óleos perfumados e crie galinhas e cabras para a queijaria.
+• Os produtos têm três níveis de qualidade, e os melhores alcançam os preços mais altos.
+• Mande sua carroça à cidade, atenda aos pedidos dos fregueses no quadro de avisos e planeje suas vendas em torno dos festivais: Florália, Vinália, Cereália e Saturnália.
+
+Ajudantes mantêm tudo funcionando
+Contrate sete ajudantes, cada um com seu nome e algo a dizer: um lavrador, uma moleira, um apicultor, um prensador, um perfumista, uma tratadora e um comerciante. Veja-os colher a safra, levar farinha à padaria e carregar a carroça, e voltar para casa ao anoitecer, cada um pela própria porta. Feche o jogo e a propriedade continua funcionando por até doze horas.
+
+Feito para o toque
+Toque para plantar, construir e enviar a carroça, e deslize o dedo pelo diário e pelas listas do mercado. Cada botão tem o tamanho da ponta do dedo e fica longe da câmera e dos cantos arredondados da tela, tanto no iPhone quanto no iPad.
+
+Pequenas alegrias
+• Um cachorro e um gato de várias raças para escolher, dar nome e fazer carinho. Às vezes o cachorro desenterra moedas antigas, trufas ou uma semente rara.
+• Mobilie a casa da fazenda e passe as noites perto da lareira.
+• Faça oferendas no larário para receber as bênçãos de Ceres, Baco, Minerva, Pomona, Mercúrio e dos Lares.
+• Estações do ano, chuva e neblina, vaga-lumes sobre a lavanda à noite, a cegonha no telhado, uma poupa rara, uma raposa de passagem e, em algumas noites de sorte, a aurora boreal.
+• Um diário com tudo o que você descobre, 46 conquistas, três fazendas para cuidar e 14 idiomas para jogar.
+
+Nada morre, nada estraga e não há cronômetros para temer. Só um cantinho tranquilo de Roma para trazer de volta à vida.
+
+
+KEYWORDS (98 of 100 characters)
+
+lavanda,villa,romano,colheita,plantação,relaxante,offline,simulador,pixel,vinhedo,cultivo,roça,zen

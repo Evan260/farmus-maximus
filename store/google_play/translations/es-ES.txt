@@ -1,0 +1,49 @@
+FARMUS MAXIMUS: GOOGLE PLAY LISTING TEXT, SPANISH (SPAIN), es-ES
+
+For Play Console > Grow users > Store presence > Main store listing > Manage translations. Translated from
+../listing.txt. Each count is the number of characters Play counts for that field, line breaks included,
+against the field's limit.
+
+
+APP NAME (30 of 30 characters)
+
+Farmus Maximus: Vida de granja
+
+
+SHORT DESCRIPTION (79 of 80 characters)
+
+De granja romana en ruinas a gran finca. Un juego idle acogedor y sin anuncios.
+
+
+FULL DESCRIPTION (3,330 of 4,000 characters)
+
+Tu tío te ha dejado su granja. Ha conocido tiempos mejores.
+
+Farmus Maximus es un juego de granja acogedor y semi-idle en una finca romana entre colinas. Planta campos de lavanda y trigo, devuelve la vida a los talleres en ruinas y restaura la vieja casa de campo, fase a fase, hasta convertirla en la villa más grandiosa del valle. Juega un minuto o toda una tarde: la granja sigue creciendo igualmente.
+
+Gratis para empezar, un solo pago por el juego completo
+Descarga Farmus Maximus gratis y cultiva el campo principal y el olivar mientras restauras la casa de campo en sus tres primeras fases. Cuando quieras, un solo pago desbloquea toda la finca: el patio de talleres, el viñedo en ladera, el prado y las cuatro últimas fases de la villa. Tu granja sigue justo donde la dejaste. Sin anuncios, jamás, y nada más a la venta.
+
+De ruina a gran finca
+La casa de campo empieza siendo una ruina que se cae a pedazos. Restáurala a lo largo de siete fases, desde una sencilla casa de campo hasta una villa con pórtico, jardín de peristilo, ala de baños y, por fin, una gran finca. Cada paso cambia lo que ves.
+
+Cultiva, elabora y vende
+• Cultiva cuatro tipos de lavanda, entre ellos una rara lavanda blanca, además de trigo, aceitunas, hierbas y uvas.
+• Restaura diez talleres y el larario de la casa: seca lavanda, muele harina en el molino, hornea pan, cuida colmenas, prensa aceite de oliva y vino, envejece el vino en la bodega, elabora aceites perfumados y cría gallinas y cabras para la quesería.
+• Los productos tienen tres calidades, y los mejores alcanzan los precios más altos.
+• Envía tu carro al pueblo, cumple los pedidos de los clientes habituales del tablón de anuncios y planifica tus ventas en torno a las fiestas: Floralia, Vinalia, Cerealia y Saturnales.
+
+Los ayudantes lo mantienen todo en marcha
+Contrata a siete ayudantes, cada uno con su nombre y algo que contar: un jornalero, una molinera, un apicultor, un prensador, un perfumista, una establera y un mercader. Míralos recoger la cosecha, llevar la harina al horno y cargar el carro, y volver a casa al anochecer, cada uno por su propia puerta. Cierra el juego y la finca sigue funcionando hasta doce horas. Si quieres, puede avisarte cuando el carro vuelva, el almacén esté lleno o los obreros hayan terminado.
+
+Hecho para pantallas táctiles
+Toca para plantar, construir y enviar el carro, y desliza el dedo por el diario y las listas del mercado. Cada botón tiene el tamaño de la yema de un dedo y queda lejos de la cámara y las esquinas redondeadas de tu móvil, tanto en móviles como en tablets.
+
+Pequeños placeres
+• Un perro y un gato de varias razas para elegir, ponerles nombre y acariciarlos. El perro a veces desentierra monedas antiguas, trufas o una semilla rara.
+• Amuebla la casa de campo y pasa las veladas junto al fuego.
+• Haz ofrendas en el larario para recibir las bendiciones de Ceres, Baco, Minerva, Pomona, Mercurio y los Lares.
+• Estaciones, lluvia y niebla, luciérnagas sobre la lavanda por la noche, la cigüeña en el tejado, una abubilla rara, un zorro de paso y, algunas noches de suerte, la aurora boreal.
+• Un diario con todo lo que descubres, 46 logros, tres granjas que cuidar y 14 idiomas para jugar.
+
+Nada muere, nada se echa a perder y no hay temporizadores que temer. Solo un rincón tranquilo de Roma al que devolver la vida.

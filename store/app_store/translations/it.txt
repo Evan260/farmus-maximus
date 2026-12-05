@@ -1,0 +1,60 @@
+FARMUS MAXIMUS: APP STORE LISTING TEXT, ITALIAN, it
+
+For App Store Connect > Apps > Farmus Maximus, this language's localization. The name and subtitle are
+under App Information, and the promotional text, description and keywords on the version being prepared.
+Translated from ../listing.txt, with the same changes from the Google Play text. Each count is the number
+of characters Apple counts for that field, line breaks included, against the field's limit.
+
+
+NAME (29 of 30 characters)
+
+Farmus Maximus: Fattoria cozy
+
+
+SUBTITLE (30 of 30 characters)
+
+Tenuta romana in versione idle
+
+
+PROMOTIONAL TEXT (168 of 170 characters)
+
+Tuo zio ti ha lasciato la sua fattoria. Coltiva lavanda, assumi aiutanti e trasforma un rudere nella villa più bella della valle. Gratis per iniziare, senza pubblicità.
+
+
+DESCRIPTION (3,172 of 4,000 characters)
+
+Tuo zio ti ha lasciato la sua fattoria. Ha visto giorni migliori.
+
+Farmus Maximus è un gioco di fattoria cozy e semi-idle, ambientato in una tenuta romana di campagna tra le colline. Pianta campi di lavanda e grano, riporta in vita le botteghe in rovina e restaura la vecchia casa colonica, fase dopo fase, fino a farne la villa più grandiosa della valle. Gioca per un minuto o per una serata intera: la fattoria continua a crescere comunque.
+
+Gratis per iniziare, un solo acquisto per il gioco completo
+Scarica Farmus Maximus gratis e coltiva i campi di casa e l'uliveto, mentre restauri la casa colonica nelle sue prime tre fasi. Quando vuoi, un solo acquisto sblocca l'intera tenuta: il cortile delle botteghe, il vigneto in collina, il pascolo e le ultime quattro fasi della villa. La tua fattoria prosegue senza interruzioni. Niente pubblicità, mai, e nient'altro in vendita.
+
+Dalla rovina alla grande tenuta
+All'inizio la casa colonica è un rudere cadente. Restaurala in sette fasi, da semplice casa colonica a villa con portico, giardino a peristilio e ala delle terme, fino alla grande tenuta. Ogni passo cambia ciò che vedi.
+
+Coltiva, produci e vendi
+• Coltiva quattro tipi di lavanda, tra cui una rara lavanda bianca, oltre a grano, olive, erbe aromatiche e uva.
+• Restaura dieci botteghe e il larario di casa: essicca la lavanda, macina la farina al mulino, cuoci il pane, cura gli alveari, spremi olio d'oliva e vino, invecchia il vino in cantina, prepara oli profumati e alleva galline e capre per il caseificio.
+• Le merci hanno tre livelli di qualità, e le migliori spuntano i prezzi più alti.
+• Manda il carretto alla città di mercato, evadi gli ordini dei clienti abituali sulla bacheca e fai coincidere le vendite con le feste: Floralia, Vinalia, Cerealia e Saturnali.
+
+Gli aiutanti mandano avanti tutto
+Assumi sette aiutanti, ognuno con un nome e qualcosa da dire: un bracciante, una mugnaia, un apicoltore, un torchiatore, un profumiere, una stalliera e un mercante. Guardali fare la raccolta, portare la farina al forno e caricare il carretto, poi rientrare a casa dalla propria porta al calar della sera. Metti via il gioco e la tenuta va avanti fino a dodici ore.
+
+Pensato per il touch
+Tocca per piantare, costruire e mandare il carretto, e scorri con il dito il diario e le liste del mercato. Ogni pulsante è a misura di dito e resta lontano dalla fotocamera e dagli angoli arrotondati dello schermo, su iPhone e iPad.
+
+Piccole gioie
+• Un cane e un gatto da scegliere, battezzare e accarezzare, di diverse razze. A volte il cane dissotterra vecchie monete, tartufi o un seme raro.
+• Arreda la casa colonica e trascorri le serate accanto al fuoco.
+• Lascia offerte al larario per ricevere le benedizioni di Cerere, Bacco, Minerva, Pomona, Mercurio e dei Lari.
+• Le stagioni, la pioggia e la nebbia, le lucciole sulla lavanda di notte, la cicogna sul tetto, una rara upupa, una volpe di passaggio e, in qualche notte fortunata, l'aurora boreale.
+• Un diario di tutto ciò che scopri, 46 obiettivi, tre fattorie da gestire e 14 lingue.
+
+Nulla muore, nulla va a male e non ci sono timer da temere. Solo un angolo tranquillo di Roma da riportare in vita.
+
+
+KEYWORDS (99 of 100 characters)
+
+lavanda,villa,roma,antica,raccolto,agricoltura,rilassante,offline,simulatore,gestionale,pixel,vigna
