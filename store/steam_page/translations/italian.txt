@@ -1,0 +1,45 @@
+FARMUS MAXIMUS: STEAM STORE PAGE TEXT, ITALIAN, italian
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Italian.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (258 of 300 characters)
+
+Trasforma una fattoria romana in rovina in una grande tenuta. Coltiva lavanda, olive e uva, assumi aiutanti per mulino, forno e torchi, e manda il carretto al mercato. Un gioco idle cozy che va avanti mentre lavori, anche come striscia in fondo allo schermo.
+
+
+ABOUT THIS GAME
+
+[h2]Tuo zio ti ha lasciato la sua fattoria. Ha visto giorni migliori.[/h2]
+
+Farmus Maximus è un gioco di fattoria cozy e semi-idle, ambientato in una tenuta romana di campagna tra le colline. Pianta campi di lavanda e grano, riporta in vita le botteghe in rovina e restaura la vecchia casa colonica, fase dopo fase, fino a farne la villa più grandiosa della valle. Gioca poco o tanto: la fattoria continua a crescere comunque.
+
+[h2]Dalla rovina alla grande tenuta[/h2]
+All'inizio la casa colonica è un rudere cadente. Restaurala in sette fasi, da semplice casa colonica restaurata a villa con portico, giardino a peristilio e ala delle terme, fino alla grande tenuta. Ogni passo cambia ciò che vedi.
+
+[h2]Coltiva, produci e vendi[/h2]
+[list]
+[*]Coltiva quattro tipi di lavanda, tra cui una rara lavanda bianca, oltre a grano, olive, erbe aromatiche e uva.
+[*]Restaura dieci botteghe e il larario di casa: essicca la lavanda, macina la farina al mulino, cuoci il pane, cura gli alveari, spremi olio d'oliva e vino, invecchia il vino in cantina, prepara oli profumati, alleva galline e capre nella stalla e fai il formaggio al caseificio.
+[*]Le merci hanno tre livelli di qualità, e le migliori spuntano i prezzi più alti.
+[*]Manda il carretto alla città di mercato, evadi gli ordini dei clienti abituali sulla bacheca e fai coincidere le vendite con le feste romane: Floralia, Vinalia, Cerealia e Saturnali.
+[/list]
+
+[h2]Gli aiutanti mandano avanti tutto[/h2]
+Assumi sette aiutanti, ognuno con un nome e qualcosa da dire: un bracciante, una mugnaia, un apicoltore, un torchiatore, un profumiere, una stalliera e un mercante. Guardali fare la raccolta, portare la farina al forno e caricare il carretto, poi rientrare a casa dalla propria porta al calar della sera. Chiudi il gioco e la tenuta va avanti fino a dodici ore mentre sei via.
+
+[h2]Fatto per stare accanto al tuo lavoro[/h2]
+Riduci Farmus Maximus a una striscia in fondo allo schermo e lascia che la fattoria vada avanti mentre lavori, studi o navighi. Basta un'occhiata per vedere cosa è pronto.
+
+[h2]Piccole gioie[/h2]
+[list]
+[*]Un cane e un gatto da scegliere, battezzare e accarezzare, di diverse razze. A volte il cane dissotterra vecchie monete, tartufi o un seme raro.
+[*]Arreda la casa colonica e trascorri le serate accanto al fuoco.
+[*]Lascia offerte al larario per ricevere le benedizioni di Cerere, Bacco, Minerva, Pomona, Mercurio e dei Lari.
+[*]Le stagioni, la pioggia e la nebbia, le lucciole sulla lavanda di notte, la cicogna sul tetto, una rara upupa, una volpe di passaggio e, in qualche notte fortunata, l'aurora boreale.
+[*]Un diario di tutto ciò che scopri, 46 obiettivi di Steam e tre fattorie da gestire.
+[/list]
+
+Nulla muore, nulla va a male e non ci sono timer da temere. Solo un angolo tranquillo di Roma da riportare in vita.

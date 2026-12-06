@@ -1,0 +1,45 @@
+FARMUS MAXIMUS: STEAM STORE PAGE TEXT, TURKISH, turkish
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Turkish.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (282 of 300 characters)
+
+Yıkık bir Roma çiftliğini büyük bir malikaneye dönüştür. Lavanta, zeytin ve üzüm yetiştir, değirmeni, ekmek fırınını ve presleri işletecek yardımcılar tut, arabanı pazara gönder. Sen çalışırken o da işlemeye devam eden huzurlu bir idle oyun; ekranının altında bir şerit olarak bile.
+
+
+ABOUT THIS GAME
+
+[h2]Amcan sana çiftliğini bıraktı. Ama çiftlik, güzel günlerini çoktan geride bırakmış.[/h2]
+
+Farmus Maximus, tepelerdeki bir Roma kır malikanesinde geçen huzurlu, yarı idle bir çiftlik oyunu. Lavanta ve buğday tarlaları ek, harabe atölyeleri yeniden canlandır ve eski çiftlik evini aşama aşama vadinin en görkemli villasına dönüştür. İster az oyna ister çok: çiftlik her durumda büyümeye devam eder.
+
+[h2]Harabeden büyük malikaneye[/h2]
+Çiftlik evi yıkılmak üzere olan bir harabe olarak başlar. Onu yedi aşamada restore et: restore edilmiş sade bir çiftlik evinden revaklı villaya, peristil bahçeli villaya, hamam kanadına ve sonunda büyük malikaneye. Her adım gördüğün manzarayı değiştirir.
+
+[h2]Yetiştir, üret, sat[/h2]
+[list]
+[*]Buğday, zeytin, otlar ve üzümün yanı sıra, nadir beyaz lavanta da dahil dört çeşit lavanta yetiştir.
+[*]On atölyeyi ve bir ev sunağını restore et: lavanta kurut, değirmende un öğüt, ekmek pişir, arı besle, zeytinyağı ve şarap sık, şarabı mahzende dinlendir, kokulu yağlar yap, ahırda tavuk ve keçi besle, mandırada peynir yap.
+[*]Mallar üç kalitede çıkar ve en iyileri en yüksek fiyatı bulur.
+[*]Arabanı pazar kasabasına gönder, ilan panosundaki müdavimlerin isteklerini karşıla ve satışlarını Roma'nın Floralia, Vinalia, Cerealia ve Saturnalia festivallerine göre ayarla.
+[/list]
+
+[h2]Yardımcılar işleri yürütür[/h2]
+Her birinin bir adı ve söyleyecek bir sözü olan yedi yardımcı tut: bir çiftlik işçisi, bir değirmenci, bir arıcı, bir presçi, bir parfümcü, bir seyis ve bir tüccar. Hasadı toplamalarını, unu ekmek fırınına taşımalarını, arabayı yüklemelerini ve akşam olunca kendi kapılarından evlerine girmelerini izle. Oyunu kapatsan da sen yokken malikane on iki saate kadar işlemeye devam eder.
+
+[h2]Çalışırken yanında durması için yapıldı[/h2]
+Farmus Maximus'u ekranının altında bir şeride küçült; sen çalışırken, ders çalışırken ya da internette gezinirken çiftlik işlemeye devam etsin. Bir bakışta neyin hazır olduğunu görürsün.
+
+[h2]Küçük mutluluklar[/h2]
+[list]
+[*]Birçok cins arasından seçip ad vereceğin ve okşayacağın bir köpek ve bir kedi. Köpek bazen eski sikkeler, trüf ya da nadir bir tohum çıkarır.
+[*]Çiftlik evini döşe, akşamlarını ocak başında geçir.
+[*]Ceres, Bacchus, Minerva, Pomona, Merkür ve Lares'in kutsamaları için ev sunağına adak bırak.
+[*]Mevsimler, yağmur ve sis, geceleri lavantaların üzerinde ateşböcekleri, çatıdaki leylek, nadir bir ibibik, geçip giden bir tilki ve birkaç şanslı gecede kuzey ışıkları.
+[*]Keşfettiğin her şeyin yazıldığı bir günlük, 46 Steam başarısı ve ayrı ayrı yönetebileceğin üç çiftlik.
+[/list]
+
+Hiçbir şey ölmez, hiçbir şey bozulmaz, kaygılandıran sayaçlar da yoktur. Sadece yeniden hayat vereceğin, Roma'nın sessiz bir köşesi.

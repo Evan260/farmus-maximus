@@ -1,0 +1,45 @@
+FARMUS MAXIMUS: STEAM STORE PAGE TEXT, POLISH, polish
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Polish.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (254 of 300 characters)
+
+Zmień zrujnowaną rzymską farmę w wielką posiadłość. Uprawiaj lawendę, oliwki i winogrona, zatrudnij pomocników do młyna, piekarni i tłoczni, a wóz wysyłaj na targ. Przytulna gra idle, która działa dalej, gdy ty pracujesz, nawet jako pasek na dole ekranu.
+
+
+ABOUT THIS GAME
+
+[h2]Wujek zostawił ci swoją farmę. Widziała już lepsze dni.[/h2]
+
+Farmus Maximus to przytulna gra rolnicza w stylu semi-idle, osadzona w rzymskiej posiadłości wśród wzgórz. Sadź pola lawendy i pszenicy, przywracaj do życia zrujnowane warsztaty i etap po etapie odnawiaj stary dom, aż stanie się najwspanialszą willą w dolinie. Graj trochę albo dużo: farma i tak rośnie dalej.
+
+[h2]Od ruiny do wielkiej posiadłości[/h2]
+Na początku dom to rozpadająca się ruina. Odnów go w siedmiu etapach: od prostego odnowionego domu, przez willę z portykiem, ogrodem w perystylu i skrzydłem łaźni, aż po wielką posiadłość. Każdy krok zmienia to, co widzisz.
+
+[h2]Uprawiaj, wytwarzaj, sprzedawaj[/h2]
+[list]
+[*]Uprawiaj cztery odmiany lawendy, w tym rzadką białą, a do tego pszenicę, oliwki, zioła i winogrona.
+[*]Odnów dziesięć warsztatów i lararium, domową kapliczkę: susz lawendę, miel mąkę w młynie, piecz chleb, hoduj pszczoły, tłocz oliwę i wino, leżakuj wino w piwnicy, rób olejki zapachowe, trzymaj kury i kozy w oborze i rób ser w mleczarni.
+[*]Towary mają trzy poziomy jakości, a najlepsze osiągają najwyższe ceny.
+[*]Wysyłaj wóz do miasteczka targowego, realizuj zamówienia stałych klientów z tablicy ogłoszeń i planuj sprzedaż pod rzymskie święta Floralia, Vinalia, Cerealia i Saturnalia.
+[/list]
+
+[h2]Pomocnicy dbają o wszystko[/h2]
+Zatrudnij siedmiu pomocników, każdego z własnym imieniem i czymś do powiedzenia: parobka, młynarkę, pszczelarza, tłoczarza, perfumiarkę, stajenną i handlarza. Patrz, jak zbierają plony, noszą mąkę do piekarni, ładują wóz, a o zmroku wracają do siebie przez własne drzwi. Zamknij grę, a posiadłość będzie pracować dalej nawet do dwunastu godzin, gdy cię nie ma.
+
+[h2]Stworzona, by towarzyszyć ci przy pracy[/h2]
+Zmniejsz Farmus Maximus do paska na dole ekranu i pozwól farmie działać, gdy pracujesz, uczysz się albo przeglądasz internet. Jedno spojrzenie wystarczy, by wiedzieć, co jest gotowe.
+
+[h2]Małe radości[/h2]
+[list]
+[*]Pies i kot do wybrania, nazwania i głaskania, w kilku rasach. Pies czasem wykopuje stare monety, trufle albo rzadkie nasiono.
+[*]Urządź dom i spędzaj wieczory przy ogniu.
+[*]Składaj ofiary w lararium, by zyskać błogosławieństwo Ceres, Bachusa, Minerwy, Pomony, Merkurego i Larów.
+[*]Pory roku, deszcz i mgła, świetliki nocą nad lawendą, bocian na dachu, rzadki dudek, przemykający lis, a w kilka szczęśliwych nocy zorza polarna.
+[*]Dziennik wszystkiego, co odkryjesz, 46 osiągnięć Steam i trzy farmy do prowadzenia.
+[/list]
+
+Nic nie umiera, nic się nie psuje i nie ma stresujących odliczań. Tylko spokojny zakątek Rzymu, który przywrócisz do życia.

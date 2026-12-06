@@ -1,0 +1,45 @@
+FARMUS MAXIMUS: STEAM STORE PAGE TEXT, SPANISH - SPAIN, spanish
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Spanish - Spain.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (294 of 300 characters)
+
+Convierte una granja romana en ruinas en una gran finca. Cultiva lavanda, aceitunas y uvas, contrata ayudantes para el molino, el horno y las prensas, y envía tu carro al mercado. Un juego idle acogedor que sigue en marcha mientras trabajas, incluso como franja en la parte baja de la pantalla.
+
+
+ABOUT THIS GAME
+
+[h2]Tu tío te ha dejado su granja. Ha conocido tiempos mejores.[/h2]
+
+Farmus Maximus es un juego de granja acogedor y semi-idle en una finca romana entre colinas. Planta campos de lavanda y trigo, devuelve la vida a los talleres en ruinas y restaura la vieja casa de campo, fase a fase, hasta convertirla en la villa más grandiosa del valle. Juega poco o mucho: la granja sigue creciendo igualmente.
+
+[h2]De ruina a gran finca[/h2]
+La casa de campo empieza siendo una ruina que se cae a pedazos. Restáurala a lo largo de siete fases, desde una sencilla casa de campo restaurada hasta una villa con pórtico, jardín de peristilo, ala de baños y, por fin, una gran finca. Cada paso cambia lo que ves.
+
+[h2]Cultiva, elabora y vende[/h2]
+[list]
+[*]Cultiva cuatro tipos de lavanda, entre ellos una rara lavanda blanca, además de trigo, aceitunas, hierbas y uvas.
+[*]Restaura diez talleres y el larario de la casa: seca lavanda, muele harina en el molino, hornea pan, cuida colmenas, prensa aceite de oliva y vino, envejece el vino en la bodega, elabora aceites perfumados, cría gallinas y cabras en el establo y haz queso en la quesería.
+[*]Los productos tienen tres calidades, y los mejores alcanzan los precios más altos.
+[*]Envía tu carro al mercado del pueblo, cumple los pedidos de los clientes habituales del tablón de anuncios y planifica tus ventas en torno a las fiestas romanas: Floralia, Vinalia, Cerealia y Saturnales.
+[/list]
+
+[h2]Los ayudantes lo mantienen todo en marcha[/h2]
+Contrata a siete ayudantes, cada uno con su nombre y algo que contar: un jornalero, una molinera, un apicultor, un prensador, un perfumista, una establera y un mercader. Míralos recoger la cosecha, llevar la harina al horno y cargar el carro, y volver a casa al anochecer, cada uno por su propia puerta. Cierra el juego y la finca sigue funcionando hasta doce horas mientras estás fuera.
+
+[h2]Hecho para acompañarte mientras trabajas[/h2]
+Reduce Farmus Maximus a una franja en la parte inferior de la pantalla y deja que la granja siga en marcha mientras trabajas, estudias o navegas. Con un vistazo sabrás qué está listo.
+
+[h2]Pequeños placeres[/h2]
+[list]
+[*]Un perro y un gato de varias razas para elegir, ponerles nombre y acariciarlos. El perro a veces desentierra monedas antiguas, trufas o una semilla rara.
+[*]Amuebla la casa de campo y pasa las veladas junto al fuego.
+[*]Haz ofrendas en el larario para recibir las bendiciones de Ceres, Baco, Minerva, Pomona, Mercurio y los Lares.
+[*]Estaciones, lluvia y niebla, luciérnagas sobre la lavanda por la noche, la cigüeña en el tejado, una abubilla rara, un zorro de paso y, algunas noches de suerte, la aurora boreal.
+[*]Un diario con todo lo que descubres, 46 logros de Steam y tres granjas que cuidar.
+[/list]
+
+Nada muere, nada se echa a perder y no hay temporizadores que temer. Solo un rincón tranquilo de Roma al que devolver la vida.

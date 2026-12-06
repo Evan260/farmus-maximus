@@ -1,0 +1,45 @@
+FARMUS MAXIMUS: STEAM STORE PAGE TEXT, PORTUGUESE - BRAZIL, brazilian
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to Portuguese - Brazil.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (297 of 300 characters)
+
+Transforme uma fazenda romana em ruínas numa grande propriedade. Cultive lavanda, azeitonas e uvas, contrate ajudantes para o moinho, a padaria e as prensas e mande sua carroça ao mercado. Um idle aconchegante que segue funcionando enquanto você trabalha, até numa faixa na parte de baixo da tela.
+
+
+ABOUT THIS GAME
+
+[h2]Seu tio deixou a fazenda dele para você. Ela já viu dias melhores.[/h2]
+
+Farmus Maximus é um jogo de fazenda aconchegante e semi-idle, numa propriedade romana entre as colinas. Plante campos de lavanda e trigo, traga oficinas em ruínas de volta à vida e restaure a velha casa da fazenda, fase por fase, até ela virar a villa mais grandiosa do vale. Jogue pouco ou muito: a fazenda continua crescendo do mesmo jeito.
+
+[h2]Das ruínas à grande propriedade[/h2]
+A casa da fazenda começa como uma ruína caindo aos pedaços. Restaure-a em sete fases, de uma simples casa da fazenda restaurada a uma villa com pórtico, jardim de peristilo, ala das termas e, por fim, uma grande propriedade. Cada passo muda o que você vê.
+
+[h2]Cultive, produza e venda[/h2]
+[list]
+[*]Cultive quatro tipos de lavanda, incluindo uma rara lavanda branca, além de trigo, azeitonas, ervas e uvas.
+[*]Restaure dez oficinas e o larário da casa: seque lavanda, moa farinha no moinho, asse pão, cuide das colmeias, prense azeite e vinho, envelheça o vinho na adega, faça óleos perfumados, crie galinhas e cabras no celeiro e faça queijo na queijaria.
+[*]Os produtos têm três níveis de qualidade, e os melhores alcançam os preços mais altos.
+[*]Mande sua carroça à cidade, atenda aos pedidos dos fregueses no quadro de avisos e planeje suas vendas em torno dos festivais romanos: Florália, Vinália, Cereália e Saturnália.
+[/list]
+
+[h2]Ajudantes mantêm tudo funcionando[/h2]
+Contrate sete ajudantes, cada um com seu nome e algo a dizer: um lavrador, uma moleira, um apicultor, um prensador, um perfumista, uma tratadora e um comerciante. Veja-os colher a safra, levar farinha à padaria e carregar a carroça, e voltar para casa ao anoitecer, cada um pela própria porta. Feche o jogo e a propriedade continua funcionando por até doze horas enquanto você está fora.
+
+[h2]Feito para ficar ao lado do seu trabalho[/h2]
+Reduza Farmus Maximus a uma faixa na parte de baixo da tela e deixe a fazenda funcionando enquanto você trabalha, estuda ou navega. Basta uma olhada para saber o que está pronto.
+
+[h2]Pequenas alegrias[/h2]
+[list]
+[*]Um cachorro e um gato de várias raças para escolher, dar nome e fazer carinho. Às vezes o cachorro desenterra moedas antigas, trufas ou uma semente rara.
+[*]Mobilie a casa da fazenda e passe as noites perto da lareira.
+[*]Faça oferendas no larário para receber as bênçãos de Ceres, Baco, Minerva, Pomona, Mercúrio e dos Lares.
+[*]Estações do ano, chuva e neblina, vaga-lumes sobre a lavanda à noite, a cegonha no telhado, uma poupa rara, uma raposa de passagem e, em algumas noites de sorte, a aurora boreal.
+[*]Um diário com tudo o que você descobre, 46 conquistas na Steam e três fazendas para cuidar.
+[/list]
+
+Nada morre, nada estraga e não há cronômetros para temer. Só um cantinho tranquilo de Roma para trazer de volta à vida.

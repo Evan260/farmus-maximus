@@ -1,0 +1,45 @@
+FARMUS MAXIMUS: STEAM STORE PAGE TEXT, GERMAN, german
+
+For Steamworks > Edit Store Page > Description tab, with the page's language set to German.
+Translated from ../short_description.txt and ../about_this_game.txt. Paste each section below into
+its own field, without the heading.
+
+
+SHORT DESCRIPTION (297 of 300 characters)
+
+Mach aus einem verfallenen römischen Hof ein prächtiges Anwesen. Baue Lavendel, Oliven und Trauben an, stell Helfer für Mühle, Backofen und Pressen ein und schick deinen Wagen zum Markt. Ein gemütliches Idle-Spiel, das weiterläuft, während du arbeitest, sogar als Leiste am unteren Bildschirmrand.
+
+
+ABOUT THIS GAME
+
+[h2]Dein Onkel hat dir seinen Hof vererbt. Er hat schon bessere Tage gesehen.[/h2]
+
+Farmus Maximus ist ein gemütliches Semi-Idle-Farmspiel auf einem römischen Landgut in den Hügeln. Pflanze Felder voller Lavendel und Weizen, erwecke verfallene Werkstätten zu neuem Leben und restauriere das alte Bauernhaus Stufe für Stufe zur prächtigsten Villa im Tal. Spiel ein bisschen oder ganz viel: Der Hof wächst so oder so weiter.
+
+[h2]Von der Ruine zum prächtigen Anwesen[/h2]
+Anfangs ist das Bauernhaus eine bröckelnde Ruine. Restauriere es in sieben Stufen, vom einfachen restaurierten Bauernhaus zur Villa mit Portikus, Peristylgarten und Badehausflügel und schließlich zum prächtigen Anwesen. Jeder Schritt verändert, was du siehst.
+
+[h2]Anbauen, herstellen, verkaufen[/h2]
+[list]
+[*]Baue vier Lavendelsorten an, darunter einen seltenen weißen, dazu Weizen, Oliven, Kräuter und Trauben.
+[*]Restauriere zehn Werkstätten und das Lararium der Hausgötter: Trockne Lavendel, mahle Mehl in der Mühle, backe Brot, halte Bienen, presse Olivenöl und Wein, lass Wein im Keller reifen, stelle Duftöle her, halte Hennen und Ziegen in der Scheune und mach Käse in der Molkerei.
+[*]Waren gibt es in drei Qualitäten, und die erlesensten erzielen die besten Preise.
+[*]Schick deinen Wagen in die Marktstadt, erfülle die Aufträge der Stammkunden am Anschlagbrett und plane deine Verkäufe rund um die römischen Feste Floralia, Vinalia, Cerealia und Saturnalia.
+[/list]
+
+[h2]Helfer halten alles am Laufen[/h2]
+Stell sieben Helfer ein, jeder mit eigenem Namen und etwas zu erzählen: einen Landarbeiter, eine Müllerin, einen Imker, einen Kelterer, eine Parfümeurin, eine Stallmagd und einen Händler. Sieh zu, wie sie ernten, Mehl zur Bäckerei tragen, den Wagen beladen und bei Einbruch der Nacht durch ihre eigene Haustür heimgehen. Schließ das Spiel, und das Anwesen läuft bis zu zwölf Stunden weiter, während du weg bist.
+
+[h2]Für nebenbei gemacht[/h2]
+Verkleinere Farmus Maximus zu einer Leiste am unteren Bildschirmrand und lass den Hof laufen, während du arbeitest, lernst oder surfst. Ein Blick genügt, um zu sehen, was fertig ist.
+
+[h2]Kleine Freuden[/h2]
+[list]
+[*]Ein Hund und eine Katze zum Aussuchen, Benennen und Streicheln, in mehreren Rassen. Der Hund gräbt manchmal alte Münzen, Trüffel oder einen seltenen Samen aus.
+[*]Richte das Bauernhaus ein und verbringe die Abende am Feuer.
+[*]Bringe im Lararium Opfergaben dar und erhalte den Segen von Ceres, Bacchus, Minerva, Pomona, Merkur und den Laren.
+[*]Jahreszeiten, Regen und Nebel, Glühwürmchen nachts über dem Lavendel, der Storch auf dem Dach, ein seltener Wiedehopf, ein vorbeistreifender Fuchs und in einigen glücklichen Nächten das Nordlicht.
+[*]Ein Tagebuch mit allem, was du entdeckst, 46 Steam-Erfolge und drei Höfe zum Bewirtschaften.
+[/list]
+
+Nichts stirbt, nichts verdirbt, und keine Timer setzen dich unter Druck. Nur ein stiller Winkel Roms, den du wieder zum Leben erweckst.
