@@ -15,7 +15,7 @@ SHORT DESCRIPTION (79 of 80 characters)
 Yıkık bir Roma çiftliğini büyük malikaneye çevir. Reklamsız, huzurlu idle oyun.
 
 
-FULL DESCRIPTION (3,144 of 4,000 characters)
+FULL DESCRIPTION (3,145 of 4,000 characters)
 
 Amcan sana çiftliğini bıraktı. Ama çiftlik, güzel günlerini çoktan geride bırakmış.
 
@@ -34,7 +34,7 @@ Yetiştir, üret, sat
 • Arabanı pazar kasabasına gönder, ilan panosundaki müdavimlerin isteklerini karşıla ve satışlarını Floralia, Vinalia, Cerealia ve Saturnalia festivallerine göre ayarla.
 
 Yardımcılar işleri yürütür
-Her birinin bir adı ve söyleyecek bir sözü olan yedi yardımcı tut: bir çiftlik işçisi, bir değirmenci, bir arıcı, bir presçi, bir parfümcü, bir seyis ve bir tüccar. Hasadı toplamalarını, unu ekmek fırınına taşımalarını, arabayı yüklemelerini ve akşam olunca kendi kapılarından evlerine girmelerini izle. Oyunu kapatsan da malikane on iki saate kadar işlemeye devam eder. İstersen araba döndüğünde, depo dolduğunda ya da inşaatçılar işi bitirdiğinde sana haber verir.
+Her birinin bir adı ve söyleyecek bir sözü olan yedi yardımcı tut: bir çiftlik işçisi, bir değirmenci, bir arıcı, bir presçi, bir parfümcü, bir ahırcı ve bir tüccar. Hasadı toplamalarını, unu ekmek fırınına taşımalarını, arabayı yüklemelerini ve akşam olunca kendi kapılarından evlerine girmelerini izle. Oyunu kapatsan da malikane on iki saate kadar işlemeye devam eder. İstersen araba döndüğünde, depo dolduğunda ya da inşaatçılar işi bitirdiğinde sana haber verir.
 
 Dokunmatik ekran için tasarlandı
 Tohum ekmek, inşa etmek ve arabayı göndermek için dokun; günlükte ve pazarın listelerinde parmağınla kaydır. Her düğme parmak ucuna göre boyutlandırıldı ve telefonun kamerasından ve yuvarlak köşelerinden uzak tutuldu; telefonda da tablette de.

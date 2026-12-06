@@ -22,7 +22,7 @@ Au départ, la ferme n’est qu’une ruine délabrée. Restaure-la en sept éta
 [h2]Cultive, fabrique et vends[/h2]
 [list]
 [*]Cultive quatre sortes de lavande, dont une rare lavande blanche, ainsi que du blé, des olives, des herbes et du raisin.
-[*]Restaure dix ateliers et le laraire de la maison : fais sécher la lavande, mouds la farine au moulin, cuis le pain, installe des ruches, presse l’huile d’olive et le vin, fais vieillir le vin à la cave, prépare des huiles parfumées, élève poules et chèvres dans la grange et fabrique du fromage à la laiterie.
+[*]Restaure dix ateliers et le laraire de la maison : fais sécher la lavande, mouds la farine au moulin, cuis le pain, installe des ruches, presse l’huile d’olive et le vin, fais vieillir le vin à la cave, prépare des huiles parfumées, élève poules et chèvres dans l’étable et fabrique du fromage à la laiterie.
 [*]Les produits existent en trois qualités, et les meilleurs se vendent au prix fort.
 [*]Envoie ta charrette à la ville du marché, honore les commandes des habitués au tableau d’affichage, et cale tes ventes sur les fêtes romaines : Floralies, Vinalia, Cerealia et Saturnales.
 [/list]

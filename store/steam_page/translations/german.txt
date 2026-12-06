@@ -22,7 +22,7 @@ Anfangs ist das Bauernhaus eine bröckelnde Ruine. Restauriere es in sieben Stuf
 [h2]Anbauen, herstellen, verkaufen[/h2]
 [list]
 [*]Baue vier Lavendelsorten an, darunter einen seltenen weißen, dazu Weizen, Oliven, Kräuter und Trauben.
-[*]Restauriere zehn Werkstätten und das Lararium der Hausgötter: Trockne Lavendel, mahle Mehl in der Mühle, backe Brot, halte Bienen, presse Olivenöl und Wein, lass Wein im Keller reifen, stelle Duftöle her, halte Hennen und Ziegen in der Scheune und mach Käse in der Molkerei.
+[*]Restauriere zehn Werkstätten und das Lararium der Hausgötter: Trockne Lavendel, mahle Mehl in der Mühle, backe Brot, halte Bienen, presse Olivenöl und Wein, lass Wein im Keller reifen, stelle Duftöle her, halte Hennen und Ziegen im Stall und mach Käse in der Molkerei.
 [*]Waren gibt es in drei Qualitäten, und die erlesensten erzielen die besten Preise.
 [*]Schick deinen Wagen in die Marktstadt, erfülle die Aufträge der Stammkunden am Anschlagbrett und plane deine Verkäufe rund um die römischen Feste Floralia, Vinalia, Cerealia und Saturnalia.
 [/list]

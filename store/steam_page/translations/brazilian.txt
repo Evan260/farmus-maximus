@@ -22,13 +22,13 @@ A casa da fazenda começa como uma ruína caindo aos pedaços. Restaure-a em set
 [h2]Cultive, produza e venda[/h2]
 [list]
 [*]Cultive quatro tipos de lavanda, incluindo uma rara lavanda branca, além de trigo, azeitonas, ervas e uvas.
-[*]Restaure dez oficinas e o larário da casa: seque lavanda, moa farinha no moinho, asse pão, cuide das colmeias, prense azeite e vinho, envelheça o vinho na adega, faça óleos perfumados, crie galinhas e cabras no celeiro e faça queijo na queijaria.
+[*]Restaure dez oficinas e o larário da casa: seque lavanda, moa farinha no moinho, asse pão, cuide das colmeias, prense azeite e vinho, envelheça o vinho na adega, faça óleos perfumados, crie galinhas e cabras no estábulo e faça queijo na queijaria.
 [*]Os produtos têm três níveis de qualidade, e os melhores alcançam os preços mais altos.
 [*]Mande sua carroça à cidade, atenda aos pedidos dos fregueses no quadro de avisos e planeje suas vendas em torno dos festivais romanos: Florália, Vinália, Cereália e Saturnália.
 [/list]
 
 [h2]Ajudantes mantêm tudo funcionando[/h2]
-Contrate sete ajudantes, cada um com seu nome e algo a dizer: um lavrador, uma moleira, um apicultor, um prensador, um perfumista, uma tratadora e um comerciante. Veja-os colher a safra, levar farinha à padaria e carregar a carroça, e voltar para casa ao anoitecer, cada um pela própria porta. Feche o jogo e a propriedade continua funcionando por até doze horas enquanto você está fora.
+Contrate sete ajudantes, cada um com seu nome e algo a dizer: um lavrador, uma moleira, um apicultor, um prensador, uma perfumista, uma tratadora e um comerciante. Veja-os colher a safra, levar farinha à padaria e carregar a carroça, e voltar para casa ao anoitecer, cada um pela própria porta. Feche o jogo e a propriedade continua funcionando por até doze horas enquanto você está fora.
 
 [h2]Feito para ficar ao lado do seu trabalho[/h2]
 Reduza Farmus Maximus a uma faixa na parte de baixo da tela e deixe a fazenda funcionando enquanto você trabalha, estuda ou navega. Basta uma olhada para saber o que está pronto.

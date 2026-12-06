@@ -21,7 +21,7 @@ PROMOTIONAL TEXT (163 of 170 characters)
 Tu tío te ha dejado su granja. Cultiva lavanda, contrata ayudantes y haz de una casa en ruinas la villa más grandiosa del valle. Gratis para empezar, sin anuncios.
 
 
-DESCRIPTION (3,225 of 4,000 characters)
+DESCRIPTION (3,226 of 4,000 characters)
 
 Tu tío te ha dejado su granja. Ha conocido tiempos mejores.
 
@@ -40,7 +40,7 @@ Cultiva, elabora y vende
 • Envía tu carro al pueblo, cumple los pedidos de los clientes habituales del tablón de anuncios y planifica tus ventas en torno a las fiestas: Floralia, Vinalia, Cerealia y Saturnales.
 
 Los ayudantes lo mantienen todo en marcha
-Contrata a siete ayudantes, cada uno con su nombre y algo que contar: un jornalero, una molinera, un apicultor, un prensador, un perfumista, una establera y un mercader. Míralos recoger la cosecha, llevar la harina al horno y cargar el carro, y volver a casa al anochecer, cada uno por su propia puerta. Cierra el juego y la finca sigue funcionando hasta doce horas.
+Contrata a siete ayudantes, cada uno con su nombre y algo que contar: un jornalero, una molinera, un apicultor, un prensador, una perfumista, una establera y un mercader. Míralos recoger la cosecha, llevar la harina al horno y cargar el carro, y volver a casa al anochecer, cada uno por su propia puerta. Cierra el juego y la finca sigue funcionando hasta doce horas.
 
 Hecho para pantallas táctiles
 Toca para plantar, construir y enviar el carro, y desliza el dedo por el diario y las listas del mercado. Cada botón tiene el tamaño de la yema de un dedo y queda lejos de la cámara y las esquinas redondeadas de la pantalla, tanto en iPhone como en iPad.
