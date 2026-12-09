@@ -95,6 +95,13 @@ SHOTS = {
     "staff_presser": (6, ["--maxed", "--zone=vineyard", "--hour=16.5", *HUD_OFF]),
     "staff_stablehand": (6, ["--maxed", "--zone=pasture", "--hour=10", *HUD_OFF]),
     "full_day": (22, ["--maxed", "--zone=home", "--hour=5", "--aurora=horizontal", *HUD_OFF]),
+    # The dev log shorts' shots, made by tools/trailer/make_devlog.py.
+    "dev_hills": (9, ["--maxed", "--zone=vineyard", "--hour=17.8", *HUD_OFF]),
+    "dev_cellar": (7, ["--maxed", "--zone=vineyard", "--hour=16.5", *HUD_OFF]),
+    "dev_press": (8, ["--maxed", "--zone=vineyard", "--hour=16.5", *HUD_OFF]),
+    "dev_bakery": (6, ["--estate", "--zone=yard", "--hour=19.3", *HUD_OFF]),
+    "dev_cart": (8, ["--maxed", "--zone=home", "--hour=10", *HUD_OFF]),
+    "dev_dusk": (12, ["--maxed", "--zone=vineyard", "--hour=19.4", *HUD_OFF]),
 }
 # The trailer's shots, and each vertical cut's. Vertical shots are all without the interface, since its panels are laid
 # out for a wide screen.

@@ -1,0 +1,152 @@
+"""Make a narrated dev log short for YouTube Shorts, Reels and TikTok: the narration is spoken by ElevenLabs, the
+estate shots are recorded in movie mode like the trailer's, and game/tools/trailer/devlog.gd cuts them together with
+captions that follow the words.
+
+Usage:
+  python tools/trailer/make_devlog.py lead_wine          voices and records whatever is missing, then renders
+  python tools/trailer/make_devlog.py lead_wine voice    speaks the narration again
+  python tools/trailer/make_devlog.py lead_wine shots    records the shots again
+  python tools/trailer/make_devlog.py lead_wine render   renders from the voice and shots already made
+
+The narration needs ELEVENLABS_API_KEY in the environment. Each episode renders twice into its own folder in
+marketing/recordings/videos/: with the game's music, and with no music for posting under a trending sound.
+"""
+import base64
+import json
+import os
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import make_trailer as trailer  # noqa: E402
+
+VOICE_ID = "iP95p4xoKVk53GoZ742B"
+MODEL = "eleven_v4"
+VOICE_LUFS = -22.0
+EPISODES = {
+    "lead_wine": {
+        "folder": "dev_lead_wine",
+        # Each take is spoken in one go, so its sentences keep their natural rhythm; the edit cuts between takes.
+        "takes": [
+            "Day 47 of making a cozy Roman farming game. Today, I made the wine historically accurate. Romans boiled "
+            "their grape juice in lead pots. The lead made it sweeter. Lead. The poison. They put it in their wine. "
+            "They put it in their food. So now your wine is sweeter, it sells for more, and...",
+            "Anyway. The wine is normal again. Follow for day 48.",
+        ],
+        "shots": ["dev_hills", "dev_press", "dev_cellar", "dev_bakery", "dev_cart", "dev_dusk"],
+        "title": "Day 47 of making a cozy Roman farming game",
+        "description": "Today I made the wine historically accurate. Romans really did boil grape juice in lead pots to "
+                       "sweeten it. Farmus Maximus is a cozy Roman farming game coming to Steam. Follow for day 48.",
+    },
+}
+
+
+def voice(episode, out):
+    """Speaks each take and saves it as a .wav with a list of its words and when each is said."""
+    key = os.environ.get("ELEVENLABS_API_KEY")
+    if not key:
+        sys.exit("set ELEVENLABS_API_KEY to speak the narration")
+    out.mkdir(parents=True, exist_ok=True)
+    for i, text in enumerate(episode["takes"]):
+        req = urllib.request.Request(
+            f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps",
+            data=json.dumps({"text": text, "model_id": MODEL}).encode(),
+            headers={"xi-api-key": key, "Content-Type": "application/json"})
+        with urllib.request.urlopen(req) as r:
+            result = json.load(r)
+        mp3 = out / f"take_{i}.mp3"
+        mp3.write_bytes(base64.b64decode(result["audio_base64"]))
+        to_wav(mp3, out / f"take_{i}.wav")
+        (out / f"take_{i}.json").write_text(json.dumps(words(result["alignment"]), indent=1))
+
+
+def to_wav(mp3, wav):
+    """Saves a take at the same loudness as the others, since each is spoken separately and comes back a little louder
+    or quieter."""
+    probe = subprocess.run([str(trailer.FFMPEG), "-hide_banner", "-nostats", "-i", str(mp3), "-af", "ebur128", "-f", "null",
+                            "-"], capture_output=True, text=True, check=True).stderr
+    loudness = float(probe[probe.rindex("I:"):].split()[1])
+    subprocess.run([str(trailer.FFMPEG), "-y", "-loglevel", "error", "-i", str(mp3), "-af", f"volume={VOICE_LUFS - loudness}dB",
+                    "-ar", "44100", "-ac", "1", str(wav)], check=True)
+
+
+def words(alignment):
+    """Groups the characters ElevenLabs timed into words, each with its text, start and end in seconds."""
+    found = []
+    current = None
+    for ch, start, end in zip(alignment["characters"], alignment["character_start_times_seconds"],
+                              alignment["character_end_times_seconds"]):
+        if ch.isspace():
+            current = None
+            continue
+        if current is None:
+            current = {"text": "", "start": start, "end": end}
+            found.append(current)
+        current["text"] += ch
+        current["end"] = end
+    return found
+
+
+def render(name, episode, voice_dir, music):
+    fmt = trailer.FORMATS["short"]
+    folder = trailer.VIDEOS / episode["folder"]
+    folder.mkdir(parents=True, exist_ok=True)
+    stem = episode["folder"] + ("" if music else "_no_music")
+    avi = trailer.WORK / f"{stem}.avi"
+    trailer.godot(["--write-movie", str(avi), "--fixed-fps", str(trailer.FPS), "--quit-after", str(90 * trailer.FPS),
+                   "res://tools/trailer/devlog.tscn", "--", "--readonly", *trailer.window(fmt), f"--shots={fmt['shots']}",
+                   f"--voice={voice_dir}", f"--episode={name}", *([] if music else ["--no-music"])], fmt["size"])
+    mp4 = folder / f"{stem}.mp4"
+    encode(avi, mp4)
+    avi.unlink()
+    print(f"ready: {mp4}")
+
+
+def encode(avi, mp4):
+    """H.264 in the standard HD colours for the phone apps, the sound brought to -14 LUFS, where Shorts, Reels and TikTok
+    play it, in two passes so the level is set once for the whole video rather than pumped from moment to moment."""
+    target = "I=-14:TP=-1.5:LRA=11"
+    # The first frame goes, picture and sound together, since the captions' layer is only drawn from the second.
+    source = ["-ss", f"{1 / trailer.FPS:.6f}", "-i", str(avi)]
+    probe = subprocess.run([str(trailer.FFMPEG), "-hide_banner", *source, "-af", f"loudnorm={target}:print_format=json",
+                            "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
+    m = json.loads(probe[probe.rindex("{"):probe.rindex("}") + 1])
+    second = (f"loudnorm={target}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+              f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    subprocess.run([str(trailer.FFMPEG), "-y", "-loglevel", "error", *source, "-af", second, "-ar", "48000",
+                    "-vf", "zscale=rangein=full:range=limited:matrixin=470bg:matrix=709,format=yuv420p",
+                    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+                    "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                    "-movflags", "+faststart", str(mp4)], check=True)
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] not in EPISODES:
+        sys.exit(f"name an episode: {', '.join(EPISODES)}")
+    name = sys.argv[1]
+    step = sys.argv[2] if len(sys.argv) > 2 else ""
+    episode = EPISODES[name]
+    voice_dir = trailer.WORK / "devlog" / name
+    fmt = trailer.FORMATS["short"]
+    if step == "voice" or (step == "" and not (voice_dir / "take_0.json").exists()):
+        voice(episode, voice_dir)
+    if step == "shots":
+        for shot in episode["shots"]:
+            trailer.record(shot, fmt)
+    elif step == "":
+        for shot in episode["shots"]:
+            if not (fmt["shots"] / shot / "f.wav").exists():
+                trailer.record(shot, fmt)
+    if step in ("", "render"):
+        folder = trailer.VIDEOS / episode["folder"]
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "title.txt").write_text(episode["title"] + "\n", encoding="utf-8")
+        (folder / "description.txt").write_text(episode["description"] + "\n", encoding="utf-8")
+        for music in (True, False):
+            render(name, episode, voice_dir, music)
+
+
+if __name__ == "__main__":
+    main()

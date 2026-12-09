@@ -327,6 +327,43 @@ func _shot_desk() -> void:
 	_look_at(Estate.VILLA_BASE.x)
 
 
+# Dev log shots: each frames one part of the finished estate close up, for the narrated dev log shorts.
+
+## The vineyard slope and the hills behind it at golden hour, drifting slowly to the left.
+func _shot_dev_hills() -> void:
+	_look_at(Game.zone_info("vineyard")["x"] + 260)
+	_pan(-40.0, 8.0)
+
+
+func _shot_dev_cellar() -> void:
+	_look_at(_building_x("cellar"))
+	_pan(-8.0, 6.0)
+
+
+## The presser treading grapes in the wine press.
+func _shot_dev_press() -> void:
+	_look_at(_building_x("wine_press"))
+
+
+func _shot_dev_bakery() -> void:
+	_shot_bakery()
+
+
+## The cart sets off for market loaded with the cellar's wine.
+func _shot_dev_cart() -> void:
+	_look_at(Estate.CART_HOME_X + 120)
+	Game.market.favourites = []
+	Game.storage = {"aged_wine": 14, "young_wine": 12}
+	await _wait(1.6)
+	Game.send_cart()
+
+
+## The vineyard at dusk, the light going, as quiet as the estate gets.
+func _shot_dev_dusk() -> void:
+	_look_at(Game.zone_info("vineyard")["x"] + 200)
+	_pan(-14.0, 10.0)
+
+
 ## The square picture for the game's social media profiles: the finished villa centred, as it shows in a circle.
 func _shot_profile() -> void:
 	_look_at(Estate.VILLA_BASE.x)
