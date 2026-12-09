@@ -9,7 +9,7 @@ Usage:
   python tools/trailer/make_devlog.py lead_wine render   renders from the voice and shots already made
 
 The narration needs ELEVENLABS_API_KEY in the environment. Each episode renders twice into its own folder in
-marketing/recordings/videos/: with the game's music, and with no music for posting under a trending sound.
+marketing/recordings/videos/dev_logs/: with the game's music, and with no music for posting under a trending sound.
 """
 import base64
 import json
@@ -25,6 +25,7 @@ import make_trailer as trailer  # noqa: E402
 VOICE_ID = "iP95p4xoKVk53GoZ742B"
 MODEL = "eleven_v4"
 VOICE_LUFS = -22.0
+DEV_LOGS = trailer.VIDEOS / "dev_logs"
 EPISODES = {
     "lead_wine": {
         "folder": "dev_lead_wine",
@@ -107,7 +108,7 @@ def words(alignment):
 
 def render(name, episode, voice_dir, music):
     fmt = trailer.FORMATS["short"]
-    folder = trailer.VIDEOS / episode["folder"]
+    folder = DEV_LOGS / episode["folder"]
     folder.mkdir(parents=True, exist_ok=True)
     stem = episode["folder"] + ("" if music else "_no_music")
     avi = trailer.WORK / f"{stem}.avi"
@@ -157,7 +158,7 @@ def main():
             if not (fmt["shots"] / shot / "f.wav").exists():
                 trailer.record(shot, fmt)
     if step in ("", "render"):
-        folder = trailer.VIDEOS / episode["folder"]
+        folder = DEV_LOGS / episode["folder"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "title.txt").write_text(episode["title"] + "\n", encoding="utf-8")
         (folder / "description.txt").write_text(episode["description"] + "\n", encoding="utf-8")

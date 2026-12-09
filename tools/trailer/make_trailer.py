@@ -33,13 +33,13 @@ DESKTOP = ROOT / "marketing" / "desktop.png"
 # Each cut's finished file.
 NAMES = {
     "trailer": "steam_trailer/steam_trailer.avi",
-    "ruin_to_life": "short_ruin_to_life/short_ruin_to_life.avi",
-    "day_1_vs_day_120": "short_day_1_vs_day_120/short_day_1_vs_day_120.avi",
-    "pet_the_dog": "short_you_can_pet_the_dog/short_you_can_pet_the_dog.avi",
-    "cozy_sounds": "short_cozy_sounds/short_cozy_sounds.avi",
-    "on_my_desktop": "short_on_my_desktop/short_on_my_desktop.avi",
-    "meet_the_staff": "short_meet_the_staff/short_meet_the_staff.avi",
-    "one_day": "short_one_day/short_one_day.avi",
+    "ruin_to_life": "ads/short_ruin_to_life/short_ruin_to_life.avi",
+    "day_1_vs_day_120": "ads/short_day_1_vs_day_120/short_day_1_vs_day_120.avi",
+    "pet_the_dog": "ads/short_you_can_pet_the_dog/short_you_can_pet_the_dog.avi",
+    "cozy_sounds": "ads/short_cozy_sounds/short_cozy_sounds.avi",
+    "on_my_desktop": "ads/short_on_my_desktop/short_on_my_desktop.avi",
+    "meet_the_staff": "ads/short_meet_the_staff/short_meet_the_staff.avi",
+    "one_day": "ads/short_one_day/short_one_day.avi",
     "play_store": "play_store_trailer/play_store_trailer.avi",
     # The App Store preview is kept as the frames Godot wrote rather than an .avi, so the one encode it is given is the
     # H.264 Apple takes; pixel art loses something to every encode it passes through.
