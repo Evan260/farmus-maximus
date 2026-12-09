@@ -18,8 +18,8 @@ const BRAY := 0.55
 ## that moment of the recording falls on the cue; `pops` are the pictures laid over them, each shown from `at` until
 ## `until`; `sounds` play at their cue, `after` seconds later.
 const LEAD_WINE := {
-	"day": 47,
-	"follow": "Follow for day 48",
+	"day": 4,
+	"follow": "Follow for day 5",
 	"gaps": [3.7],
 	"segments": [
 		{"shot": "dev_hills", "at": "start", "from": 1.2, "amb": "day"},
@@ -68,7 +68,7 @@ const DAY_1 := {
 	],
 	"end": "2:Follow",
 }
-const ROOF := { "day": 9, "follow": "Follow for day 10", "gaps": [0.35, 0.1],
+const ROOF := { "day": 2, "follow": "Follow for day 3", "gaps": [0.35, 0.1],
 	"segments": [ {"shot": "dev_roof", "at": "start", "sync": ["0:roof", 5.87], "amb": "day"},
 		{"shot": "dev_roof_dog", "at": "0:Dogs", "sync": ["0:Dogs", 0.6]},
 		{"shot": "dev_roof_pet", "at": "1:So", "sync": ["1:quality", 3.45]} ],
@@ -76,7 +76,7 @@ const ROOF := { "day": 9, "follow": "Follow for day 10", "gaps": [0.35, 0.1],
 		{"kind": "paw_tile", "label": "ROMAN ROOF TILE", "at": "0:roof#2", "until": "0:Dogs"},
 		{"kind": "label", "text": "QUALITY CONTROL", "at": "1:quality", "until": "2:Follow"} ],
 	"end": "2:Follow" }
-const NORTHERN_LIGHTS := { "day": 31, "follow": "Follow for day 32", "gaps": [0.6, 0.1],
+const NORTHERN_LIGHTS := { "day": 3, "follow": "Follow for day 4", "gaps": [0.6, 0.1],
 	"segments": [ {"shot": "dev_aurora", "at": "start", "sync": ["0:northern", 6.0], "amb": "night"},
 		{"shot": "dev_aurora", "at": "0:But", "sync": ["0:northern", 6.0], "zoom": 1.5, "centre": Vector2(360, 800)},
 		{"shot": "dev_aurora", "at": "1:It", "sync": ["0:northern", 6.0]} ],
@@ -84,7 +84,7 @@ const NORTHERN_LIGHTS := { "day": 31, "follow": "Follow for day 32", "gaps": [0.
 		{"kind": "stat", "value": "7%", "unit": "OF CLEAR NIGHTS", "at": "1:Seven", "until": "2:Follow"} ],
 	"sounds": [ {"at": "0:northern", "sound": "unlock", "db": -6.0} ],
 	"end": "2:Follow" }
-const SUNDIAL := { "day": 64, "follow": "Follow for day 65", "gaps": [0.4, 0.1],
+const SUNDIAL := { "day": 5, "follow": "Follow for day 6", "gaps": [0.4, 0.1],
 	"segments": [ {"shot": "dev_sundial", "at": "start", "sync": ["0:sundial", 6.0], "amb": "day", "zoom": 2.0, "centre": Vector2(540, 1300)},
 		{"shot": "dev_sundial_day", "at": "1:So", "from": 1.0} ],
 	"pops": [ {"kind": "label", "text": "SICILY", "under": "330 MILES SOUTH", "at": "0:Sicily", "until": "0:Everyone"},

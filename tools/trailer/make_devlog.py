@@ -34,15 +34,15 @@ EPISODES = {
         "folder": "dev_lead_wine",
         # Each take is spoken in one go, so its sentences keep their natural rhythm; the edit cuts between takes.
         "takes": [
-            "Day 47 of making a cozy Roman farming game. Today, I made the wine historically accurate. Romans boiled "
+            "Day 4 of making a cozy Roman farming game. Today, I made the wine historically accurate. Romans boiled "
             "their grape juice in lead pots. The lead made it sweeter. Lead. The poison. They put it in their wine. "
             "They put it in their food. So now your wine is sweeter, it sells for more, and...",
-            "Anyway. The wine is normal again. Follow for day 48.",
+            "Anyway. The wine is normal again. Follow for day 5.",
         ],
         "shots": ["dev_hills", "dev_press", "dev_cellar", "dev_bakery", "dev_cart", "dev_dusk"],
-        "title": "Day 47 of making a cozy Roman farming game",
+        "title": "Day 4 of making a cozy Roman farming game",
         "description": "Today I made the wine historically accurate. Romans really did boil grape juice in lead pots to "
-                       "sweeten it. Farmus Maximus is a cozy Roman farming game coming to Steam. Follow for day 48.",
+                       "sweeten it. Farmus Maximus is a cozy Roman farming game coming to Steam. Follow for day 5.",
     },
     "day_1": {
         "folder": "dev_day_1",
@@ -63,44 +63,44 @@ EPISODES = {
     "roof": {
         "folder": "dev_roof",
         "takes": [
-            "Day 9 of making a cozy Roman farming game. Today I added a roof. Three tiles. Then I read archaeologists keep "
+            "Day 2 of making a cozy Roman farming game. Today I added a roof. Three tiles. Then I read archaeologists keep "
             "finding Roman roof tiles with dog paw prints in them. Dogs walked on the clay while it dried. Nobody stopped "
             "them.",
             "So the dog is now in charge of quality control.",
-            "Follow for day 10.",
+            "Follow for day 3.",
         ],
         "shots": ["dev_roof", "dev_roof_dog", "dev_roof_pet"],
-        "title": "Day 9 of making a cozy Roman farming game",
+        "title": "Day 2 of making a cozy Roman farming game",
         "description": "Archaeologists really do keep finding Roman roof tiles with dog paw prints in them. Farmus Maximus is "
-                       "a cozy Roman farming game coming to Steam. Follow for day 10.",
+                       "a cozy Roman farming game coming to Steam. Follow for day 3.",
     },
     "northern_lights": {
         "folder": "dev_northern_lights",
         "takes": [
-            "Day 31 of making a cozy Roman farming game. Today I added the northern lights. They almost never reach "
+            "Day 3 of making a cozy Roman farming game. Today I added the northern lights. They almost never reach "
             "Italy. But once, in Roman times, they did. People thought their port town was on fire. The fire brigade "
             "rushed over to put it out.",
             "It was the sky. So now they're rare. Seven percent of nights.",
-            "Follow for day 32.",
+            "Follow for day 4.",
         ],
         "shots": ["dev_aurora"],
-        "title": "Day 31 of making a cozy Roman farming game",
+        "title": "Day 3 of making a cozy Roman farming game",
         "description": "A Roman writer recorded the night the sky glowed and the fire brigade rushed to save Rome's port from "
                        "a fire that wasn't there. Farmus Maximus is a cozy Roman farming game coming to Steam. Follow for "
-                       "day 32.",
+                       "day 4.",
     },
     "sundial": {
         "folder": "dev_sundial",
         "takes": [
-            "Day 64 of making a cozy Roman farming game. Today I added a sundial. Then I read Rome once got a sundial "
+            "Day 5 of making a cozy Roman farming game. Today I added a sundial. Then I read Rome once got a sundial "
             "from Sicily. It was set for Sicily, so in Rome it was wrong. Everyone used it anyway. For ninety-nine years.",
             "So mine is wrong too. A fix is coming. In ninety-nine years.",
-            "Follow for day 65.",
+            "Follow for day 6.",
         ],
         "shots": ["dev_sundial", "dev_sundial_day"],
-        "title": "Day 64 of making a cozy Roman farming game",
+        "title": "Day 5 of making a cozy Roman farming game",
         "description": "Rome really did tell the time by a sundial made for Sicily, wrong, for 99 years. Farmus Maximus is a "
-                       "cozy Roman farming game coming to Steam. Follow for day 65.",
+                       "cozy Roman farming game coming to Steam. Follow for day 6.",
     },
 }
 

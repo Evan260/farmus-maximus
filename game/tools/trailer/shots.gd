@@ -372,7 +372,7 @@ func _shot_dev_day1() -> void:
 	add_child(day)
 
 
-## Day 9 of the dev log: the scaffold rises round the ruin and comes down on the restored farmhouse and its new roof.
+## Day 2 of the dev log: the scaffold rises round the ruin and comes down on the restored farmhouse and its new roof.
 func _shot_dev_roof() -> void:
 	_shot_restore(3.6, 2.2)
 
@@ -426,7 +426,7 @@ func _shot_dev_roof_pet() -> void:
 	await _click_on(dog.position + Vector2(0, -8), true, dog.pet)
 
 
-## Day 31: the night sky over the farmhouse, the northern lights fading in six seconds into the shot.
+## Day 3: the night sky over the farmhouse, the northern lights fading in six seconds into the shot.
 func _shot_dev_aurora() -> void:
 	_look_at(Estate.VILLA_BASE.x)
 	_fade_aurora(6.0, 1.6)
@@ -445,7 +445,7 @@ func _fade_aurora(at: float, seconds: float) -> void:
 	tree_exiting.connect(func() -> void: RenderingServer.frame_pre_draw.disconnect(lay_over))
 
 
-## Day 64: the yard, where the sundial drops into place six seconds into the shot.
+## Day 5: the yard, where the sundial drops into place six seconds into the shot.
 func _shot_dev_sundial() -> void:
 	var x := float(Game.decoration_info("sundial")["x"])
 	_look_at(x)
