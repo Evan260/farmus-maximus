@@ -31,7 +31,7 @@ VOICE_LUFS = -22.0
 DEV_LOGS = trailer.VIDEOS / "dev_logs"
 EPISODES = {
     "lead_wine": {
-        "folder": "dev_lead_wine",
+        "folder": "dev_day_4",
         # Each take is spoken in one go, so its sentences keep their natural rhythm; the edit cuts between takes.
         "takes": [
             "Day 4 of making a cozy Roman farming game. Today, I made the wine historically accurate. Romans boiled "
@@ -61,7 +61,7 @@ EPISODES = {
                        "Maximus is a cozy Roman farming game coming to Steam. Follow for day 2.",
     },
     "roof": {
-        "folder": "dev_roof",
+        "folder": "dev_day_2",
         "takes": [
             "Day 2 of making a cozy Roman farming game. Today I added a roof. Three tiles. Then I read archaeologists keep "
             "finding Roman roof tiles with dog paw prints in them. Dogs walked on the clay while it dried. Nobody stopped "
@@ -75,7 +75,7 @@ EPISODES = {
                        "a cozy Roman farming game coming to Steam. Follow for day 3.",
     },
     "northern_lights": {
-        "folder": "dev_northern_lights",
+        "folder": "dev_day_3",
         "takes": [
             "Day 3 of making a cozy Roman farming game. Today I added the northern lights. They almost never reach "
             "Italy. But once, in Roman times, they did. People thought their port town was on fire. The fire brigade "
@@ -90,7 +90,7 @@ EPISODES = {
                        "day 4.",
     },
     "sundial": {
-        "folder": "dev_sundial",
+        "folder": "dev_day_5",
         "takes": [
             "Day 5 of making a cozy Roman farming game. Today I added a sundial. Then I read Rome once got a sundial "
             "from Sicily. It was set for Sicily, so in Rome it was wrong. Everyone used it anyway. For ninety-nine years.",
