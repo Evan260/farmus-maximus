@@ -364,6 +364,14 @@ func _shot_dev_dusk() -> void:
 	_pan(-14.0, 10.0)
 
 
+## Day 1 of the dev log, played out on the estate by day_one.gd on the narrator's words.
+func _shot_dev_day1() -> void:
+	_look_at(Estate.VILLA_BASE.x)
+	var day: Node = load("res://tools/trailer/day_one.gd").new()
+	day.m = m
+	add_child(day)
+
+
 ## The square picture for the game's social media profiles: the finished villa centred, as it shows in a circle.
 func _shot_profile() -> void:
 	_look_at(Estate.VILLA_BASE.x)

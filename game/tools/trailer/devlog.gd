@@ -1,7 +1,9 @@
 extends Node
 ## A narrated dev log short: the estate shots cut on the narrator's words, captions that light up word by word,
-## pictures that pop up as the narrator names things, a staged commit in a terminal, and the end card.
-## tools/trailer/make_devlog.py renders it in movie mode, so this runs exactly once per frame.
+## pictures that pop up as the narrator names things, a staged commit in a terminal, and the end card. The episodes and
+## their timing are in devlog_plan.gd. tools/trailer/make_devlog.py renders it in movie mode, so this runs once per frame.
+
+const DevlogPlan := preload("res://tools/trailer/devlog_plan.gd")
 
 const FPS := 30.0
 const SIZE := Vector2(1080, 1920)
@@ -19,8 +21,7 @@ const AMBIENCE_DB := -15.0
 const SOUND_DB := 2.0
 const POP_DB := -8.0
 const KEY_DB := -6.0
-## How long the terminal stays on screen, and when the commit is typed and sent, in seconds into it.
-const COMMIT_TIME := 3.7
+## When the commit is typed and sent, in seconds into the terminal.
 const TYPE_AT := 0.55
 const TYPE_RATE := 24.0
 const ENTER_GAP := 0.25
@@ -28,45 +29,25 @@ const COMMAND := "git commit -am \"Remove lead from wine\""
 ## The terminal's text size and line height in screen pixels.
 const TEXT := 38
 const LINE := 60.0
+## The frame counter's colours: smooth, then struggling.
+const FPS_GOOD := Color(0.55, 0.95, 0.45)
+const FPS_BAD := Color(1.0, 0.35, 0.3)
+## How many brays and thuds the falling herd makes, and how low the music sinks while the estate struggles.
+const HERD_BRAYS := 22
+const HERD_THUDS := 30
+const SLOW_PITCH := 0.88
+## How much louder the herd is while the narrator is quiet, and how much quieter while he talks over it.
+const HERD_LIFT := 6.0
+const HERD_DUCK := -6.0
+## How long the last of the herd takes to land once all of it has been dropped.
+const HERD_FALL := 0.6
 
-## One episode's edit. Times are given as cues: "start", "commit", or a take and a word, such as "0:lead#2" for the
-## second "lead" in the first take. `segments` are the pictures, each from `from` seconds into its recording;
-## `pops` are the pictures laid over them, each shown from `at` until `until`.
-const LEAD_WINE := {
-	"day": 47,
-	"follow": "Follow for day 48",
-	"segments": [
-		{"shot": "dev_hills", "at": "start", "from": 1.2, "amb": "day"},
-		{"shot": "dev_press", "at": "0:Today", "from": 1.0, "zoom": 2.0, "centre": Vector2(540, 1300)},
-		{"shot": "dev_cellar", "at": "0:Romans", "from": 0.8},
-		{"shot": "dev_hills", "at": "0:They", "from": 5.0, "zoom": 2.0, "centre": Vector2(560, 1300)},
-		{"shot": "dev_bakery", "at": "0:They#2", "from": 1.5, "zoom": 2.0, "centre": Vector2(540, 1300), "amb": "night"},
-		{"shot": "dev_cart", "at": "0:So", "from": 1.2, "amb": "day"},
-		{"commit": true, "at": "commit"},
-		{"shot": "dev_dusk", "at": "1:Anyway", "from": 1.0, "amb": "night"},
-	],
-	"dim": ["0:Lead#3", "0:They"],
-	"pops": [
-		{"kind": "tile", "at": "0:lead", "until": "0:They"},
-		{"kind": "stamp", "at": "0:poison", "until": "0:They"},
-		{"kind": "icon", "icon": "young_wine", "sound": "cork", "at": "0:wine#2", "until": "0:They#2"},
-		{"kind": "icon", "icon": "bread", "sound": "tab_2", "at": "0:food", "until": "0:So"},
-		{"kind": "coins", "at": "0:sells", "until": "commit", "from_value": 120, "to_value": 480},
-	],
-	"end": "1:Follow",
-}
-const EPISODES := {"lead_wine": LEAD_WINE}
-
-var _ep: Dictionary = LEAD_WINE
+var _plan: DevlogPlan
+var _ep: Dictionary
 var _shots_dir := ""
 var _music_on := true
 var _frame := 0
-var _total := 0.0
-## Each take's words with their times in the video, and when each take starts.
-var _words: Array = []
-var _take_start: Array[float] = []
 var _takes: Array[AudioStreamPlayer] = []
-var _commit_at := 0.0
 var _chunks: Array = []
 var _segments: Array = []
 var _pops: Array = []
@@ -97,6 +78,15 @@ var _entered := false
 var _music_stopped := false
 var _music_back := false
 var _shake := 0.0
+## The episode's sounds still to play, each with when it falls.
+var _due: Array = []
+## The falling herd's brays and thuds, all cut off when the herd is deleted.
+var _herd_sounds: Array[AudioStreamPlayer] = []
+var _herd_quiet := false
+var _fps_label: Label
+## While the estate struggles, the picture holds on one moment of the shot until the next frame would be drawn.
+var _held := 0.0
+var _next_picture := 0.0
 
 
 func _ready() -> void:
@@ -105,20 +95,28 @@ func _ready() -> void:
 	for bus in ["Music", "Ambience", "Effects"]:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index(bus), true)
 	var voice_dir := ""
+	var episode := "lead_wine"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--shots="):
 			_shots_dir = arg.trim_prefix("--shots=")
 		elif arg.begins_with("--voice="):
 			voice_dir = arg.trim_prefix("--voice=")
 		elif arg.begins_with("--episode="):
-			_ep = EPISODES[arg.trim_prefix("--episode=")]
+			episode = arg.trim_prefix("--episode=")
 		elif arg == "--no-music":
 			_music_on = false
 	_key_rng.seed = 3
-	_load_takes(voice_dir)
+	_plan = DevlogPlan.new(episode, voice_dir)
+	_ep = _plan.ep
+	for i in _plan.words.size():
+		var p := AudioStreamPlayer.new()
+		p.stream = AudioStreamWAV.load_from_file(voice_dir.path_join("take_%d.wav" % i))
+		p.volume_db = VOICE_DB
+		add_child(p)
+		_takes.append(p)
 	_build()
 	_build_terminal()
-	_plan()
+	_lay_out()
 	_music = AudioStreamPlayer.new()
 	_music.stream = load(MUSIC)
 	_music.volume_db = MUSIC_DB
@@ -138,69 +136,31 @@ func _ready() -> void:
 		_beds[name] = bed
 	for k in 3:
 		_keys.append(load("res://assets/audio/sfx/click_%d.ogg" % (k + 1)))
-
-
-## Reads each take's sound and words; the first starts a moment in, the second after the terminal.
-func _load_takes(dir: String) -> void:
-	var k := 0
-	while FileAccess.file_exists(dir.path_join("take_%d.wav" % k)):
-		var words: Array = JSON.parse_string(FileAccess.get_file_as_string(dir.path_join("take_%d.json" % k)))
-		_words.append(words)
-		var p := AudioStreamPlayer.new()
-		p.stream = AudioStreamWAV.load_from_file(dir.path_join("take_%d.wav" % k))
-		p.volume_db = VOICE_DB
-		add_child(p)
-		_takes.append(p)
-		k += 1
-	_take_start.append(0.25)
-	# The last word of the first take trails off, so the terminal cuts in just after it.
-	_commit_at = _take_start[0] + float(_words[0][-1]["end"]) + 0.25
-	if _words.size() > 1:
-		_take_start.append(_commit_at + COMMIT_TIME + 0.15)
-	_total = _take_start[-1] + float(_words[-1][-1]["end"]) + 1.9
-
-
-## When a cue falls, in seconds into the video.
-func _cue(cue: String) -> float:
-	if cue == "start":
-		return 0.0
-	if cue == "commit":
-		return _commit_at
-	var take := int(cue.get_slice(":", 0))
-	var word := cue.get_slice(":", 1)
-	var nth := int(word.get_slice("#", 1)) if word.contains("#") else 1
-	word = word.get_slice("#", 0).to_lower()
-	for w in _words[take]:
-		if _bare(String(w["text"])).to_lower() == word:
-			nth -= 1
-			if nth == 0:
-				return _take_start[take] + float(w["start"])
-	push_error("devlog: no cue %s" % cue)
-	return 0.0
-
-
-static func _bare(text: String) -> String:
-	return text.rstrip(".,!?")
+	if _ep.has("flood"):
+		_plan_herd_sounds()
 
 
 ## Turns the cues into times and the words into caption lines of a few words each.
-func _plan() -> void:
+func _lay_out() -> void:
 	for seg in _ep["segments"]:
 		var s: Dictionary = seg.duplicate()
-		s["time"] = _cue(String(seg["at"]))
+		s["time"] = _plan.cue(String(seg["at"]))
 		_segments.append(s)
 	for pop in _ep["pops"]:
 		var p: Dictionary = pop.duplicate()
-		p["time"] = _cue(String(pop["at"]))
-		p["end"] = _cue(String(pop["until"]))
+		p["time"] = _plan.cue(String(pop["at"]))
+		p["end"] = _plan.cue(String(pop["until"]))
 		p["node"] = _pop_node(p)
 		p["played"] = false
 		_pops.append(p)
-	for take in _words.size():
+	for sound in _ep.get("sounds", []):
+		_due.append({"time": _plan.cue(String(sound["at"])) + float(sound.get("after", 0.0)), "sound": sound["sound"],
+			"db": float(sound.get("db", 0.0)), "pitch": float(sound.get("pitch", 1.0))})
+	for take in _plan.words.size():
 		var chunk: Array = []
-		for w in _words[take]:
-			chunk.append({"text": String(w["text"]), "start": _take_start[take] + float(w["start"]),
-				"end": _take_start[take] + float(w["end"])})
+		for w in _plan.words[take]:
+			chunk.append({"text": String(w["text"]), "start": _plan.take_start[take] + float(w["start"]),
+				"end": _plan.take_start[take] + float(w["end"])})
 			var text := String(w["text"])
 			var length := 0
 			for c in chunk:
@@ -216,6 +176,31 @@ func _plan() -> void:
 		if k + 1 < _chunks.size():
 			until = float(_chunks[k + 1][0]["start"])
 		_chunks[k] = {"words": _chunks[k], "start": float(_chunks[k][0]["start"]), "end": until}
+
+
+## The herd's brays and thuds, more of them as more donkeys fall, each with its own pitch.
+func _plan_herd_sounds() -> void:
+	var flood: Dictionary = _ep["flood"]
+	var start := _plan.cue(flood["start"])
+	var span := _plan.cue(flood["full"]) + HERD_FALL - start
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 500
+	for i in HERD_BRAYS + HERD_THUDS:
+		var bray := i < HERD_BRAYS
+		# The thuds come as fast as the herd lands, which is fastest at the end; the brays go up from the first.
+		var time := start + span * (rng.randf() if bray else sqrt(rng.randf()))
+		var db := rng.randf_range(-15.0, -9.0) if bray else rng.randf_range(-18.0, -12.0)
+		_due.append({"time": time, "herd": true, "sound": "donkey_1" if bray else "thump_%d" % rng.randi_range(1, 2),
+			"db": db + (HERD_DUCK if _speaking(time) else HERD_LIFT),
+			"pitch": rng.randf_range(0.7, 1.35) if bray else rng.randf_range(0.6, 1.1)})
+
+
+## Whether the narrator is talking at a moment of the edit.
+func _speaking(time: float) -> bool:
+	for i in _takes.size():
+		if time >= _plan.take_start[i] and time < _plan.take_start[i] + _takes[i].stream.get_length():
+			return true
+	return false
 
 
 # Building --------------------------------------------------------------------
@@ -265,6 +250,10 @@ func _build() -> void:
 	_line = _label(String(_ep["follow"]), 16, _scroll.position + Vector2(0, -1), _scroll.texture.get_width(), 54)
 	_line.add_theme_color_override("font_color", INK)
 	_line.add_theme_constant_override("outline_size", 0)
+	# A frame counter like the one a game shows while it is being made, for the episode that overloads the estate.
+	_fps_label = _label("", 16, Vector2(10, 124), 120)
+	_fps_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_fps_label.visible = false
 
 
 func _label(text: String, size: int, at: Vector2, width: float, height := 0.0) -> Label:
@@ -316,6 +305,10 @@ func _pop_node(p: Dictionary) -> Control:
 			tex.scale = Vector2(2, 2)
 			node.size = Vector2(64, 64)
 			node.add_child(tex)
+			if p.has("label"):
+				node.size = Vector2(160, 86)
+				tex.position.x = 48
+				_light(_child_label(node, String(p["label"]), 16, Vector2(0, 66), 160))
 		"coins":
 			node.size = Vector2(160, 64)
 			var tex := TextureRect.new()
@@ -324,6 +317,10 @@ func _pop_node(p: Dictionary) -> Control:
 			node.add_child(tex)
 			var l := _child_label(node, "", 32, Vector2(70, 12), 120, HORIZONTAL_ALIGNMENT_LEFT)
 			l.name = "Value"
+		"counter":
+			node.size = Vector2(160, 64)
+			_light(_child_label(node, "", 32, Vector2(0, 0), 160)).name = "Value"
+			_light(_child_label(node, "DONKEYS", 16, Vector2(0, 40), 160)).name = "Unit"
 	node.pivot_offset = node.size / 2.0
 	node.position = (middle - node.size / 2.0).round()
 	node.visible = false
@@ -342,6 +339,14 @@ func _child_label(parent: Control, text: String, size: int, at: Vector2, width: 
 	l.position = at
 	l.size = Vector2(width, size + 4)
 	parent.add_child(l)
+	return l
+
+
+## Cream letters outlined in ink, for words standing on the sky rather than on a card.
+func _light(l: Label) -> Label:
+	l.add_theme_color_override("font_color", CREAM)
+	l.add_theme_color_override("font_outline_color", INK)
+	l.add_theme_constant_override("outline_size", 4)
 	return l
 
 
@@ -424,11 +429,11 @@ func _mono(text: String, size: int, colour: Color, at: Vector2) -> Label:
 
 func _process(_delta: float) -> void:
 	var t := float(_frame) / FPS
-	if t >= _total:
+	if t >= _plan.total:
 		get_tree().quit()
 		return
 	for i in _takes.size():
-		var at := _take_start[i]
+		var at := _plan.take_start[i]
 		if t >= at and t - 1.0 / FPS < at:
 			_takes[i].play()
 	var k := _segments.size() - 1
@@ -444,17 +449,30 @@ func _process(_delta: float) -> void:
 	if committing:
 		_draw_terminal(local)
 	else:
-		_draw_shot(seg, local)
+		_draw_shot(seg, _picture_time(t, local))
 	_draw_overlay(t, committing)
+	_play_due(t)
 	_mix(t, committing)
 	_frame += 1
+
+
+## While the estate struggles under the herd, the picture only moves on when its next frame would have been drawn.
+func _picture_time(t: float, local: float) -> float:
+	var fps := _plan.fps(t) if _ep.has("flood") else 60
+	if t >= _next_picture or fps >= FPS:
+		_held = local
+		_next_picture = t + 1.0 / fps
+		if _fps_label:
+			_fps_label.text = "FPS: %d" % fps
+			_fps_label.add_theme_color_override("font_color", FPS_GOOD if fps >= FPS else FPS_BAD)
+	return _held
 
 
 func _start_segment(seg: Dictionary, t: float) -> void:
 	_sound.stop()
 	if seg.has("amb"):
 		_bed = String(seg["amb"])
-	if seg.get("commit", false):
+	if seg.get("commit", false) or not _ep.get("shot_sound", true):
 		return
 	var wav := _shots_dir.path_join(String(seg["shot"])).path_join("f.wav")
 	if FileAccess.file_exists(wav):
@@ -482,7 +500,7 @@ func _draw_shot(seg: Dictionary, local: float) -> void:
 	_picture.position = at
 	var t := float(_frame) / FPS
 	var dim: Array = _ep.get("dim", [])
-	var dark := not dim.is_empty() and t >= _cue(String(dim[0])) and t < _cue(String(dim[1]))
+	var dark := not dim.is_empty() and t >= _plan.cue(String(dim[0])) and t < _plan.cue(String(dim[1]))
 	_picture.modulate = Color(0.42, 0.42, 0.46) if dark else Color.WHITE
 
 
@@ -511,9 +529,10 @@ func _draw_terminal(local: float) -> void:
 
 
 func _draw_overlay(t: float, committing: bool) -> void:
-	var end_at := _cue(String(_ep["end"]))
+	var end_at := _plan.cue(String(_ep["end"]))
 	var ending := t >= end_at
 	_title.visible = not committing and not ending
+	_fps_label.visible = _ep.has("flood") and not ending
 	var chunk := {}
 	for c in _chunks:
 		if t >= float(c["start"]) and t < float(c["end"]):
@@ -567,6 +586,8 @@ func _draw_pop(p: Dictionary, t: float, committing: bool) -> void:
 				_play_effect(String(p["sound"]), POP_DB, 1.0)
 			"coins":
 				_play_effect("coins_1", POP_DB, 1.0)
+			"counter":
+				pass
 			_:
 				_play_effect("tab_1", POP_DB, 1.0)
 	if kind == "stamp":
@@ -589,9 +610,13 @@ func _draw_pop(p: Dictionary, t: float, committing: bool) -> void:
 		if count >= 1.0 and not p.get("rang", false):
 			p["rang"] = true
 			_play_effect("coins_2", POP_DB, 1.0)
+	elif kind == "counter":
+		var herd := _plan.herd(t)
+		(node.get_node("Value") as Label).text = str(herd)
+		(node.get_node("Unit") as Label).text = "DONKEY" if herd == 1 else "DONKEYS"
 
 
-func _play_effect(name: String, db: float, pitch: float) -> void:
+func _play_effect(name: String, db: float, pitch: float) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
 	p.stream = load("res://assets/audio/sfx/%s.ogg" % name)
 	p.volume_db = db
@@ -599,6 +624,23 @@ func _play_effect(name: String, db: float, pitch: float) -> void:
 	add_child(p)
 	p.play()
 	p.finished.connect(p.queue_free)
+	return p
+
+
+## Plays the episode's sounds as their moments come, each `db` louder or quieter than a pop.
+func _play_due(t: float) -> void:
+	for d in _due.duplicate():
+		if t >= float(d["time"]):
+			_due.erase(d)
+			var p := _play_effect(String(d["sound"]), POP_DB + float(d["db"]), float(d["pitch"]))
+			if d.get("herd", false):
+				_herd_sounds.append(p)
+	# Deleting the herd silences it at once.
+	if _ep.has("flood") and not _herd_quiet and t >= _plan.cue(_ep["flood"]["gone"]):
+		_herd_quiet = true
+		for p in _herd_sounds:
+			if is_instance_valid(p):
+				p.stop()
 
 
 func _play_key(enter: bool) -> void:
@@ -611,22 +653,27 @@ func _play_key(enter: bool) -> void:
 	p.finished.connect(p.queue_free)
 
 
-## The terminal cuts the music, the farm and its sounds dead; after it they come back quietly with the second take.
+## The terminal cuts the music, the farm and its sounds dead; after it they come back quietly with the last take. The
+## farm's sounds can also wait for a cue, and the music drags while the estate struggles.
 func _mix(t: float, committing: bool) -> void:
 	if committing and not _music_stopped:
 		_music_stopped = true
 		_music.stop()
 		_sound.stop()
-	var back := _take_start[-1]
-	if _music_on and t >= back and not _music_back:
+	var back := _plan.take_start[-1]
+	var returning := _music_stopped and t >= back
+	if _music_on and returning and not _music_back:
 		_music_back = true
 		_music.play(0.0)
-	var fade_out := clampf((_total - t) / 2.5, 0.0001, 1.0)
-	var fade_in := clampf((t - back) / 0.8, 0.0001, 1.0) if t >= back else 1.0
+	var fade_out := clampf((_plan.total - t) / 2.5, 0.0001, 1.0)
+	var fade_in := clampf((t - back) / 0.8, 0.0001, 1.0) if returning else 1.0
 	_music.volume_db = MUSIC_DB + linear_to_db(fade_out * fade_in)
+	if _ep.has("flood"):
+		_music.pitch_scale = lerpf(SLOW_PITCH, 1.0, clampf((_plan.fps(t) - 3.0) / (FPS - 3.0), 0.0, 1.0))
+	var farm_in := clampf((t - _plan.cue(_ep["ambience_from"])) / 0.6, 0.0001, 1.0) if _ep.has("ambience_from") else 1.0
 	for name in _beds:
 		var on: bool = not committing and name == _bed
-		var gain := (fade_out * (fade_in if t >= back else 1.0)) if on else 0.0001
+		var gain := fade_out * fade_in * farm_in if on else 0.0001
 		_beds[name].volume_db = AMBIENCE_DB + linear_to_db(maxf(gain, 0.0001))
 	if not committing and _sound.playing:
 		var seg: Dictionary = _segments[_current]

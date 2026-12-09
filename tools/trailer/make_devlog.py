@@ -40,6 +40,22 @@ EPISODES = {
         "description": "Today I made the wine historically accurate. Romans really did boil grape juice in lead pots to "
                        "sweeten it. Farmus Maximus is a cozy Roman farming game coming to Steam. Follow for day 48.",
     },
+    "day_1": {
+        "folder": "dev_day_1",
+        "takes": [
+            "Day 1 of making a cozy Roman farming game. Here's everything I have so far... Today I added a sky. Some "
+            "hills. A farmhouse. It's a ruin, on purpose. And a donkey. Then I read that a Roman empress kept five "
+            "hundred donkeys, just to bathe in their milk. Every day. So I added five hundred donkeys.",
+            "The game ran at three frames a second. So I deleted four hundred and ninety-nine.",
+            "Follow for day 2.",
+        ],
+        "shots": ["dev_day1"],
+        # Its shot acts on the narrator's words, so it is recorded again whenever the narration is.
+        "timed": True,
+        "title": "Day 1 of making a cozy Roman farming game",
+        "description": "A Roman empress really did keep 500 donkeys so she could bathe in their milk every day. Farmus "
+                       "Maximus is a cozy Roman farming game coming to Steam. Follow for day 2.",
+    },
 }
 
 
@@ -130,9 +146,10 @@ def main():
     episode = EPISODES[name]
     voice_dir = trailer.WORK / "devlog" / name
     fmt = trailer.FORMATS["short"]
-    if step == "voice" or (step == "" and not (voice_dir / "take_0.json").exists()):
+    voiced = step == "voice" or (step == "" and not (voice_dir / "take_0.json").exists())
+    if voiced:
         voice(episode, voice_dir)
-    if step == "shots":
+    if step == "shots" or (voiced and episode.get("timed")):
         for shot in episode["shots"]:
             trailer.record(shot, fmt)
     elif step == "":

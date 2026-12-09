@@ -97,6 +97,9 @@ SHOTS = {
     "full_day": (22, ["--maxed", "--zone=home", "--hour=5", "--aurora=horizontal", *HUD_OFF]),
     # The dev log shorts' shots, made by tools/trailer/make_devlog.py.
     "dev_hills": (9, ["--maxed", "--zone=vineyard", "--hour=17.8", *HUD_OFF]),
+    # Day 1 acts on the narrator's words, so it reads the narration's timings and is recorded again whenever it is voiced.
+    "dev_day1": (36, ["--villa=1", "--zone=home", "--hour=9.5", *HUD_OFF, f"--voice={WORK / 'devlog' / 'day_1'}",
+                      "--episode=day_1"]),
     "dev_cellar": (7, ["--maxed", "--zone=vineyard", "--hour=16.5", *HUD_OFF]),
     "dev_press": (8, ["--maxed", "--zone=vineyard", "--hour=16.5", *HUD_OFF]),
     "dev_bakery": (6, ["--estate", "--zone=yard", "--hour=19.3", *HUD_OFF]),

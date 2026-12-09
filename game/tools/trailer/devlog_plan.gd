@@ -1,0 +1,138 @@
+extends RefCounted
+## A dev log episode and its timeline: when each take of the narration starts and when each word is said, so the edit and
+## a shot that acts on the narrator's words find the same moment for a cue.
+
+## Seconds of quiet before the first take, between a take and the gap after it, between a gap and the next take, and
+## after the last word.
+const LEAD_IN := 0.25
+const GAP_LEAD := 0.25
+const GAP_TAIL := 0.15
+const END_HOLD := 1.9
+## How long something takes to drop into place on the estate, and when the donkey brays after he lands.
+const DROP := 0.3
+const BRAY := 0.55
+
+## One episode's edit. Times are given as cues: "start", "gap:0" for the pause after the first take, or a take and a
+## word, such as "0:lead#2" for the second "lead" in the first take. `gaps` are the pauses after each take but the last;
+## `segments` are the pictures, each from `from` seconds into its recording; `pops` are the pictures laid over them,
+## each shown from `at` until `until`; `sounds` play at their cue, `after` seconds later.
+const LEAD_WINE := {
+	"day": 47,
+	"follow": "Follow for day 48",
+	"gaps": [3.7],
+	"segments": [
+		{"shot": "dev_hills", "at": "start", "from": 1.2, "amb": "day"},
+		{"shot": "dev_press", "at": "0:Today", "from": 1.0, "zoom": 2.0, "centre": Vector2(540, 1300)},
+		{"shot": "dev_cellar", "at": "0:Romans", "from": 0.8},
+		{"shot": "dev_hills", "at": "0:They", "from": 5.0, "zoom": 2.0, "centre": Vector2(560, 1300)},
+		{"shot": "dev_bakery", "at": "0:They#2", "from": 1.5, "zoom": 2.0, "centre": Vector2(540, 1300), "amb": "night"},
+		{"shot": "dev_cart", "at": "0:So", "from": 1.2, "amb": "day"},
+		{"commit": true, "at": "gap:0"},
+		{"shot": "dev_dusk", "at": "1:Anyway", "from": 1.0, "amb": "night"},
+	],
+	"dim": ["0:Lead#3", "0:They"],
+	"pops": [
+		{"kind": "tile", "at": "0:lead", "until": "0:They"},
+		{"kind": "stamp", "at": "0:poison", "until": "0:They"},
+		{"kind": "icon", "icon": "young_wine", "sound": "cork", "at": "0:wine#2", "until": "0:They#2"},
+		{"kind": "icon", "icon": "bread", "sound": "tab_2", "at": "0:food", "until": "0:So"},
+		{"kind": "coins", "at": "0:sells", "until": "gap:0", "from_value": 120, "to_value": 480},
+	],
+	"end": "1:Follow",
+}
+## The estate starts as bare ground on an empty grey screen; `reveals` say when each part of it arrives, and `flood` when
+## the herd starts to rain down, when it is complete, and when all but one donkey are deleted.
+const DAY_1 := {
+	"day": 1,
+	"follow": "Follow for day 2",
+	"gaps": [1.2, 1.0],
+	"shot_sound": false,
+	"ambience_from": "0:sky",
+	"segments": [{"shot": "dev_day1", "at": "start", "from": 1.0, "amb": "day"}],
+	"reveals": {"sky": "0:sky", "hills": "0:hills", "house": "0:farmhouse", "donkey": "0:donkey", "bray": "gap:1"},
+	"flood": {"start": "0:added#2", "full": "1:ran", "gone": "1:deleted", "count": 500},
+	"pops": [
+		{"kind": "icon", "icon": "laurel", "label": "EMPRESS", "sound": "tab_1", "at": "0:empress", "until": "0:just"},
+		{"kind": "icon", "icon": "milk", "label": "MILK BATH", "sound": "tab_2", "at": "0:milk", "until": "0:added#2"},
+		{"kind": "counter", "at": "0:added#2", "until": "2:Follow"},
+	],
+	"sounds": [
+		{"at": "0:sky", "sound": "unlock", "db": -6.0},
+		{"at": "0:hills", "sound": "thump_1", "pitch": 0.7, "after": DROP},
+		{"at": "0:farmhouse", "sound": "built", "db": -6.0},
+		{"at": "0:farmhouse", "sound": "thump_2", "pitch": 0.8, "after": DROP},
+		{"at": "0:donkey", "sound": "thump_2", "after": DROP},
+		{"at": "0:donkey", "sound": "donkey_1", "after": DROP + BRAY},
+		{"at": "gap:1", "sound": "donkey_1", "pitch": 0.85},
+	],
+	"end": "2:Follow",
+}
+const EPISODES := {"lead_wine": LEAD_WINE, "day_1": DAY_1}
+
+var ep: Dictionary
+## Each take's words, with their times in the take.
+var words: Array = []
+var take_start: Array[float] = []
+var gap_start: Array[float] = []
+var total := 0.0
+var _cues := {}
+
+
+func _init(name: String, voice_dir: String) -> void:
+	ep = EPISODES[name]
+	while FileAccess.file_exists(voice_dir.path_join("take_%d.json" % words.size())):
+		words.append(JSON.parse_string(FileAccess.get_file_as_string(voice_dir.path_join("take_%d.json" % words.size()))))
+	var at := LEAD_IN
+	for i in words.size():
+		take_start.append(at)
+		var end := at + float(words[i][-1]["end"])
+		if i < words.size() - 1:
+			gap_start.append(end + GAP_LEAD)
+			at = gap_start[-1] + float(ep["gaps"][i]) + GAP_TAIL
+		else:
+			total = end + END_HOLD
+
+
+## When a cue falls, in seconds into the video.
+func cue(c: String) -> float:
+	if not _cues.has(c):
+		_cues[c] = _find(c)
+	return _cues[c]
+
+
+func _find(c: String) -> float:
+	if c == "start":
+		return 0.0
+	if c.begins_with("gap:"):
+		return gap_start[int(c.trim_prefix("gap:"))]
+	var take := int(c.get_slice(":", 0))
+	var word := c.get_slice(":", 1)
+	var nth := int(word.get_slice("#", 1)) if word.contains("#") else 1
+	word = word.get_slice("#", 0).to_lower()
+	for w in words[take]:
+		if bare(String(w["text"])).to_lower() == word:
+			nth -= 1
+			if nth == 0:
+				return take_start[take] + float(w["start"])
+	push_error("devlog: no cue %s" % c)
+	return 0.0
+
+
+static func bare(text: String) -> String:
+	return text.rstrip(".,!?")
+
+
+## How many donkeys stand on the estate at a moment: one, then more and more until the whole herd, then one again.
+func herd(t: float) -> int:
+	var flood: Dictionary = ep["flood"]
+	var start := cue(flood["start"])
+	if t < start or t >= cue(flood["gone"]):
+		return 1
+	var k := clampf((t - start) / (cue(flood["full"]) - start), 0.0, 1.0)
+	return 1 + int(ceil((int(flood["count"]) - 1) * k * k))
+
+
+## The frame rate the estate manages with the donkeys on it at that moment.
+func fps(t: float) -> int:
+	var n := herd(t)
+	return 60 if n <= 40 else clampi(roundi(60.0 * pow(40.0 / n, 1.2)), 3, 60)
