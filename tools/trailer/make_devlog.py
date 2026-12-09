@@ -14,8 +14,11 @@ marketing/recordings/videos/dev_logs/: with the game's music, and with no music 
 import base64
 import json
 import os
+import random
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -57,6 +60,48 @@ EPISODES = {
         "description": "A Roman empress really did keep 500 donkeys so she could bathe in their milk every day. Farmus "
                        "Maximus is a cozy Roman farming game coming to Steam. Follow for day 2.",
     },
+    "roof": {
+        "folder": "dev_roof",
+        "takes": [
+            "Day 9 of making a cozy Roman farming game. Today I added a roof. Three tiles. Then I read archaeologists keep "
+            "finding Roman roof tiles with dog paw prints in them. Dogs walked on the clay while it dried. Nobody stopped "
+            "them.",
+            "So the dog is now in charge of quality control.",
+            "Follow for day 10.",
+        ],
+        "shots": ["dev_roof", "dev_roof_dog", "dev_roof_pet"],
+        "title": "Day 9 of making a cozy Roman farming game",
+        "description": "Archaeologists really do keep finding Roman roof tiles with dog paw prints in them. Farmus Maximus is "
+                       "a cozy Roman farming game coming to Steam. Follow for day 10.",
+    },
+    "northern_lights": {
+        "folder": "dev_northern_lights",
+        "takes": [
+            "Day 31 of making a cozy Roman farming game. Today I added the northern lights. They almost never reach "
+            "Italy. But once, in Roman times, they did. People thought their port town was on fire. The fire brigade "
+            "rushed over to put it out.",
+            "It was the sky. So now they're rare. Seven percent of nights.",
+            "Follow for day 32.",
+        ],
+        "shots": ["dev_aurora"],
+        "title": "Day 31 of making a cozy Roman farming game",
+        "description": "A Roman writer recorded the night the sky glowed and the fire brigade rushed to save Rome's port from "
+                       "a fire that wasn't there. Farmus Maximus is a cozy Roman farming game coming to Steam. Follow for "
+                       "day 32.",
+    },
+    "sundial": {
+        "folder": "dev_sundial",
+        "takes": [
+            "Day 64 of making a cozy Roman farming game. Today I added a sundial. Then I read Rome once got a sundial "
+            "from Sicily. It was set for Sicily, so in Rome it was wrong. Everyone used it anyway. For ninety-nine years.",
+            "So mine is wrong too. A fix is coming. In ninety-nine years.",
+            "Follow for day 65.",
+        ],
+        "shots": ["dev_sundial", "dev_sundial_day"],
+        "title": "Day 64 of making a cozy Roman farming game",
+        "description": "Rome really did tell the time by a sundial made for Sicily, wrong, for 99 years. Farmus Maximus is a "
+                       "cozy Roman farming game coming to Steam. Follow for day 65.",
+    },
 }
 
 
@@ -71,12 +116,23 @@ def voice(episode, out):
             f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps",
             data=json.dumps({"text": text, "model_id": MODEL}).encode(),
             headers={"xi-api-key": key, "Content-Type": "application/json"})
-        with urllib.request.urlopen(req) as r:
-            result = json.load(r)
+        result = speak(req)
         mp3 = out / f"take_{i}.mp3"
         mp3.write_bytes(base64.b64decode(result["audio_base64"]))
         to_wav(mp3, out / f"take_{i}.wav")
         (out / f"take_{i}.json").write_text(json.dumps(words(result["alignment"]), indent=1))
+
+
+def speak(req):
+    """Sends one take, waiting and trying again while the account is busy with other requests."""
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 5:
+                raise
+            time.sleep(20 + random.random() * 40)
 
 
 def to_wav(mp3, wav):

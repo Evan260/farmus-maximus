@@ -100,6 +100,12 @@ SHOTS = {
     # Day 1 acts on the narrator's words, so it reads the narration's timings and is recorded again whenever it is voiced.
     "dev_day1": (36, ["--villa=1", "--zone=home", "--hour=9.5", *HUD_OFF, f"--voice={WORK / 'devlog' / 'day_1'}",
                       "--episode=day_1"]),
+    "dev_roof": (15, ["--villa=1", "--zone=home", "--hour=9.5", *HUD_OFF]),
+    "dev_roof_dog": (7, ["--villa=2", "--zone=home", "--hour=9.5", *HUD_OFF]),
+    "dev_roof_pet": (12, ["--villa=2", "--zone=home", "--hour=9.5", *HUD_OFF]),
+    "dev_aurora": (30, ["--maxed", "--zone=home", "--hour=22", "--aurora=vertical", *HUD_OFF]),
+    "dev_sundial": (20, ["--maxed", "--zone=yard", "--hour=10.5", *HUD_OFF]),
+    "dev_sundial_day": (11, ["--maxed", "--zone=yard", "--hour=8", *HUD_OFF]),
     "dev_cellar": (7, ["--maxed", "--zone=vineyard", "--hour=16.5", *HUD_OFF]),
     "dev_press": (8, ["--maxed", "--zone=vineyard", "--hour=16.5", *HUD_OFF]),
     "dev_bakery": (6, ["--estate", "--zone=yard", "--hour=19.3", *HUD_OFF]),

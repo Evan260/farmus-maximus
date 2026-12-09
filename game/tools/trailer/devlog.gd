@@ -13,6 +13,10 @@ const CREAM := Color(0.99, 0.95, 0.86)
 const INK := Color(0.29, 0.18, 0.14)
 const GOLD := Color(1.0, 0.8, 0.35)
 const POISON_RED := Color(0.8, 0.16, 0.14)
+## A Roman roof tile's fired clay, its raised edges, and the prints pressed into it.
+const TERRACOTTA := Color(0.78, 0.42, 0.26)
+const TERRACOTTA_DARK := Color(0.66, 0.33, 0.2)
+const TERRACOTTA_DEEP := Color(0.45, 0.21, 0.13)
 const MUSIC := "res://assets/audio/music/enchanted_forest.ogg"
 const VOICE_DB := 0.0
 const MUSIC_DB := -17.5
@@ -145,6 +149,9 @@ func _lay_out() -> void:
 	for seg in _ep["segments"]:
 		var s: Dictionary = seg.duplicate()
 		s["time"] = _plan.cue(String(seg["at"]))
+		# A shot can be lined up so the moment it was recorded for, given in seconds into it, falls on a word.
+		if seg.has("sync"):
+			s["from"] = float(seg["sync"][1]) - (_plan.cue(String(seg["sync"][0])) - float(s["time"]))
 		_segments.append(s)
 	for pop in _ep["pops"]:
 		var p: Dictionary = pop.duplicate()
@@ -317,10 +324,31 @@ func _pop_node(p: Dictionary) -> Control:
 			node.add_child(tex)
 			var l := _child_label(node, "", 32, Vector2(70, 12), 120, HORIZONTAL_ALIGNMENT_LEFT)
 			l.name = "Value"
-		"counter":
+		"counter", "stat":
 			node.size = Vector2(160, 64)
-			_light(_child_label(node, "", 32, Vector2(0, 0), 160)).name = "Value"
-			_light(_child_label(node, "DONKEYS", 16, Vector2(0, 40), 160)).name = "Unit"
+			_light(_child_label(node, String(p.get("value", "")), 32, Vector2(0, 0), 160)).name = "Value"
+			_light(_child_label(node, String(p.get("unit", "DONKEYS")), 16, Vector2(0, 40), 160)).name = "Unit"
+		"label":
+			# A title on the sky, made smaller if it would not fit the frame, with a line of small words under it.
+			var width := area.x - 28.0
+			var font := UiTheme._crisp(UiTheme.FONT)
+			var size := 32 if font.get_string_size(String(p["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 32).x <= width else 24
+			node.size = Vector2(width, 64)
+			_light(_child_label(node, String(p["text"]), size, Vector2(0, 0), width))
+			if p.has("under"):
+				_light(_child_label(node, String(p["under"]), 16, Vector2(0, size + 8), width))
+		"paw_tile":
+			# A Roman roof tile, flat with raised edges, with a dog's paw prints pressed into its clay.
+			node.size = Vector2(108, 92)
+			node.draw.connect(func() -> void:
+				var tile := Rect2(Vector2(10, 4), Vector2(88, 60))
+				node.draw_rect(tile, TERRACOTTA)
+				node.draw_rect(Rect2(tile.position, Vector2(6, tile.size.y)), TERRACOTTA_DARK)
+				node.draw_rect(Rect2(Vector2(tile.end.x - 6, tile.position.y), Vector2(6, tile.size.y)), TERRACOTTA_DARK)
+				node.draw_rect(tile, INK, false, 2.0)
+				for at in [Vector2(36, 48), Vector2(54, 28), Vector2(72, 48)]:
+					_paw(node, at))
+			_light(_child_label(node, String(p.get("label", "")), 16, Vector2(0, 72), 108))
 	node.pivot_offset = node.size / 2.0
 	node.position = (middle - node.size / 2.0).round()
 	node.visible = false
@@ -340,6 +368,13 @@ func _child_label(parent: Control, text: String, size: int, at: Vector2, width: 
 	l.size = Vector2(width, size + 4)
 	parent.add_child(l)
 	return l
+
+
+## A paw print pressed into clay: the pad with four toes above it.
+func _paw(node: Control, at: Vector2) -> void:
+	node.draw_rect(Rect2(at + Vector2(-5, -2), Vector2(10, 8)), TERRACOTTA_DEEP)
+	for toe in [Vector2(-8, -9), Vector2(-3, -13), Vector2(3, -13), Vector2(8, -9)]:
+		node.draw_rect(Rect2(at + toe - Vector2(2, 2), Vector2(4, 4)), TERRACOTTA_DEEP)
 
 
 ## Cream letters outlined in ink, for words standing on the sky rather than on a card.
@@ -588,6 +623,10 @@ func _draw_pop(p: Dictionary, t: float, committing: bool) -> void:
 				_play_effect("coins_1", POP_DB, 1.0)
 			"counter":
 				pass
+			"stat", "label":
+				_play_effect(String(p.get("sound", "tab_1")), POP_DB, 1.0)
+			"paw_tile":
+				_play_effect("thump_1", POP_DB, 1.2)
 			_:
 				_play_effect("tab_1", POP_DB, 1.0)
 	if kind == "stamp":

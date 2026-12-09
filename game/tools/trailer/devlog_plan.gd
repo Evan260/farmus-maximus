@@ -14,8 +14,9 @@ const BRAY := 0.55
 
 ## One episode's edit. Times are given as cues: "start", "gap:0" for the pause after the first take, or a take and a
 ## word, such as "0:lead#2" for the second "lead" in the first take. `gaps` are the pauses after each take but the last;
-## `segments` are the pictures, each from `from` seconds into its recording; `pops` are the pictures laid over them,
-## each shown from `at` until `until`; `sounds` play at their cue, `after` seconds later.
+## `segments` are the pictures, each from `from` seconds into its recording, or with `sync` [cue, seconds] started so
+## that moment of the recording falls on the cue; `pops` are the pictures laid over them, each shown from `at` until
+## `until`; `sounds` play at their cue, `after` seconds later.
 const LEAD_WINE := {
 	"day": 47,
 	"follow": "Follow for day 48",
@@ -67,7 +68,31 @@ const DAY_1 := {
 	],
 	"end": "2:Follow",
 }
-const EPISODES := {"lead_wine": LEAD_WINE, "day_1": DAY_1}
+const ROOF := { "day": 9, "follow": "Follow for day 10", "gaps": [0.35, 0.1],
+	"segments": [ {"shot": "dev_roof", "at": "start", "sync": ["0:roof", 5.87], "amb": "day"},
+		{"shot": "dev_roof_dog", "at": "0:Dogs", "sync": ["0:Dogs", 0.6]},
+		{"shot": "dev_roof_pet", "at": "1:So", "sync": ["1:quality", 3.45]} ],
+	"pops": [ {"kind": "icon", "icon": "tiles", "label": "3 TILES", "sound": "tab_2", "at": "0:Three", "until": "0:Then"},
+		{"kind": "paw_tile", "label": "ROMAN ROOF TILE", "at": "0:roof#2", "until": "0:Dogs"},
+		{"kind": "label", "text": "QUALITY CONTROL", "at": "1:quality", "until": "2:Follow"} ],
+	"end": "2:Follow" }
+const NORTHERN_LIGHTS := { "day": 31, "follow": "Follow for day 32", "gaps": [0.6, 0.1],
+	"segments": [ {"shot": "dev_aurora", "at": "start", "sync": ["0:northern", 6.0], "amb": "night"},
+		{"shot": "dev_aurora", "at": "0:But", "sync": ["0:northern", 6.0], "zoom": 1.5, "centre": Vector2(360, 800)},
+		{"shot": "dev_aurora", "at": "1:It", "sync": ["0:northern", 6.0]} ],
+	"pops": [ {"kind": "label", "text": "OSTIA", "under": "ROME'S PORT TOWN", "at": "0:port", "until": "1:It"},
+		{"kind": "stat", "value": "7%", "unit": "OF CLEAR NIGHTS", "at": "1:Seven", "until": "2:Follow"} ],
+	"sounds": [ {"at": "0:northern", "sound": "unlock", "db": -6.0} ],
+	"end": "2:Follow" }
+const SUNDIAL := { "day": 64, "follow": "Follow for day 65", "gaps": [0.4, 0.1],
+	"segments": [ {"shot": "dev_sundial", "at": "start", "sync": ["0:sundial", 6.0], "amb": "day", "zoom": 2.0, "centre": Vector2(540, 1300)},
+		{"shot": "dev_sundial_day", "at": "1:So", "from": 1.0} ],
+	"pops": [ {"kind": "label", "text": "SICILY", "under": "330 MILES SOUTH", "at": "0:Sicily", "until": "0:Everyone"},
+		{"kind": "stat", "value": "99", "unit": "YEARS", "at": "0:ninety-nine", "until": "1:So"},
+		{"kind": "label", "text": "FIX COMING", "under": "IN 99 YEARS", "at": "1:fix", "until": "2:Follow"} ],
+	"sounds": [ {"at": "0:sundial", "sound": "thump_2", "after": 0.25} ],
+	"end": "2:Follow" }
+const EPISODES := {"lead_wine": LEAD_WINE, "day_1": DAY_1, "roof": ROOF, "northern_lights": NORTHERN_LIGHTS, "sundial": SUNDIAL}
 
 var ep: Dictionary
 ## Each take's words, with their times in the take.

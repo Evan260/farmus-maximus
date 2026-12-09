@@ -372,6 +372,117 @@ func _shot_dev_day1() -> void:
 	add_child(day)
 
 
+## Day 9 of the dev log: the scaffold rises round the ruin and comes down on the restored farmhouse and its new roof.
+func _shot_dev_roof() -> void:
+	_shot_restore(3.6, 2.2)
+
+
+## The dog trots along the path in front of the restored farmhouse, the camera with it, leaving paw prints behind it.
+func _shot_dev_roof_dog() -> void:
+	var dog: Node2D = m.dog
+	dog.position.x = Estate.VILLA_BASE.x - 60.0
+	_look_at(dog.position.x)
+	await _wait(0.4)
+	dog._state = "walk"
+	dog._target_x = Estate.VILLA_BASE.x + 80.0
+	dog.sprite.flip_h = false
+	dog.sprite.play("walk")
+	_followed = dog
+	var last := dog.position.x
+	var left := true
+	while dog.position.x < dog._target_x - 1.0:
+		await get_tree().process_frame
+		if dog.position.x - last >= 9.0:
+			last = dog.position.x
+			left = not left
+			_paw_print(dog, Vector2(dog.position.x - 4.0, dog.position.y + (-1.0 if left else 2.0)))
+
+
+## A paw print pressed into the path, drawn under the dog that left it.
+func _paw_print(dog: Node2D, at: Vector2) -> void:
+	var img := Image.create(5, 4, false, Image.FORMAT_RGBA8)
+	var mark := Color(0.17, 0.1, 0.06, 0.95)
+	for px in [Vector2i(1, 0), Vector2i(3, 0), Vector2i(0, 1), Vector2i(4, 1), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2), Vector2i(1, 3), Vector2i(2, 3), Vector2i(3, 3)]:
+		img.set_pixelv(px, mark)
+	var paw := Sprite2D.new()
+	paw.texture = ImageTexture.create_from_image(img)
+	paw.centered = false
+	paw.position = at.round() - Vector2(2, 3)
+	dog.get_parent().add_child(paw)
+	dog.get_parent().move_child(paw, dog.get_index())
+
+
+## The dog sits in front of the restored farmhouse, framed from the first frame, and is petted after a few seconds.
+func _shot_dev_roof_pet() -> void:
+	for helper in m._helpers.values():
+		helper.visible = false
+	var dog: Node2D = m.dog
+	dog.position.x = Estate.VILLA_BASE.x + 24.0
+	dog.sprite.flip_h = true
+	dog._sit()
+	dog._timer = 60.0
+	_look_at(Estate.VILLA_BASE.x)
+	await _wait(3.0)
+	await _click_on(dog.position + Vector2(0, -8), true, dog.pet)
+
+
+## Day 31: the night sky over the farmhouse, the northern lights fading in six seconds into the shot.
+func _shot_dev_aurora() -> void:
+	_look_at(Estate.VILLA_BASE.x)
+	_fade_aurora(6.0, 1.6)
+
+
+## The sky sets the lights after every node has run, so the fade is laid over them just before each frame is drawn.
+func _fade_aurora(at: float, seconds: float) -> void:
+	var sky: Node = m._sky_view
+	var first := Engine.get_frames_drawn()
+	var lay_over := func() -> void:
+		var fade := clampf(((Engine.get_frames_drawn() - first) / 30.0 - at) / seconds, 0.0, 1.0)
+		(sky._aurora.material as ShaderMaterial).set_shader_parameter("amount", sky._aurora_amount * fade * fade)
+		sky._aurora.visible = fade > 0.0 and sky._aurora_amount > 0.01
+	RenderingServer.frame_pre_draw.connect(lay_over)
+	# The sky goes before the server stops drawing, so the fade lets go of it first.
+	tree_exiting.connect(func() -> void: RenderingServer.frame_pre_draw.disconnect(lay_over))
+
+
+## Day 64: the yard, where the sundial drops into place six seconds into the shot.
+func _shot_dev_sundial() -> void:
+	var x := float(Game.decoration_info("sundial")["x"])
+	_look_at(x)
+	var decor: Node = _decor_view()
+	var dial: Sprite2D = decor._shown["sundial"]["sprite"]
+	var shade: Sprite2D = decor.get_child(dial.get_index() - 1)
+	var base := Vector2(x, float(Game.decoration_info("sundial")["y"]))
+	var homes := [dial.position, shade.position]
+	for node in [dial, shade]:
+		node.visible = false
+	await _wait(6.0)
+	for node in [dial, shade]:
+		node.visible = true
+	create_tween().tween_method(func(k: float) -> void:
+		for i in 2:
+			var node: Sprite2D = [dial, shade][i]
+			node.scale = Vector2(k, k)
+			node.position = base + (Vector2(homes[i]) - base) * k, 0.0, 1.0, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await _wait(0.3)
+	m._dust(base, 12)
+
+
+## The yard's day races by, the light swinging from morning to evening across the sundial.
+func _shot_dev_sundial_day() -> void:
+	_look_at(float(Game.decoration_info("sundial")["x"]))
+	Game.calendar.weather = "sun"
+	Game.calendar.weather_left = 9999.0
+	Game.speed = 60.0
+
+
+func _decor_view() -> Node:
+	for c in m.world.get_children():
+		if c.get_script() == preload("res://scripts/world/decor_view.gd"):
+			return c
+	return null
+
+
 ## The square picture for the game's social media profiles: the finished villa centred, as it shows in a circle.
 func _shot_profile() -> void:
 	_look_at(Estate.VILLA_BASE.x)
