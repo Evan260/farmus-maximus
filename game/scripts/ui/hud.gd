@@ -849,6 +849,9 @@ func _show_away(news: Dictionary) -> void:
 
 ## What the store said about the full game, which can come while the title is up, since it is bought from there too.
 func _on_store_result(result: String) -> void:
+	# The restore box says how its own try ended, and a message would be hidden behind it.
+	if is_instance_valid(_thanks) and _thanks.get_child(0).find_children("*", "RestoreBox", true, false).size() > 0 and result in RestoreBox.LINES:
+		return
 	match result:
 		"purchased":
 			_thank_for_full_game()
@@ -867,6 +870,37 @@ func _on_store_result(result: String) -> void:
 ## A card on a screen of its own, over the title, the market and the farmhouse alike, since the purchase opens the whole
 ## estate at once with the farm as it was.
 func _thank_for_full_game() -> void:
+	var cover := _full_screen_card()
+	var p := PanelContainer.new()
+	cover.add_child(p)
+	var col := Ui.column(p)
+	var wreath := TextureRect.new()
+	wreath.texture = load("res://assets/sprites/icons32/laurel.png")
+	wreath.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	wreath.custom_minimum_size = Vector2(32, 32)
+	col.add_child(wreath)
+	Ui.label(col, tr("Thank you for buying the full game!")).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	Ui.para(col, tr("The whole estate is open to you now, and your farm carries on just as you left it."), 200)
+	Ui.button(col, tr("Lovely"), func():
+		cover.get_parent().queue_free())
+	Audio.play("flourish")
+	_show_full_screen_card(cover, p)
+
+
+## The website's Restore purchase: a box for the email the full game was bought with and the code sent to it.
+func open_restore() -> void:
+	if not FullGame.website():
+		return
+	close_windows()
+	var cover := _full_screen_card()
+	var box := RestoreBox.new()
+	cover.add_child(box)
+	box.build(func() -> void: cover.get_parent().queue_free())
+	_show_full_screen_card(cover, box)
+
+
+## A dimmed cover on a canvas layer above everything, which holds one card; it replaces the one before it.
+func _full_screen_card() -> Control:
 	if _thanks:
 		_thanks.queue_free()
 	var layer := CanvasLayer.new()
@@ -883,23 +917,13 @@ func _thank_for_full_game() -> void:
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	cover.add_child(backdrop)
-	var p := PanelContainer.new()
-	cover.add_child(p)
-	var col := Ui.column(p)
-	var wreath := TextureRect.new()
-	wreath.texture = load("res://assets/sprites/icons32/laurel.png")
-	wreath.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	wreath.custom_minimum_size = Vector2(32, 32)
-	col.add_child(wreath)
-	Ui.label(col, tr("Thank you for buying the full game!")).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	Ui.para(col, tr("The whole estate is open to you now, and your farm carries on just as you left it."), 200)
-	Ui.button(col, tr("Lovely"), func():
-		cover.queue_free()
-		layer.queue_free())
-	Audio.play("flourish")
-	p.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	p.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	p.grow_vertical = Control.GROW_DIRECTION_BOTH
+	return cover
+
+
+func _show_full_screen_card(cover: Control, card: Control) -> void:
+	card.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	card.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_cards.append(cover)
 	_fit()
 	Ui.fade_in(cover, 0.3)

@@ -38,6 +38,9 @@ func _ready() -> void:
 		var names: PackedStringArray = args["keys"].split(",")
 		for k in names.size():
 			get_tree().create_timer(num("keys-at", 1.5) + k * 0.2).timeout.connect(_press.bind(OS.find_keycode_from_string(names[k])))
+	# --type=TEXT types into the focused field at --type-at seconds, each | pressing Enter and waiting --type-gap seconds.
+	if args.has("type"):
+		get_tree().create_timer(num("type-at", 2.0)).timeout.connect(_type.bind(args["type"]))
 	if args.has("quit") and _shots.is_empty():
 		get_tree().create_timer(num("quit-at", 3.0)).timeout.connect(get_tree().quit)
 	if args.has("bench") and ResourceLoader.exists(BENCH):
@@ -124,6 +127,26 @@ func _press(code: Key) -> void:
 		Input.parse_input_event(k)
 
 
+func _type(text: String) -> void:
+	var parts := text.split("|")
+	for i in parts.size():
+		for c in parts[i]:
+			_key(KEY_NONE, c.unicode_at(0))
+		if i < parts.size() - 1:
+			_key(KEY_ENTER, 0)
+			await get_tree().create_timer(num("type-gap", 1.5)).timeout
+
+
+func _key(code: Key, unicode: int) -> void:
+	for pressed in [true, false]:
+		var k := InputEventKey.new()
+		k.keycode = code
+		k.physical_keycode = code
+		k.unicode = unicode
+		k.pressed = pressed
+		Input.parse_input_event(k)
+
+
 func _click(at: Vector2) -> void:
 	_point(at)
 	for pressed in [true, false]:
@@ -160,6 +183,10 @@ func open_panel(which: String) -> void:
 		if which == "delete":
 			title._farms._deleting = 1
 			title._farms.refresh()
+	elif which == "restore":
+		# The box for restoring a purchase on the website, which only opens where the website sells the game.
+		if FullGame.website():
+			m.hud.open_restore()
 	elif which in ["journal", "helpers", "store", "settings", "upgrades", "companions"]:
 		m.hud.open_window(which)
 	else:

@@ -48,19 +48,32 @@ static func wishlist_button(parent: Node) -> Button:
 	return b
 
 
-## A phone's button that buys the full game, with the store's price once it has said it, or null where nothing is for sale.
+## A phone's or the website build's button that buys the full game, with the store's price once it has said it, or
+## null where nothing is for sale.
 static func unlock_button(parent: Node) -> Button:
 	if not FullGame.locked():
 		return null
-	var text := TranslationServer.translate("Unlock the full game")
-	if FullGame.buying():
-		text = TranslationServer.translate("Buying...")
-	elif FullGame.price() != "":
-		text = TranslationServer.translate("Unlock the full game: %s") % FullGame.price()
-	var b := button(parent, text, func(): FullGame.buy())
+	var b := button(parent, unlock_text(), func(): FullGame.buy())
 	b.name = "UnlockButton"
-	b.disabled = FullGame.buying()
+	b.disabled = unlock_waits()
 	return b
+
+
+## Whether the unlock waits for the store, which a click cannot hurry; the website's waits for a page in the browser,
+## which a click opens again.
+static func unlock_waits() -> bool:
+	return FullGame.buying() and not FullGame.website()
+
+
+## The unlock's words, with the store's own price once it has said it.
+static func unlock_text() -> String:
+	if FullGame.buying() and FullGame.website():
+		return TranslationServer.translate("Finishing the payment in your browser...")
+	if FullGame.buying():
+		return TranslationServer.translate("Buying...")
+	if FullGame.price() != "":
+		return TranslationServer.translate("Unlock the full game: %s") % FullGame.price()
+	return TranslationServer.translate("Unlock the full game")
 
 
 ## Where the demo stops the player: the unlock on a phone that sells the full game, the wishlist button otherwise.

@@ -26,6 +26,14 @@ func _ready() -> void:
 	get_tree().create_timer(1.0).timeout.connect(_warm_next_language)
 
 
+## Restore purchase: the website's box for an emailed code, or a phone's question to its store.
+func _restore() -> void:
+	if FullGame.website():
+		get_tree().call_group("hud", "open_restore")
+	else:
+		FullGame.restore()
+
+
 ## Each language's font is made, and the letters of its name drawn, one frame at a time after the game starts, since
 ## doing them all as the Gameplay tab opens holds the tab up for a moment.
 func _warm_next_language() -> void:
@@ -134,9 +142,9 @@ func build() -> void:
 				_toggle("Flash the taskbar when something needs you", Settings.notifications, func(v): Settings.set_value("notifications", v))
 			_toggle("Open on the title screen", Settings.show_title, func(v): Settings.set_value("show_title", v))
 			_toggle("Clear marker on ready plants", Settings.strong_cues, func(v): Settings.set_value("strong_cues", v))
-			# A new phone, or the game installed again, learns of the purchase from the store.
+			# A new phone or a reinstall asks the store; the website has no accounts, so its buyer proves it by an emailed code.
 			if FullGame.locked():
-				Ui.setting(body, tr("Already bought the full game?"), tr("Restore purchase"), func(): FullGame.restore())
+				Ui.setting(body, tr("Already bought the full game?"), tr("Restore purchase"), _restore)
 			# Google Play and the App Store ask for the privacy policy to be reachable from inside the game.
 			if Windowing.phone:
 				Ui.setting(body, tr("Privacy policy"), tr("Open"), func(): open_url.call(String(Data.get_value("privacy_policy", ""))))
