@@ -9,7 +9,7 @@ Usage:
   python tools/trailer/make_trailer.py render 70    renders a preview from 70 seconds in, into recordings/work/
   Add --cut=NAME to any of these for one of the shorts: ruin_to_life, day_1_vs_day_120, pet_the_dog, cozy_sounds,
   on_my_desktop, meet_the_staff or one_day, or for play_store, the video for the Google Play listing, or for
-  app_store, the App Store listing's preview.
+  app_store, the App Store listing's preview, or for website, the trailer with an end card for slowsundaygames.com.
   The shorts share their shots, recorded close up at 1080x1920. The play_store cut is recorded at 1920x1080 with the
   phone's interface (--phone), taps shown as a fingertip, and shows nothing a phone does not have.
 
@@ -33,6 +33,8 @@ DESKTOP = ROOT / "marketing" / "desktop.png"
 # Each cut's finished file.
 NAMES = {
     "trailer": "steam_trailer/steam_trailer.avi",
+    # The trailer again for slowsundaygames.com, whose end card sends people to the website instead of Steam.
+    "website": "website_trailer/website_trailer.avi",
     "ruin_to_life": "ads/short_ruin_to_life/short_ruin_to_life.avi",
     "day_1_vs_day_120": "ads/short_day_1_vs_day_120/short_day_1_vs_day_120.avi",
     "pet_the_dog": "ads/short_you_can_pet_the_dog/short_you_can_pet_the_dog.avi",
@@ -128,6 +130,7 @@ CUT_SHOTS = {
     "play_store": ["estate", "rebuild", "plant", "market_ui", "bakery_ui", "vineyard", "timelapse", "inside",
                    "night", "endcard"],
     "app_store": ["estate", "rebuild", "plant", "market_ui", "bakery_ui", "vineyard", "timelapse", "night", "endcard"],
+    "website": None,
 }
 # Each format's frame, the estate's pixel scale in it, and where its shots are kept: the shorts' narrow frame shows the
 # estate close up.
@@ -145,7 +148,7 @@ FORMATS = {
     "app_store": {"shots": WORK / "app_store_shots", "size": (1920, 888), "scale": 4, "flags": ["--phone"]},
 }
 # The cuts with a format of their own; every other cut is a short.
-CUT_FORMATS = {"trailer": "trailer", "play_store": "phone", "app_store": "app_store"}
+CUT_FORMATS = {"trailer": "trailer", "website": "trailer", "play_store": "phone", "app_store": "app_store"}
 
 
 def godot(args, size):
@@ -273,7 +276,7 @@ def main():
                 sys.exit(f"no cut named {cut}; the cuts are {', '.join(NAMES)}")
     args = [a for a in args if not a.startswith("--cut=")]
     fmt = FORMATS[CUT_FORMATS.get(cut, "short")]
-    names = CUT_SHOTS[cut]
+    names = CUT_SHOTS[cut] or CUT_SHOTS["trailer"]
     if args[:1] == ["shots"]:
         for name in args[1:] or names:
             record(name, fmt)

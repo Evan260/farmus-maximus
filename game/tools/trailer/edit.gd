@@ -156,6 +156,7 @@ const ONE_DAY := [
 ## and logo sit in overlay pixels, where the music starts, and optionally no music, louder ambience or the scroll's line.
 const CUTS := {
 	"trailer": {"edit": TRAILER, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 16, "caption_y": 20, "logo_y": 30, "scroll_y": 134, "music_from": 0.0},
+	"website": {"edit": TRAILER, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 16, "caption_y": 20, "logo_y": 30, "scroll_y": 134, "music_from": 0.0, "line": "Free to try at slowsundaygames.com"},
 	"play_store": {"edit": PLAY_STORE, "size": Vector2i(1920, 1080), "pixel": 4, "caption_size": 16, "caption_y": 20, "logo_y": 30, "scroll_y": 134, "music_from": 41.1, "line": "Restore a Roman farm"},
 	"app_store": {"edit": APP_STORE, "size": Vector2i(1920, 888), "pixel": 4, "caption_size": 16, "caption_y": 20, "logo_y": 30, "scroll_y": 134, "music_from": 53.1, "line": "Restore a Roman farm"},
 	"ruin_to_life": {"edit": SHORT, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 24, "caption_y": 100, "logo_y": 150, "scroll_y": 262, "music_from": 41.1},
