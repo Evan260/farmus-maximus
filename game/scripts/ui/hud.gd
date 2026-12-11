@@ -948,6 +948,12 @@ func _on_store_result(result: String) -> void:
 			toast(tr("The purchase did not go through. Please try again later."), true)
 		"unavailable":
 			toast(tr("The store cannot be reached right now. Please try again later."), true)
+		"busy":
+			toast(tr("That was a lot of tries in a short time. Please wait a few minutes and try again."), true)
+		"cancelled":
+			# On a phone this means the player backed out, which needs no message; on the website the wait ran out.
+			if FullGame.website():
+				toast(tr("The payment wasn't finished, so the full game is still locked. If you did pay, it unlocks the next time you start the game."), true)
 		"not_found":
 			toast(tr("No purchase of the full game was found for this account."), true)
 

@@ -145,6 +145,27 @@ func test_a_checkout_left_unpaid_for_30_minutes_is_given_up() -> void:
 	_done(web)
 
 
+func test_the_farm_says_when_the_store_is_busy_or_a_checkout_ran_out() -> void:
+	var web := _shop(FakeServer.new())
+	root.get_node("Saves").enabled = false
+	Game.new_game()
+	Game.pets_chosen = true
+	Game.intro_seen = true
+	var main: Node2D = load("res://scenes/main.tscn").instantiate()
+	root.add_child(main)
+	for i in 3:
+		await process_frame
+	var hud: Node = main.hud
+	hud._on_store_result("busy")
+	hud._on_store_result("cancelled")
+	var said: Array = [hud._toast.text] + hud._toast_queue
+	check(tr("That was a lot of tries in a short time. Please wait a few minutes and try again.") in said, "a busy store asks the player to wait (%s)" % str(said))
+	check(tr("The payment wasn't finished, so the full game is still locked. If you did pay, it unlocks the next time you start the game.") in said, "and a checkout that ran out says the game is still locked (%s)" % str(said))
+	main.queue_free()
+	await process_frame
+	_done(web)
+
+
 func test_a_checkout_that_cannot_start_says_so() -> void:
 	var server := FakeServer.new()
 	var web := _shop(server)
