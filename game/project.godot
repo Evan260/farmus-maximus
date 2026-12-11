@@ -26,6 +26,7 @@ boot_splash/use_filter=false
 
 [autoload]
 
+Updater="*res://scripts/autoload/updater.gd"
 Dev="*res://scripts/autoload/dev.gd"
 Data="*res://scripts/autoload/data.gd"
 Settings="*res://scripts/autoload/settings.gd"

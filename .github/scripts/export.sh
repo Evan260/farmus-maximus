@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Exports one platform of the full game or the demo with tools/steam/publish.py's export, then packs it into dist/:
-#   bash .github/scripts/export.sh <windows|macos|linux> <full|demo>
+# Exports one platform of the full game, the demo or the copy sold on slowsundaygames.com with tools/steam/publish.py's
+# export, then packs it into dist/:
+#   bash .github/scripts/export.sh <windows|macos|linux> <full|demo|website>
 # Windows becomes a .zip and Linux a .tar.gz, which keeps the executable permissions that artifacts drop. macOS stays
 # Godot's own .zip beside the credits, for the signing job to open on a Mac.
 set -euo pipefail
@@ -21,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, "tools/steam")
 import publish
 
-publish.export(sys.argv[1], Path(sys.argv[2]), sys.argv[3] == "demo")
+publish.export(sys.argv[1], Path(sys.argv[2]), sys.argv[3] == "demo", website=sys.argv[3] == "website")
 PY
 
 case "$PLATFORM" in

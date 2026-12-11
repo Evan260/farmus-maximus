@@ -38,6 +38,13 @@ DEMO_PRESETS = {
     "macos": ("macOS demo", "Farmus Maximus Demo.zip"),
     "linux": ("Linux demo", "Farmus Maximus Demo.x86_64"),
 }
+# The copy sold on slowsundaygames.com is the same project exported with the "web_store" feature, which sells the full
+# game in the game and keeps it up to date from the site.
+WEBSITE_PRESETS = {
+    "windows": ("Windows website", "Farmus Maximus.exe"),
+    "macos": ("macOS website", "Farmus Maximus.zip"),
+    "linux": ("Linux website", "Farmus Maximus.x86_64"),
+}
 
 
 CREDITS_FILE = "Credits and licences.txt"
@@ -56,8 +63,8 @@ def wsl(*args):
     return subprocess.run(["wsl.exe", "--", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
-def export(platform, folder, demo, launcher=True):
-    preset, name = (DEMO_PRESETS if demo else PRESETS)[platform]
+def export(platform, folder, demo, launcher=True, website=False):
+    preset, name = (WEBSITE_PRESETS if website else DEMO_PRESETS if demo else PRESETS)[platform]
     folder.mkdir(parents=True)
     result = subprocess.run([str(GODOT), "--headless", "--path", str(ROOT / "game"), "--export-release", preset, str(folder / name)],
                             capture_output=True, text=True)
@@ -69,7 +76,7 @@ def export(platform, folder, demo, launcher=True):
                    capture_output=True, text=True)
     if not credits.exists():
         fail(f"could not write {CREDITS_FILE} for {platform}")
-    if platform == "windows" and not demo and launcher:
+    if platform == "windows" and not demo and not website and launcher:
         write_launcher(folder, name)
     print(f"built {platform}: {folder / name}")
 

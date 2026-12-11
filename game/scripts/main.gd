@@ -430,6 +430,29 @@ func _ready() -> void:
 			(func() -> void:
 				hud.visible = false
 				interior.enter()).call_deferred()
+	Updater.resume_state = _where_now
+	var back := Updater.take_resume()
+	if not back.is_empty():
+		_return_to(back)
+
+
+## Where the player is, kept across an update's restart. The update's card is part of the HUD, which the market and
+## the farmhouse hide, so it is pressed on the estate or the title: the middle of the estate's view and the open window.
+func _where_now() -> Dictionary:
+	return {"screen": "title" if hud.title_open() else "estate", "centre": cam_x + _last_view_width / 2.0, "window": hud.open_window_name()}
+
+
+## Opens the game where it was before an update restarted it; the HUD has already kept the title away or brought it back.
+func _return_to(back: Dictionary) -> void:
+	if back.has("centre"):
+		_centre = float(back["centre"])
+		cam_x = _centre - _last_view_width / 2.0
+		_update_view()
+	var window := str(back.get("window", ""))
+	if window.begins_with("building:"):
+		hud.show_building.call_deferred(window.trim_prefix("building:"))
+	elif window != "":
+		hud.open_window.call_deferred(window)
 
 
 ## The market town and the farmhouse fill the window, so the estate behind them is not drawn while either is open.

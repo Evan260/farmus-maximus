@@ -54,6 +54,10 @@ var _info: Label
 var _toast: Label
 var _toast_tween: Tween
 var _toast_queue: Array = []
+var _update_card: PanelContainer
+var _update_text: Label
+var _update_button: Button
+var _update_closed := false
 ## The waiting messages that are news rather than an answer to the player, which wait while a window or card is open.
 var _queued_news := {}
 var _achievements: Control
@@ -152,6 +156,7 @@ func _ready() -> void:
 	# Drawn over the windows, so a message about one is never hidden behind it.
 	_toast.z_index = 1
 	_toast.modulate.a = 0.0
+	_build_update_card()
 
 	_build_zone_bar()
 	_building = _add_window(BuildingPanel.new("Building"))
@@ -209,6 +214,9 @@ func _ready() -> void:
 func _wants_title() -> bool:
 	if Saves.title_done or Windowing.strip:
 		return false
+	# A start just after an update opens where the player was, which is the title only if they were on it.
+	if Updater.resuming():
+		return str(Updater.peek_resume().get("screen", "")) == "title"
 	var args := OS.get_cmdline_user_args()
 	return "--title" in args or Dev.get_arg("screen") == "title" or (args.is_empty() and Settings.show_title)
 
@@ -471,11 +479,88 @@ func request_house() -> void:
 
 
 func open_window(name: String) -> void:
-	var w: WindowPanel = {"store": _store, "helpers": _helpers, "journal": _journal, "settings": _settings, "upgrades": _upgrades, "companions": _companions}.get(name)
+	var w: WindowPanel = _named_windows().get(name)
 	if _title:
 		_title_focus = Ui.focus_hint(_title)
 	if w and not w.visible:
 		_open(w)
+
+
+func _named_windows() -> Dictionary:
+	return {"store": _store, "helpers": _helpers, "journal": _journal, "settings": _settings, "upgrades": _upgrades, "companions": _companions}
+
+
+## The open window by the name open_window() takes, or "building:" and the building's id, or "" with none open.
+func open_window_name() -> String:
+	var named := _named_windows()
+	for name in named:
+		if named[name].visible:
+			return name
+	return "building:" + _building.id if _building.visible else ""
+
+
+## The card under the farm's panel offering a downloaded update, or a link to a newer version this copy cannot install
+## in place; closing it leaves a downloaded update to install when the game is closed. --update-card shows it with a
+## pretend update, and --update-card=out as a link.
+func _build_update_card() -> void:
+	_update_card = PanelContainer.new()
+	_update_card.visible = false
+	_root.add_child(_update_card)
+	var col := Ui.column(_update_card)
+	var top := Ui.row(col)
+	_update_text = Ui.label(top)
+	_update_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	Ui.close_button(top, func() -> void:
+		_update_closed = true
+		_update_card.visible = false)
+	_update_button = Ui.button(col, "", _on_update_pressed)
+	_stats_panel.resized.connect(_place_update_card)
+	_stats_panel.visibility_changed.connect(_place_update_card)
+	Windowing.view_changed.connect(_show_update_card)
+	Updater.update_ready.connect(func(_version: String) -> void:
+		_update_closed = false
+		_show_update_card())
+	Updater.update_available.connect(func(_version: String, _page: String) -> void: _show_update_card())
+	_show_update_card()
+
+
+func _show_update_card() -> void:
+	var ready_version := Updater.ready_version
+	var out := Updater.available_version
+	if Dev.has("update-card"):
+		if Dev.get_arg("update-card") == "out":
+			out = "1.0.1"
+		else:
+			ready_version = "1.0.1"
+	_update_card.visible = (ready_version != "" or out != "") and not _update_closed and not Windowing.strip
+	if not _update_card.visible:
+		return
+	_update_text.text = tr("Version %s is ready") % ready_version if ready_version != "" else tr("Version %s is out") % out
+	_update_button.text = tr("Update & restart") if ready_version != "" else tr("Download")
+	_update_button.disabled = false
+	_place_update_card()
+
+
+## Under the farm's panel, or in its corner while the title screen hides it.
+func _place_update_card() -> void:
+	_update_card.reset_size()
+	_update_card.position = _stats_panel.position
+	if _stats_panel.visible:
+		_update_card.position.y = _stats_panel.get_rect().end.y + 4
+
+
+func _on_update_pressed() -> void:
+	if Updater.ready_version == "":
+		if Updater.available_page != "":
+			OS.shell_open(Updater.available_page)
+		_update_closed = true
+		_update_card.visible = false
+		return
+	_update_button.disabled = true
+	if not Updater.install_and_restart():
+		_update_closed = true
+		_update_card.visible = false
+		toast(tr("The update will try again when you close the game"))
 
 
 ## Highlights the zone the camera is looking at in the zone bar.
