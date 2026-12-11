@@ -61,6 +61,13 @@ var _update_closed := false
 ## The waiting messages that are news rather than an answer to the player, which wait while a window or card is open.
 var _queued_news := {}
 var _achievements: Control
+## The achievements that are happy moments to ask Google Play for a rating, and the moment each one asks for.
+const REVIEW_MOMENTS := {"first_building": "first_building", "all_festivals": "year_of_feasts"}
+## How long the screen must stay calm before the rating card is asked for.
+const REVIEW_CALM := 3.0
+## The rating moment earned and waiting for a calm screen, and how long the screen has been calm.
+var _review_due := ""
+var _review_calm := 0.0
 var _uncle: Control
 ## Something Uncle Marcus has to say outside the tutorial, such as the coins he gives a stranded farm, as an id and text.
 var _notice := {}
@@ -189,6 +196,7 @@ func _ready() -> void:
 	Game.storage_full.connect(func(): toast(tr("The storehouse and the cart are full: send the cart to market")))
 	Game.caught_up.connect(_on_caught_up)
 	Game.achievement_unlocked.connect(_on_achievement)
+	Game.achievement_unlocked.connect(_note_review_moment)
 	Game.discovered.connect(_on_discovered)
 	Game.festival_started.connect(_on_festival)
 	Game.news.connect(func(text): news(tr(text)))
@@ -315,6 +323,7 @@ func _process(delta: float) -> void:
 	var centred := roundf((_root.size.x - _zone_bar.size.x) / 2.0)
 	_zone_bar.position.x = maxf(centred, _stats_panel.get_rect().end.x + 4) if _stats_panel.visible else centred
 	_next_toast()
+	_update_review(delta)
 	_storage.text = tr("Storehouse  %d / %d") % [Game.in_storehouse(), Game.storage_capacity()]
 	if Game.cart["away"]:
 		_cart.text = tr("Trader back in  %s") % Ui.duration(float(Game.cart["time_left"]))
@@ -828,6 +837,36 @@ func _pets_chosen() -> void:
 		Game.pets_chosen = true
 		Game.pets_changed.emit()
 	_update_tip()
+
+
+## Remembers that the player has just earned an achievement worth a rating request, which waits for a calm screen.
+func _note_review_moment(a: Dictionary) -> void:
+	if REVIEW_MOMENTS.has(String(a.get("id", ""))):
+		_review_due = REVIEW_MOMENTS[String(a["id"])]
+		_review_calm = 0.0
+
+
+## Nothing is on the screen that the player is reading or choosing: no window, card, advice, message, achievement,
+## thank-you or update notice, no title or strip, and not while the farmer sleeps.
+func _review_is_calm() -> bool:
+	var update_up := _update_card != null and _update_card.visible
+	return visible and _title == null and not Windowing.strip and _slept < 0.0 and not _covered() and _toast_queue.is_empty() \
+			and not (_toast_tween and _toast_tween.is_running()) and _achievements.idle() and not is_instance_valid(_thanks) \
+			and not update_up
+
+
+## Asks for the rating once the screen has stayed calm for a few seconds after the happy moment, never while the player
+## is still reading the celebration.
+func _update_review(delta: float) -> void:
+	if _review_due == "":
+		return
+	if not _review_is_calm():
+		_review_calm = 0.0
+		return
+	_review_calm += delta
+	if _review_calm >= REVIEW_CALM:
+		PhoneReview.ask(_review_due)
+		_review_due = ""
 
 
 func _on_achievement(a: Dictionary) -> void:

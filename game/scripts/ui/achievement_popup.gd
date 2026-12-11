@@ -35,6 +35,11 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
+## True when no card is showing or waiting.
+func idle() -> bool:
+	return _card == null and _queue.is_empty()
+
+
 func add(a: Dictionary) -> void:
 	_queue.append(a)
 	if _card == null and not hold:

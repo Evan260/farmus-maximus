@@ -53,6 +53,10 @@ On an iPhone the achievements go to Game Center through a second plugin, a singl
 
 `game/scripts/phone_achievements.gd` is the same file in all four games. Fishus, Mosaicus and Legionus Maximus now send their achievements to both services the same way, each with its own `play_games` list for the Play Console ids.
 
+## Rating card
+
+`game/scripts/phone_review.gd` (`PhoneReview`) calls the plugin's `ask_for_review()` so Google Play can show its in-app rating card. The game asks at two happy moments, each once per player: `first_building` (the first restored building, the achievement "Back to work", about 40 minutes in) and `year_of_feasts` (the achievement "A year of feasts", several hours in). The HUD waits until the screen has been calm for a few seconds, with no window, advice, message, achievement card or thank-you card showing. Play itself decides whether the card appears and how often.
+
 ## The full game on Google Play
 
 The phone version is free to download and plays like the Steam demo: the home farm and the olive grove, and the villa up to its third stage. One purchase, the one-time product `full_game` at the price set for the game in the Play Console, opens the whole estate in place, with the farm kept. There are no ads and nothing else to buy.
