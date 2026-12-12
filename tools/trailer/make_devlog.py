@@ -42,7 +42,8 @@ EPISODES = {
         "shots": ["dev_hills", "dev_press", "dev_cellar", "dev_bakery", "dev_cart", "dev_dusk"],
         "title": "Day 4 of making a cozy Roman farming game",
         "description": "Today I made the wine historically accurate. Romans really did boil grape juice in lead pots to "
-                       "sweeten it. Farmus Maximus is a cozy Roman farming game coming to Steam. Follow for day 5.",
+                       "sweeten it. Farmus Maximus is a cozy Roman farming game, out now and free to try at "
+                       "slowsundaygames.com. Follow for day 5.",
     },
     "day_1": {
         "folder": "dev_day_1",
@@ -58,7 +59,8 @@ EPISODES = {
         "timed": True,
         "title": "Day 1 of making a cozy Roman farming game",
         "description": "A Roman empress really did keep 500 donkeys so she could bathe in their milk every day. Farmus "
-                       "Maximus is a cozy Roman farming game coming to Steam. Follow for day 2.",
+                       "Maximus is a cozy Roman farming game, out now and free to try at slowsundaygames.com. Follow "
+                       "for day 2.",
     },
     "roof": {
         "folder": "dev_day_2",
@@ -72,7 +74,7 @@ EPISODES = {
         "shots": ["dev_roof", "dev_roof_dog", "dev_roof_pet"],
         "title": "Day 2 of making a cozy Roman farming game",
         "description": "Archaeologists really do keep finding Roman roof tiles with dog paw prints in them. Farmus Maximus is "
-                       "a cozy Roman farming game coming to Steam. Follow for day 3.",
+                       "a cozy Roman farming game, out now and free to try at slowsundaygames.com. Follow for day 3.",
     },
     "northern_lights": {
         "folder": "dev_day_3",
@@ -86,8 +88,8 @@ EPISODES = {
         "shots": ["dev_aurora"],
         "title": "Day 3 of making a cozy Roman farming game",
         "description": "A Roman writer recorded the night the sky glowed and the fire brigade rushed to save Rome's port from "
-                       "a fire that wasn't there. Farmus Maximus is a cozy Roman farming game coming to Steam. Follow for "
-                       "day 4.",
+                       "a fire that wasn't there. Farmus Maximus is a cozy Roman farming game, out now and free to try "
+                       "at slowsundaygames.com. Follow for day 4.",
     },
     "sundial": {
         "folder": "dev_day_5",
@@ -100,7 +102,7 @@ EPISODES = {
         "shots": ["dev_sundial", "dev_sundial_day"],
         "title": "Day 5 of making a cozy Roman farming game",
         "description": "Rome really did tell the time by a sundial made for Sicily, wrong, for 99 years. Farmus Maximus is a "
-                       "cozy Roman farming game coming to Steam. Follow for day 6.",
+                       "cozy Roman farming game, out now and free to try at slowsundaygames.com. Follow for day 6.",
     },
 }
 

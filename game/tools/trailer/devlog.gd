@@ -17,6 +17,12 @@ const POISON_RED := Color(0.8, 0.16, 0.14)
 const TERRACOTTA := Color(0.78, 0.42, 0.26)
 const TERRACOTTA_DARK := Color(0.66, 0.33, 0.2)
 const TERRACOTTA_DEEP := Color(0.45, 0.21, 0.13)
+const SITE_LEAD := "Free to try at"
+const SITE_LINE := "slowsundaygames.com"
+## The scroll's dark edge, tan band and shadow, which the website's plate repeats so it looks part of the card.
+const SCROLL_EDGE := Color8(58, 34, 26)
+const SCROLL_BAND := Color8(214, 186, 140)
+const SCROLL_SHADOW := Color8(40, 24, 18)
 const MUSIC := "res://assets/audio/music/enchanted_forest.ogg"
 const VOICE_DB := 0.0
 const MUSIC_DB := -17.5
@@ -65,6 +71,8 @@ var _caption: RichTextLabel
 var _logo: TextureRect
 var _scroll: TextureRect
 var _line: Label
+## The website, under the scroll, for viewers who never open the description.
+var _site: Control
 var _terminal: Control
 var _typed: Label
 var _output: Label
@@ -257,10 +265,34 @@ func _build() -> void:
 	_line = _label(String(_ep["follow"]), 16, _scroll.position + Vector2(0, -1), _scroll.texture.get_width(), 54)
 	_line.add_theme_color_override("font_color", INK)
 	_line.add_theme_constant_override("outline_size", 0)
+	_site = _site_plate()
 	# A frame counter like the one a game shows while it is being made, for the episode that overloads the estate.
 	_fps_label = _label("", 16, Vector2(10, 124), 120)
 	_fps_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_fps_label.visible = false
+
+
+## The website on an ink plate just under the scroll's rollers, so it reads on a phone over any shot.
+func _site_plate() -> Control:
+	var font := UiTheme._crisp(UiTheme.FONT)
+	var plate := Control.new()
+	plate.size = Vector2(ceilf(font.get_string_size(SITE_LINE, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x) + 24, 28)
+	plate.position = Vector2(roundf((SIZE.x / PIXEL - plate.size.x) / 2.0), _scroll.position.y + 52)
+	plate.draw.connect(func() -> void:
+		var w := plate.size.x
+		var h := plate.size.y
+		plate.draw_rect(Rect2(0, h, w, 1), Color(SCROLL_SHADOW, 0.35))
+		plate.draw_rect(Rect2(0, h + 1, w, 1), Color(SCROLL_SHADOW, 0.16))
+		plate.draw_rect(Rect2(Vector2.ZERO, plate.size), SCROLL_EDGE)
+		plate.draw_rect(Rect2(1, 1, w - 2, h - 2), INK)
+		plate.draw_rect(Rect2(4, 2, w - 8, 1), SCROLL_BAND)
+		plate.draw_rect(Rect2(4, h - 3, w - 8, 1), SCROLL_BAND)
+		# Each line is drawn from its baseline, on whole pixels, so the pixel font stays sharp.
+		for line in [[SITE_LEAD, 8, 10.0], [SITE_LINE, 16, 23.0]]:
+			var x := floorf((w - font.get_string_size(line[0], HORIZONTAL_ALIGNMENT_LEFT, -1, line[1]).x) / 2.0)
+			plate.draw_string(font, Vector2(x, line[2]), line[0], HORIZONTAL_ALIGNMENT_LEFT, -1, line[1], CREAM))
+	_overlay.add_child(plate)
+	return plate
 
 
 func _label(text: String, size: int, at: Vector2, width: float, height := 0.0) -> Label:
@@ -593,6 +625,7 @@ func _draw_overlay(t: float, committing: bool) -> void:
 	_logo.visible = ending
 	_scroll.visible = ending
 	_line.visible = ending
+	_site.visible = ending
 	if ending:
 		var local := t - end_at
 		_logo.modulate.a = clampf(local / 0.6, 0.0, 1.0)
@@ -600,6 +633,7 @@ func _draw_overlay(t: float, committing: bool) -> void:
 		var s := clampf((local - 0.5) / 0.5, 0.0, 1.0)
 		_scroll.modulate.a = s
 		_line.modulate.a = s
+		_site.modulate.a = s
 
 
 func _draw_pop(p: Dictionary, t: float, committing: bool) -> void:
