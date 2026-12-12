@@ -49,6 +49,8 @@ func _restore(farm: Dictionary) -> void:
 	farm["main"].queue_free()
 	root.get_node("Settings").show_tutorial = true
 	root.get_node("Game").new_game()
+	# The farm goes at the end of the frame, and the next test must not start while it is still listening to the game.
+	await process_frame
 
 
 func _earn(hud: Node, id: String) -> void:
@@ -77,7 +79,7 @@ func test_the_first_restored_building_asks_once_when_the_screen_is_calm() -> voi
 	_earn(hud, "first_building")
 	_calm_for(hud, 10.0)
 	check(phone.asked == 1, "reaching it again does not ask again")
-	_restore(farm)
+	await _restore(farm)
 
 
 func test_a_year_of_feasts_asks_once() -> void:
@@ -94,7 +96,7 @@ func test_a_year_of_feasts_asks_once() -> void:
 	_earn(hud, "all_festivals")
 	_calm_for(hud, 10.0)
 	check(phone.asked == 1, "reaching it again does not ask again")
-	_restore(farm)
+	await _restore(farm)
 
 
 func test_a_window_or_advice_holds_the_request_back() -> void:
@@ -118,7 +120,7 @@ func test_a_window_or_advice_holds_the_request_back() -> void:
 		waited += 1
 	_calm_for(hud, 10.0)
 	check(phone.asked == 1, "and it is asked once they are gone")
-	_restore(farm)
+	await _restore(farm)
 
 
 func test_a_computer_asks_for_nothing() -> void:
