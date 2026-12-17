@@ -69,12 +69,38 @@ func test_only_computer_copies_report_and_never_the_editor_or_the_tests() -> voi
 	check(PlayStats.url() == "https://slowsundaygames.com/api/slowsunday/", "reports go to slowsundaygames.com (%s)" % PlayStats.url())
 
 
-func test_the_channel_follows_the_export_features() -> void:
-	check(PlayStats.channel(_features(["web_store", "itch"])) == "itch", "the itch copy, which also has the website store, says itch")
-	check(PlayStats.channel(_features(["web_store"])) == "website", "the website copy says website")
-	check(PlayStats.channel(_features(["demo"])) == "steam_demo", "the Steam demo says steam_demo")
-	check(PlayStats.channel(_features([])) == "steam", "a plain computer copy is the Steam game")
-	check(PlayStats.channel() == "steam", "as this run is")
+func test_the_channel_follows_the_export_and_the_itch_marker() -> void:
+	_forget()
+	var marked := func() -> bool: return true
+	var unmarked := func() -> bool: return false
+	check(PlayStats.channel(_features(["web_store"]), unmarked, CACHE) == "website", "the website copy says website")
+	check(PlayStats.channel(_features(["demo"]), marked, CACHE) == "steam_demo", "the Steam demo says steam_demo, since only a website copy can be itch")
+	check(PlayStats.channel(_features([]), marked, CACHE) == "steam", "a plain computer copy is the Steam game")
+	check(not FileAccess.file_exists(CACHE), "and none of them writes anything")
+	check(PlayStats.channel(_features(["web_store"]), marked, CACHE) == "itch", "the website copy with itch.txt beside it is the itch copy")
+	var cfg := ConfigFile.new()
+	cfg.load(CACHE)
+	check(cfg.get_value("play", "channel", "") == "itch", "which play.cfg remembers")
+	check(PlayStats.channel(_features(["web_store"]), unmarked, CACHE) == "itch", "so it stays itch once an update has replaced its files")
+	check(PlayStats.channel(_features(["demo"]), unmarked, CACHE) == "steam_demo", "while a copy without the website store never is")
+	check(PlayStats.channel() == "steam", "this run is the Steam game")
+	_forget()
+
+
+func test_the_itch_marker_is_beside_the_game_or_its_mac_app() -> void:
+	var folder := ProjectSettings.globalize_path("user://test_itch")
+	var exe := folder.path_join("Farmus Maximus.exe")
+	var mac_exe := folder.path_join("Farmus Maximus.app/Contents/MacOS/Farmus Maximus")
+	DirAccess.make_dir_recursive_absolute(mac_exe.get_base_dir())
+	check(not PlayStats.itch_marker(exe, false) and not PlayStats.itch_marker(mac_exe, true), "a download without itch.txt is not marked")
+	FileAccess.open(folder.path_join("itch.txt"), FileAccess.WRITE).store_string("itch.io")
+	check(PlayStats.itch_marker(exe, false), "itch.txt beside the game marks it")
+	check(PlayStats.itch_marker(mac_exe, true), "as it does beside a Mac's .app")
+	check(not PlayStats.itch_marker(mac_exe, false), "which only a Mac looks for")
+	check(not PlayStats.itch_marker(), "and this run has none")
+	DirAccess.remove_absolute(folder.path_join("itch.txt"))
+	for dir in ["Farmus Maximus.app/Contents/MacOS", "Farmus Maximus.app/Contents", "Farmus Maximus.app", ""]:
+		DirAccess.remove_absolute(folder.path_join(dir))
 
 
 func test_the_player_is_a_one_way_code_of_a_key_kept_between_runs() -> void:

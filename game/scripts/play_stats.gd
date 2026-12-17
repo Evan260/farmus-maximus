@@ -22,6 +22,8 @@ var send: Callable = _post
 var allowed := func() -> bool: return Settings.play_stats
 ## Whether this copy was exported with a feature; the tests pretend to be other copies.
 var has_feature: Callable = OS.has_feature
+## Whether the itch.io download's itch.txt is beside the game; empty means itch_marker(), and the tests give their own.
+var itch_marked := Callable()
 ## The longest quitting waits for the last report's answer, in seconds.
 var last_wait := 2.0
 
@@ -76,15 +78,31 @@ static func url() -> String:
 	return address if address.ends_with("/") else address + "/"
 
 
-## Where this copy came from: itch, the website, the Steam demo or Steam.
-static func channel(has: Callable = OS.has_feature) -> String:
-	if has.call("itch"):
-		return "itch"
+## Where this copy came from: itch or the website for a copy with the website store, else the Steam demo or Steam.
+static func channel(has: Callable = OS.has_feature, marked := Callable(), cache := "user://play.cfg") -> String:
 	if has.call("web_store"):
+		var cfg := ConfigFile.new()
+		cfg.load(cache)
+		if str(cfg.get_value("play", "channel", "")) == "itch":
+			return "itch"
+		var found: bool = marked.call() if marked.is_valid() else itch_marker()
+		if found:
+			# An update replaces the game's files, so the copy remembers it came from itch.
+			cfg.set_value("play", "channel", "itch")
+			cfg.save(cache)
+			return "itch"
 		return "website"
 	if has.call("demo"):
 		return "steam_demo"
 	return "steam"
+
+
+## Whether itch.txt, which only the itch.io download has, sits beside the game, or on a Mac beside its .app.
+static func itch_marker(exe := OS.get_executable_path(), mac := OS.has_feature("macos")) -> bool:
+	var dir := exe.get_base_dir()
+	if FileAccess.file_exists(dir.path_join("itch.txt")):
+		return true
+	return mac and FileAccess.file_exists(dir.get_base_dir().get_base_dir().get_base_dir().path_join("itch.txt"))
 
 
 ## The one-way code that stands for this copy, from a key made once from 32 random bytes and kept in play.cfg.
@@ -158,7 +176,7 @@ func report() -> void:
 	var focused := mini(int(_focused), seconds)
 	var milestones := _pending.slice(0, MAX_MILESTONES)
 	var body := {
-		"game": game, "channel": channel(has_feature), "player": player(),
+		"game": game, "channel": channel(has_feature, itch_marked, cache_path), "player": player(),
 		"version": str(ProjectSettings.get_setting("application/config/version", "")),
 		"start": _start_pending, "seconds": seconds, "focused": focused, "milestones": milestones,
 	}
