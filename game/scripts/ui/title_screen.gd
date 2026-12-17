@@ -168,7 +168,7 @@ func _show_menu() -> void:
 	if Windowing.phone:
 		return
 	# Quitting here does what closing the window does: the farm is saved and the window remembers its monitor.
-	Ui.button(_menu, tr("Quit"), func(): get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST); get_tree().quit())
+	Ui.button(_menu, tr("Quit"), func(): get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST); Awards.quit())
 
 
 ## The store's price arrived or the full game was bought, which changes the unlock button and the word Demo.

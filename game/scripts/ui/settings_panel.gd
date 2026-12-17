@@ -53,7 +53,7 @@ func open() -> void:
 func signature() -> String:
 	return "%s|%s|%s|%s|%d|%s|%s|%s|%s|%s|%s|%s|%s|%s|%s" % [tab, _waiting_for, Windowing.strip, Windowing.transparent, Windowing.strip_scale,
 		Windowing.dock, str(Windowing.focus_mode) + str(Windowing.follow), Settings.offline_progress, str(Settings.notifications) + str(Windowing.is_fullscreen()), Settings.large_text, Settings.reduced_motion,
-		Settings.strong_cues, str(Settings.low_power) + str(Settings.tooltips), Settings.background_sound + str(Settings.show_tutorial) + str(Settings.show_title) + str(Settings.ui_scale_step) + str(Settings.day_minutes), JSON.stringify(Settings.keys) + Settings.language] + _notices_signature()
+		Settings.strong_cues, str(Settings.low_power) + str(Settings.tooltips) + str(Settings.play_stats), Settings.background_sound + str(Settings.show_tutorial) + str(Settings.show_title) + str(Settings.ui_scale_step) + str(Settings.day_minutes), JSON.stringify(Settings.keys) + Settings.language] + _notices_signature()
 
 
 ## What the notifications page shows; the phone is only asked about its permission while that page is open.
@@ -142,6 +142,10 @@ func build() -> void:
 				_toggle("Flash the taskbar when something needs you", Settings.notifications, func(v): Settings.set_value("notifications", v))
 			_toggle("Open on the title screen", Settings.show_title, func(v): Settings.set_value("show_title", v))
 			_toggle("Clear marker on ready plants", Settings.strong_cues, func(v): Settings.set_value("strong_cues", v))
+			# Phones never send play stats, so only a computer offers the choice.
+			if not Windowing.phone:
+				_toggle("Share anonymous play stats", Settings.play_stats, func(v): Settings.set_value("play_stats", v))
+				Ui.para(body, tr("Sends how long you play and how far you get, with nothing about who you are."), 230).add_theme_color_override("font_color", UiTheme.MUTED)
 			# A new phone or a reinstall asks the store; the website has no accounts, so its buyer proves it by an emailed code.
 			if FullGame.locked():
 				Ui.setting(body, tr("Already bought the full game?"), tr("Restore purchase"), _restore)

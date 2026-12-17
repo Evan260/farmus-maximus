@@ -1,6 +1,7 @@
 extends Node
 ## The link to the store and the desktop: Steam achievements and rich presence when the game runs through Steam, the
-## phone's own achievements (Google Play Games or Game Center), the demo's store page, and taskbar alerts.
+## phone's own achievements (Google Play Games or Game Center), the demo's store page, taskbar alerts, and on a computer
+## the anonymous play stats (PlayStats).
 
 ## How often, in seconds, the rich presence is looked at; Steam is only told when it has changed.
 const PRESENCE_EVERY := 2.0
@@ -11,6 +12,9 @@ var phones := {}
 ## The rich presence keys last sent to Steam.
 var _presence := {}
 var _presence_wait := 0.0
+## The anonymous play stats, on a computer that sends them; null elsewhere.
+var play: PlayStats = null
+var _quitting := false
 
 
 func _ready() -> void:
@@ -29,6 +33,14 @@ func _ready() -> void:
 	Game.storage_full.connect(alert)
 	Game.order_added.connect(alert)
 	sync_achievements.call_deferred()
+	# Trial runs such as the maxed farm are not players, so they report only to a server named on the command line.
+	if PlayStats.active_here() and (not Dev.no_save() or PlayStats.override_url() != ""):
+		play = PlayStats.new()
+		add_child(play)
+	# The game quits itself, after the play stats' last report, when the window is closed or an update restarts it.
+	get_tree().set_auto_accept_quit(false)
+	get_tree().root.close_requested.connect(quit)
+	Updater.quit_game = quit
 
 
 func _process(delta: float) -> void:
@@ -108,6 +120,16 @@ func store_url() -> String:
 
 func open_store() -> void:
 	OS.shell_open(store_url())
+
+
+## Quits once the play stats' last report is answered, or after two seconds at most.
+func quit() -> void:
+	if _quitting:
+		return
+	_quitting = true
+	if play:
+		await play.last_report()
+	get_tree().quit()
 
 
 ## Flashes the taskbar button when something happens while the player is in another window.

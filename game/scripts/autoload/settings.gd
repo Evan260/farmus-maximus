@@ -6,7 +6,7 @@ signal changed
 const FILE := "settings.cfg"
 ## The settings kept in each section of settings.cfg; the volumes and the strip's own are kept there by Audio and Windowing.
 const PLAY := ["offline_progress", "notifications", "large_text", "reduced_motion", "strong_cues", "show_title", "show_tutorial", "tooltips",
-	"language", "day_minutes", "notify_cart", "notify_full", "notify_builders"]
+	"language", "day_minutes", "notify_cart", "notify_full", "notify_builders", "play_stats"]
 const DISPLAY := ["ui_scale_step", "fullscreen", "low_power"]
 const SOUND := ["background_sound"]
 const PHONE := ["reminders"]
@@ -36,6 +36,8 @@ var large_text := false
 var reduced_motion := false
 ## The tips shown when the pointer rests on a button.
 var tooltips := true
+## Whether a computer sends slowsundaygames.com how long the game is played and how far the player gets (PlayStats).
+var play_stats := true
 ## Whether the full window fills the screen; F11 changes it.
 var fullscreen := false
 ## Ready plants get a clear marker above them, not just a twinkle, for players who find the twinkle hard to see.

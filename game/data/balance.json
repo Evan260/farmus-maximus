@@ -2619,6 +2619,60 @@
 			"home"
 		]
 	},
+	"play_stats": {
+		"stages": [
+			{
+				"id": "01-first-harvest",
+				"when": {
+					"stat": "harvested",
+					"at": 1
+				}
+			},
+			{
+				"id": "02-first-sale",
+				"when": {
+					"stat": "earned",
+					"at": 1
+				}
+			},
+			{
+				"id": "03-restored-farmhouse",
+				"when": {
+					"villa": 2
+				}
+			},
+			{
+				"id": "04-villa-rustica",
+				"when": {
+					"villa": 3
+				}
+			},
+			{
+				"id": "05-portico",
+				"when": {
+					"villa": 4
+				}
+			},
+			{
+				"id": "06-peristyle",
+				"when": {
+					"villa": 5
+				}
+			},
+			{
+				"id": "07-bathhouse",
+				"when": {
+					"villa": 6
+				}
+			},
+			{
+				"id": "08-grand-estate",
+				"when": {
+					"villa": 7
+				}
+			}
+		]
+	},
 	"story": {
 		"baby": {
 			"starts_day": 3,

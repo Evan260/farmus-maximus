@@ -6,6 +6,7 @@ Usage:
   python tools/steam/publish.py playtest --note "Faster cart trips"
   python tools/steam/publish.py demo               upload the free demo, live on its test branch
   python tools/steam/publish.py game --dry-run      build, sign and lay out every platform, but do not upload
+  python tools/steam/publish.py --itch              build the itch.io copy for every platform into builds/itch/
 
 The Steam account, app and depot ids are in tools/steam/steam.json; a depot left at 0 is skipped. Godot exports every
 platform here on Windows, then tools/steam/wsl_build.sh takes over inside WSL: a Mac app copied through Windows loses
@@ -45,6 +46,12 @@ WEBSITE_PRESETS = {
     "macos": ("macOS website", "Farmus Maximus.zip"),
     "linux": ("Linux website", "Farmus Maximus.x86_64"),
 }
+# The copy for itch.io is the website's copy with the "itch" feature as well, so its play stats say where it came from.
+ITCH_PRESETS = {
+    "windows": ("Windows itch", "Farmus Maximus.exe"),
+    "macos": ("macOS itch", "Farmus Maximus.zip"),
+    "linux": ("Linux itch", "Farmus Maximus.x86_64"),
+}
 
 
 CREDITS_FILE = "Credits and licences.txt"
@@ -63,8 +70,8 @@ def wsl(*args):
     return subprocess.run(["wsl.exe", "--", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
-def export(platform, folder, demo, launcher=True, website=False):
-    preset, name = (WEBSITE_PRESETS if website else DEMO_PRESETS if demo else PRESETS)[platform]
+def export(platform, folder, demo, launcher=True, website=False, itch=False):
+    preset, name = (ITCH_PRESETS if itch else WEBSITE_PRESETS if website else DEMO_PRESETS if demo else PRESETS)[platform]
     folder.mkdir(parents=True)
     result = subprocess.run([str(GODOT), "--headless", "--path", str(ROOT / "game"), "--export-release", preset, str(folder / name)],
                             capture_output=True, text=True)
@@ -76,7 +83,7 @@ def export(platform, folder, demo, launcher=True, website=False):
                    capture_output=True, text=True)
     if not credits.exists():
         fail(f"could not write {CREDITS_FILE} for {platform}")
-    if platform == "windows" and not demo and not website and launcher:
+    if platform == "windows" and not demo and not website and not itch and launcher:
         write_launcher(folder, name)
     print(f"built {platform}: {folder / name}")
 
@@ -117,12 +124,27 @@ def vdf(target, note, content, output):
 '''
 
 
+def build_itch():
+    """Exports the itch.io copy for every platform into builds/itch/<platform>/, as the website's copy is exported."""
+    for platform in ITCH_PRESETS:
+        folder = ROOT / "builds" / "itch" / platform
+        if folder.exists():
+            shutil.rmtree(folder)
+        export(platform, folder, False, itch=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("target", choices=["playtest", "game", "demo"])
+    parser.add_argument("target", nargs="?", choices=["playtest", "game", "demo"])
     parser.add_argument("--note", default="")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--itch", action="store_true", help="build the itch.io copy into builds/itch/ and upload nothing")
     args = parser.parse_args()
+    if args.itch:
+        build_itch()
+        return
+    if not args.target:
+        parser.error("name a target (playtest, game or demo), or give --itch")
     config = json.loads(CONFIG.read_text())
     target = config["targets"][args.target]
     if not args.dry_run:
