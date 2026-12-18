@@ -149,6 +149,9 @@ func build() -> void:
 			# A new phone or a reinstall asks the store; the website has no accounts, so its buyer proves it by an emailed code.
 			if FullGame.locked():
 				Ui.setting(body, tr("Already bought the full game?"), tr("Restore purchase"), _restore)
+				# Giveaway codes are made by the website's store, so only its copies take them.
+				if FullGame.website():
+					Ui.setting(body, tr("Have a code for the full game?"), tr("Redeem a code"), func(): get_tree().call_group("hud", "open_redeem"))
 			# Google Play and the App Store ask for the privacy policy to be reachable from inside the game.
 			if Windowing.phone:
 				Ui.setting(body, tr("Privacy policy"), tr("Open"), func(): open_url.call(String(Data.get_value("privacy_policy", ""))))

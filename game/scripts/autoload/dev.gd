@@ -187,6 +187,9 @@ func open_panel(which: String) -> void:
 		# The box for restoring a purchase on the website, which only opens where the website sells the game.
 		if FullGame.website():
 			m.hud.open_restore()
+	elif which == "redeem":
+		if FullGame.website():
+			m.hud.open_redeem()
 	elif which in ["journal", "helpers", "store", "settings", "upgrades", "companions"]:
 		m.hud.open_window(which)
 	else:

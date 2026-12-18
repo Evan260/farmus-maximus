@@ -1,12 +1,13 @@
 extends "res://tests/test_case.gd"
 ## The full game sold on slowsundaygames.com: WebStore against a fake server that answers as the real one's contract
-## says, the unlock button while the payment is finished in the browser, Restore purchase by an emailed code, and the
-## Steam build, which has no web_store feature and stays open.
+## says, the unlock button while the payment is finished in the browser, Restore purchase by an emailed code, a code a
+## creator gave away, and the Steam build, which has no web_store feature and stays open.
 
 const CACHE := "user://test_web_store.cfg"
 const PRICE := "CA$4.99"
 const CHECKOUT := "https://checkout.stripe.com/c/pay/cs_test_example"
 const EMAIL := "buyer@example.com"
+const CODE := "QX7P-29HD-MM4F"
 
 var _clock := 1000.0
 var _opened: Array[String] = []
@@ -273,6 +274,116 @@ func test_a_wrong_code_or_an_email_that_never_bought_it_says_so() -> void:
 	check(_label(box, said["STORE_UNAVAILABLE"][1]) != null, "and a code that cannot be sent says the store cannot be reached")
 	box.free()
 	_done(web)
+
+
+func test_the_website_offers_a_code_beside_restore_purchase() -> void:
+	var panel: Control = load("res://scripts/ui/settings_panel.gd").new()
+	root.add_child(panel)
+	panel.tab = "Gameplay"
+	panel.open()
+	await process_frame
+	check(_button(panel, "Redeem a code") == null, "a Steam copy, with nothing for sale, takes no code")
+	var server := FakeServer.new()
+	server.reply("redeem", 200, {"owned": true})
+	var web := _shop(server)
+	panel.show_page()
+	await process_frame
+	var restore := _button(panel, "Restore purchase")
+	var redeem := _button(panel, "Redeem a code")
+	check(restore != null and redeem != null and redeem.get_parent().get_index() == restore.get_parent().get_index() + 1, "a locked website copy offers Redeem a code just under Restore purchase")
+	check(_label(panel, "Have a code for the full game?") != null, "beside the question of whether there is a code")
+	_full().redeem_code(CODE)
+	panel.show_page()
+	await process_frame
+	check(_button(panel, "Redeem a code") == null and _button(panel, "Restore purchase") == null, "and once the full game is open the settings offer neither")
+	panel.free()
+	_done(web)
+
+
+func test_redeeming_a_giveaway_code() -> void:
+	var server := FakeServer.new()
+	server.reply("redeem", 200, {"owned": true})
+	var web := _shop(server)
+	var box := _redeem_box()
+	var redeem := _button(box, "Redeem")
+	check(redeem.disabled, "nothing can be redeemed until a code is typed")
+	_type(box, "RedeemCode", "qx7p-29hd-mm4")
+	check(redeem.disabled, "eleven letters and digits are not a code")
+	_type(box, "RedeemCode", " qx7p 29hd-mm4f ")
+	check(not redeem.disabled, "twelve are, typed in any case with dashes or spaces")
+	redeem.pressed.emit()
+	check(server.calls.has(["redeem", {"game": "farmus", "code": "QX7P29HDMM4F", "install": web.install_id()}]), "Redeem sends the code in capitals without dashes, with the game and install (%s)" % str(server.calls))
+	check(_full().owned() and not _full().locked() and not Game.is_demo(), "and a good code opens the full game")
+	var cfg := ConfigFile.new()
+	cfg.load(CACHE)
+	check(bool(cfg.get_value("store", "full_game", false)), "which store.cfg keeps, as it keeps a restored purchase")
+	check(_heard == ["redeemed"] and _closed == 1, "with the box closed (%s)" % str(_heard))
+	box.free()
+	_done(web)
+
+
+func test_a_code_the_server_turns_down_shows_its_reason() -> void:
+	var server := FakeServer.new()
+	var web := _shop(server)
+	var box := _redeem_box()
+	_type(box, "RedeemCode", CODE)
+	var said := {
+		"BAD_REQUEST": [400, "That doesn't look like a code."],
+		"WRONG_CODE": [400, "That code isn't right, or it is already used on 3 computers."],
+		"OTHER_GAME": [400, "That code is for Fishus Maximus."],
+		"RATE_LIMITED": [429, "That was a lot of tries. Please wait a few minutes."],
+		"STORE_UNAVAILABLE": [503, "The store is resting. Please try again later."],
+	}
+	for error in said:
+		server.reply("redeem", said[error][0], {"error": error, "message": said[error][1]})
+		_button(box, "Redeem").pressed.emit()
+		check(_label(box, said[error][1]) != null, "%s shows the server's own words in the box" % error)
+		check(_full().locked() and _closed == 0 and not _button(box, "Redeem").disabled, "and leaves the box open to try again (%s)" % error)
+	server.reply("redeem", 0, {})
+	_button(box, "Redeem").pressed.emit()
+	check(_label(box, RestoreBox.LINES["unavailable"]) != null, "and no connection says the store cannot be reached")
+	box.free()
+	_done(web)
+
+
+func test_the_farm_opens_the_code_box_and_says_when_the_game_is_unlocked() -> void:
+	var server := FakeServer.new()
+	var web := _shop(server)
+	root.get_node("Saves").enabled = false
+	Game.new_game()
+	Game.pets_chosen = true
+	Game.intro_seen = true
+	var main: Node2D = load("res://scenes/main.tscn").instantiate()
+	root.add_child(main)
+	for i in 3:
+		await process_frame
+	var hud: Node = main.hud
+	hud.open_redeem()
+	var boxes: Array = hud._thanks.find_children("*", "RedeemBox", true, false)
+	check(boxes.size() == 1, "the settings' Redeem a code opens the box over the farm")
+	if boxes.size() == 1:
+		var box: RedeemBox = boxes[0]
+		_type(box, "RedeemCode", CODE)
+		_button(box, "Redeem").pressed.emit()
+		var cannot := tr(RestoreBox.LINES["unavailable"])
+		check(_label(box, cannot) != null and not cannot in [hud._toast.text] + hud._toast_queue, "no connection is said in the box, with no message hidden behind it")
+		server.reply("redeem", 200, {"owned": true})
+		_button(box, "Redeem").pressed.emit()
+		await process_frame
+		var said: Array = [hud._toast.text] + hud._toast_queue
+		check(tr("The full game is unlocked. Enjoy the whole estate!") in said and not is_instance_valid(box), "a good code closes the box and says the full game is open (%s)" % str(said))
+	main.queue_free()
+	await process_frame
+	_done(web)
+
+
+## A box for a giveaway code, as the hud shows it, counting how often it is closed.
+func _redeem_box() -> RedeemBox:
+	_closed = 0
+	var box := RedeemBox.new()
+	root.add_child(box)
+	box.build(func() -> void: _closed += 1)
+	return box
 
 
 ## A restore box, as the hud shows it, counting how often it is closed.

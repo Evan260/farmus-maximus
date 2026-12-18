@@ -364,6 +364,25 @@ func test_the_first_report_carries_what_the_save_already_reached() -> void:
 	_forget()
 
 
+func test_a_redeemed_giveaway_code_is_bought() -> void:
+	var stats := _stats()
+	var web := WebStore.new()
+	web.cache_path = STORE_CACHE
+	web.send = func(endpoint: String, _body: Dictionary, done: Callable) -> void: done.call(200, {"owned": endpoint == "redeem"})
+	web.open_url = func(_url: String) -> void: pass
+	root.add_child(web)
+	FullGame.cache_path = STORE_CACHE
+	FullGame.use_store(web, web.game)
+	check(FullGame.locked() and not "bought" in stats.reached(), "a website copy without the full game has bought nothing")
+	FullGame.redeem_code("QX7P-29HD-MM4F")
+	check(FullGame.owned() and "bought" in stats.reached(), "a giveaway code redeemed is bought, as a restored purchase is")
+	FullGame.use_store(null)
+	FullGame.cache_path = "user://store.cfg"
+	web.free()
+	stats.free()
+	_forget()
+
+
 func test_the_end_of_the_free_part_and_buying_are_milestones() -> void:
 	_forget()
 	_bought = false

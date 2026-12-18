@@ -976,11 +976,16 @@ func _on_store_result(result: String) -> void:
 	# The restore box says how its own try ended, and a message would be hidden behind it.
 	if is_instance_valid(_thanks) and _thanks.get_child(0).find_children("*", "RestoreBox", true, false).size() > 0 and result in RestoreBox.LINES:
 		return
+	# So does the box for a giveaway code.
+	if is_instance_valid(_thanks) and _thanks.get_child(0).find_children("*", "RedeemBox", true, false).size() > 0 and result == "unavailable":
+		return
 	match result:
 		"purchased":
 			_thank_for_full_game()
 		"restored":
 			toast(tr("The full game is unlocked again. Welcome back!"), true)
+		"redeemed":
+			toast(tr("The full game is unlocked. Enjoy the whole estate!"), true)
 		"pending":
 			toast(tr("Your purchase is waiting for its payment. The whole estate opens as soon as it goes through."), true)
 		"error":
@@ -1024,6 +1029,18 @@ func open_restore() -> void:
 	close_windows()
 	var cover := _full_screen_card()
 	var box := RestoreBox.new()
+	cover.add_child(box)
+	box.build(func() -> void: cover.get_parent().queue_free())
+	_show_full_screen_card(cover, box)
+
+
+## The website's Redeem a code: a box for a code a creator gave away.
+func open_redeem() -> void:
+	if not FullGame.website():
+		return
+	close_windows()
+	var cover := _full_screen_card()
+	var box := RedeemBox.new()
 	cover.add_child(box)
 	box.build(func() -> void: cover.get_parent().queue_free())
 	_show_full_screen_card(cover, box)
