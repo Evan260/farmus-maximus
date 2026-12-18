@@ -8,6 +8,8 @@ const SELF := "farmus"
 const ICON_ROOM := 90
 ## The width of a card's pitch, in interface pixels.
 const PITCH_WIDTH := 120
+## The studio's news signup, tagged with where the player came from.
+const NEWS := "https://slowsundaygames.com/news/?from=farmus-game"
 
 ## The games shown, from MoreGames.others(); the title supplies them.
 var games: Array = []
@@ -52,6 +54,7 @@ func build() -> void:
 	var px := icon_pixels(Windowing.ui_scale)
 	for game in games:
 		_card(r, game, px)
+	Ui.button(body, tr("Get an email when a new game comes out"), func(): OS.shell_open(NEWS)).name = "News"
 
 
 func _card(parent: Node, game: Dictionary, px: int) -> Button:
