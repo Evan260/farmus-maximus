@@ -68,6 +68,7 @@ static func build() -> Theme:
 	t.set_stylebox("focus", "LineEdit", field)
 	t.set_color("font_color", "LineEdit", INK)
 	t.set_color("caret_color", "LineEdit", INK)
+	t.set_color("font_placeholder_color", "LineEdit", Color(0.55, 0.4, 0.3))
 	t.set_stylebox("background", "ProgressBar", _flat(Color(0.29, 0.18, 0.14, 0.3), 0))
 	t.set_stylebox("fill", "ProgressBar", _flat(Color(0.7, 0.38, 0.25), 0))
 	return t
