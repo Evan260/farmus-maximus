@@ -155,6 +155,7 @@ func build() -> void:
 			# Google Play and the App Store ask for the privacy policy to be reachable from inside the game.
 			if Windowing.phone:
 				Ui.setting(body, tr("Privacy policy"), tr("Open"), func(): open_url.call(String(Data.get_value("privacy_policy", ""))))
+			Ui.para(body, tr("Version %s") % str(ProjectSettings.get_setting("application/config/version", "")), 230).add_theme_color_override("font_color", UiTheme.MUTED)
 		"Notifications":
 			# Older Android phones allow notifications from the start, so the game waits for the player's own Allow.
 			if not Settings.reminders:
