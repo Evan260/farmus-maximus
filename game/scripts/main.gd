@@ -493,17 +493,15 @@ func _notification(what: int) -> void:
 		_go_back()
 
 
-## A phone's back gesture steps back one place at a time, and on the title puts the game away as the home button would.
+## A phone's back gesture steps back one place at a time, and on the title asks whether to quit.
 func _go_back() -> void:
 	match Touch.back_step(hud.go_back() or hud.dismiss_achievement(), market.visible or interior.visible, hud.title_open()):
 		"leave":
 			(market if market.visible else interior).go_back()
 		"title":
 			hud.back_to_title()
-		"background":
-			Saves.save_game()
-			if Engine.has_singleton("AndroidRuntime"):
-				Engine.get_singleton("AndroidRuntime").getActivity().moveTaskToBack(true)
+		"ask_quit":
+			hud.ask_quit()
 
 
 func _unhandled_input(event: InputEvent) -> void:

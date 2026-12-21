@@ -15,13 +15,13 @@ static func is_tap(moved: float, slop: float, held: bool) -> bool:
 	return moved <= slop and not held
 
 
-## What the back gesture does: "close" what is open, "leave" the town or house, go to the "title", or "background".
+## What the back gesture does: "close" what is open, "leave" the town or house, go to the "title", or on the title "ask_quit".
 static func back_step(something_open: bool, away_from_farm: bool, on_title: bool) -> String:
 	if something_open:
 		return "close"
 	if away_from_farm:
 		return "leave"
-	return "background" if on_title else "title"
+	return "ask_quit" if on_title else "title"
 
 
 ## The button `c` lies on, up to a few parents up, forgets its press, as disabling it for a moment makes it do, so lifting

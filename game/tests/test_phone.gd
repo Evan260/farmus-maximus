@@ -364,6 +364,63 @@ func test_phones_link_the_privacy_policy_in_the_settings() -> void:
 	Windowing.phone_preview = was[1]
 
 
+func test_google_play_copies_offer_a_rating_in_the_settings() -> void:
+	var was := [Windowing.phone, Windowing.phone_preview]
+	Windowing.phone = false
+	Windowing.phone_preview = false
+	var panel: Control = load("res://scripts/ui/settings_panel.gd").new()
+	root.add_child(panel)
+	panel.tab = "Gameplay"
+	panel.open()
+	await process_frame
+	check(panel.find_child("RateButton", true, false) == null, "a computer's settings offer no rating")
+	panel.free()
+	Windowing.phone = true
+	Windowing.phone_preview = true
+	panel = load("res://scripts/ui/settings_panel.gd").new()
+	root.add_child(panel)
+	panel.tab = "Gameplay"
+	panel.open()
+	await process_frame
+	var tried := []
+	var opened := []
+	var has_store := [true]
+	panel.open_app_link = func(url: String) -> bool: tried.append(url); return has_store[0]
+	panel.open_url = func(url: String) -> void: opened.append(url)
+	var rate := _setting(panel, "Enjoying the game?")
+	check(rate != null and rate.text == tr("Rate the game"), "a phone's gameplay settings offer to rate the game")
+	if rate:
+		rate.pressed.emit()
+		check(tried == ["market://details?id=com.slowsunday.farmusmaximus"] and opened.is_empty(), "which opens its page in the Play Store app (%s)" % [tried])
+		has_store[0] = false
+		rate.pressed.emit()
+		check(opened == ["https://play.google.com/store/apps/details?id=com.slowsunday.farmusmaximus"], "or in the browser without the app (%s)" % [opened])
+	await process_frame
+	panel.free()
+	Windowing.phone = was[0]
+	Windowing.phone_preview = was[1]
+
+
+func test_the_back_gesture_on_the_title_asks_before_quitting() -> void:
+	root.get_node("Saves").enabled = false
+	Game.new_game()
+	var title: Control = load("res://scripts/ui/title_screen.gd").new()
+	title.more_games = []
+	root.add_child(title)
+	await process_frame
+	title.ask_quit()
+	await process_frame
+	var texts: Array = title._menu.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	check(tr("Quit the game?") in texts, "the title asks whether to quit")
+	var buttons: Array = title._menu.find_children("*", "Button", true, false).map(func(b: Button) -> String: return b.text)
+	check(buttons == [tr("Keep playing"), tr("Quit")], "with Keep playing first and Quit (%s)" % [buttons])
+	check(title.go_back() and not title._quitting, "a second back gesture keeps playing")
+	await process_frame
+	var menu: Array = title._menu.find_children("*", "Button", true, false).map(func(b: Button) -> String: return b.text)
+	check(tr("New farm") in menu and not tr("Keep playing") in menu, "and the menu is back (%s)" % [menu])
+	title.free()
+
+
 func _buttons(panel: Control) -> Array:
 	return panel.find_children("*", "Button", true, false)
 

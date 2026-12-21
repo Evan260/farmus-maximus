@@ -12,6 +12,8 @@ var _waiting_for := ""
 var _warm_queue: Array = []
 ## Opens a web page; the tests replace it so no browser starts.
 var open_url := func(url: String) -> void: OS.shell_open(url)
+## Opens a link and says whether the phone had an app for it; the tests replace it too.
+var open_app_link := func(url: String) -> bool: return OS.shell_open(url) == OK
 
 
 func _init() -> void:
@@ -32,6 +34,13 @@ func _restore() -> void:
 		get_tree().call_group("hud", "open_restore")
 	else:
 		FullGame.restore()
+
+
+## The game's page in the Play Store app, or in the browser on a phone without it.
+func _rate() -> void:
+	var package := str(ProjectSettings.get_setting("slowsunday/package_name", ""))
+	if not open_app_link.call("market://details?id=" + package):
+		open_url.call("https://play.google.com/store/apps/details?id=" + package)
 
 
 ## Each language's font is made, and the letters of its name drawn, one frame at a time after the game starts, since
@@ -155,6 +164,9 @@ func build() -> void:
 			# Google Play and the App Store ask for the privacy policy to be reachable from inside the game.
 			if Windowing.phone:
 				Ui.setting(body, tr("Privacy policy"), tr("Open"), func(): open_url.call(String(Data.get_value("privacy_policy", ""))))
+			# Only the Google Play copy has a store page of its own to rate it on.
+			if Windowing.phone and not OS.has_feature("ios"):
+				Ui.setting(body, tr("Enjoying the game?"), tr("Rate the game"), _rate).name = "RateButton"
 			Ui.para(body, tr("Version %s") % str(ProjectSettings.get_setting("application/config/version", "")), 230).add_theme_color_override("font_color", UiTheme.MUTED)
 		"Notifications":
 			# Older Android phones allow notifications from the start, so the game waits for the player's own Allow.

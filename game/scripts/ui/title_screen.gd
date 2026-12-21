@@ -32,6 +32,8 @@ var _more: Node
 var _naming := false
 ## True while the menu asks for Google Play's reviewer code.
 var _reviewing := false
+## True while the menu asks whether to quit, as a phone's back gesture on the title does.
+var _quitting := false
 var _demo: Label
 ## When the version was lately tapped while the full game is already open, so a tester can still reach the code box.
 var _taps: Array = []
@@ -135,6 +137,7 @@ func _clear_keyboard() -> void:
 func _show_menu() -> void:
 	_naming = false
 	_reviewing = false
+	_quitting = false
 	Ui.clear(_menu)
 	_menu.custom_minimum_size = Vector2(150, 0)
 	if Saves.has_farm:
@@ -167,8 +170,28 @@ func _show_menu() -> void:
 	# Phone apps are put away rather than quit, so a phone has no Quit button.
 	if Windowing.phone:
 		return
-	# Quitting here does what closing the window does: the farm is saved and the window remembers its monitor.
-	Ui.button(_menu, tr("Quit"), func(): get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST); Awards.quit())
+	Ui.button(_menu, tr("Quit"), _quit)
+
+
+## Quitting does what closing the window does: the farm is saved and the window remembers its monitor.
+func _quit() -> void:
+	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+	# A phone quit this way is never paused first, so its reminders are handed over here.
+	PhoneServices.put_away()
+	Awards.quit()
+
+
+## A phone's back gesture on the title asks before the game closes, since the gesture is easy to make by accident.
+func ask_quit() -> void:
+	Ui.clear(_menu)
+	_quitting = true
+	_menu.custom_minimum_size = Vector2(150, 0)
+	var ask := Ui.label(_menu, tr("Quit the game?"))
+	ask.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var keep := Ui.button(_menu, tr("Keep playing"), _show_menu)
+	keep.focus_mode = Control.FOCUS_ALL
+	keep.grab_focus.call_deferred(not KeyNav.active())
+	Ui.button(_menu, tr("Quit"), _quit)
 
 
 ## The store's price arrived or the full game was bought, which changes the unlock button and the word Demo.
@@ -176,7 +199,7 @@ func _on_store_changed() -> void:
 	if _demo:
 		_demo.visible = Game.is_demo() and not FullGame.sold_here()
 	# Deferred, so the menu built this frame first takes the focus it asked for before it is replaced.
-	if not _naming and not _reviewing:
+	if not _naming and not _reviewing and not _quitting:
 		_show_menu.call_deferred()
 
 
@@ -299,8 +322,8 @@ func _review_code() -> void:
 	field.grab_focus.call_deferred()
 
 
-## Escape or B steps back from the farm list, the other games, a farm's naming or the reviewer's code to the menu; true
-## if there was a step.
+## Escape or B steps back from the farm list, the other games, a farm's naming, the reviewer's code or the question
+## whether to quit to the menu; true if there was a step.
 func go_back() -> bool:
 	if _farms.visible:
 		_farms.close()
@@ -308,7 +331,7 @@ func go_back() -> bool:
 	if _more.visible:
 		_more.close()
 		return true
-	if _naming or _reviewing:
+	if _naming or _reviewing or _quitting:
 		_show_menu()
 		return true
 	return false

@@ -302,4 +302,4 @@ func test_the_back_gesture_closes_the_newest_thing_first() -> void:
 	check(Touch.back_step(true, true, false) == "close", "an open window closes before anything else")
 	check(Touch.back_step(false, true, false) == "leave", "then the market or the farmhouse is left")
 	check(Touch.back_step(false, false, false) == "title", "then the farm goes back to the title")
-	check(Touch.back_step(false, false, true) == "background", "and on the title the game is put away")
+	check(Touch.back_step(false, false, true) == "ask_quit", "and on the title it asks whether to quit")

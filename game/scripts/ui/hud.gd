@@ -262,6 +262,12 @@ func title_open() -> bool:
 	return _title != null
 
 
+## A phone's back gesture on the title asks whether to quit rather than closing the game at once.
+func ask_quit() -> void:
+	if _title:
+		_title.ask_quit()
+
+
 ## True while the title screen covers the estate, so clicks and keys leave the farm alone.
 func modal_open() -> bool:
 	return _title != null
