@@ -112,6 +112,8 @@ var _quality_keys := {}
 var wall_clock: Callable = Time.get_unix_time_from_system
 ## The wall clock at the last frame, or 0 when the next frame is the first since the farm was loaded or caught up.
 var _last_wall := 0.0
+## Farm time that has passed since the farm last moved on, at normal speed.
+var _step_time := 0.0
 var _dark := 0.0
 var _dark_at := -1.0
 ## The data's tables, kept at hand because the rules read them on every step.
@@ -137,7 +139,11 @@ func _process(delta: float) -> void:
 	if not first and gap > float(Data.get_value("offline.long_frame_seconds", 10)) and Settings.offline_progress and Saves.has_farm:
 		caught_up.emit(simulate_offline(gap))
 	else:
-		advance(delta * speed)
+		_step_time += delta * speed
+		# Twenty steps a second look the same as one a frame and leave a phone far more time to rest.
+		if speed != 1.0 or _step_time >= 0.05:
+			advance(_step_time)
+			_step_time = 0.0
 	dog_timer -= delta * speed
 	_achievement_timer -= delta
 	if _achievement_timer <= 0.0:

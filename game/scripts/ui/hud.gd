@@ -98,6 +98,8 @@ var _away_summary := {}
 var _cards: Array = []
 ## Set while Start has handed a gamepad the interface's own buttons on the estate.
 var _bar_armed := false
+## Time until the panels' numbers are read again.
+var _text_wait := 0.0
 ## The title screen's button that opened a window over it, which takes the focus back when the window closes.
 var _title_focus := {}
 var _debug_layer: CanvasLayer
@@ -320,16 +322,26 @@ func _process(delta: float) -> void:
 	if in_strip:
 		for w in _windows:
 			w.visible = false
-	_compact_label.text = "%d   %d/%d" % [Game.coins, Game.stored_total(), Game.holding_capacity()]
-	_coins.text = tr("Sestertii  %d") % Game.coins
-	_aurei.text = tr("Aurei  %d") % Game.aureus
-	_aurei.visible = Game.aureus > 0
+	_text_wait -= delta
+	if _text_wait <= 0.0:
+		# The numbers are read ten times a second, which looks the same as every frame and costs a phone far less.
+		_text_wait = 0.1
+		_update_texts()
 	# The panel shrinks back as its numbers do, and the zone bar moves right only if the panel would reach it.
 	_stats_panel.reset_size()
 	var centred := roundf((_root.size.x - _zone_bar.size.x) / 2.0)
 	_zone_bar.position.x = maxf(centred, _stats_panel.get_rect().end.x + 4) if _stats_panel.visible else centred
 	_next_toast()
 	_update_review(delta)
+	_update_toolbar()
+	_update_tip()
+
+
+func _update_texts() -> void:
+	_compact_label.text = "%d   %d/%d" % [Game.coins, Game.stored_total(), Game.holding_capacity()]
+	_coins.text = tr("Sestertii  %d") % Game.coins
+	_aurei.text = tr("Aurei  %d") % Game.aureus
+	_aurei.visible = Game.aureus > 0
 	_storage.text = tr("Storehouse  %d / %d") % [Game.in_storehouse(), Game.storage_capacity()]
 	if Game.cart["away"]:
 		_cart.text = tr("Trader back in  %s") % Ui.duration(float(Game.cart["time_left"]))
@@ -345,8 +357,6 @@ func _process(delta: float) -> void:
 	if not Game.blessing.is_empty():
 		cal += "\n" + tr("Blessing of %s") % tr(String(Game.gods()[Game.blessing["god"]]["name"]))
 	_calendar.text = cal
-	_update_toolbar()
-	_update_tip()
 
 
 ## The interface is drawn at its own whole-number scale, laid out in the window's size divided by that scale.

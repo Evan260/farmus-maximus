@@ -1023,6 +1023,12 @@ func _update_view() -> void:
 	for node in _scenery:
 		node.visible = see_scenery
 	_click_area_timer = 0.0
+	# A plot coming into view is brought up to date at once, before the frame that shows it is drawn.
+	for v in plot_views:
+		var near: bool = absf(v.position.x + 15.0 - (left + view.x / 2.0)) < view.x
+		if near and not v.near:
+			v.refresh()
+		v.near = near
 	if hud:
 		hud.set_zone(_zone_at(left + view.x / 2.0))
 

@@ -36,6 +36,8 @@ var _time := 0.0
 ## What the last drawing showed: the twinkle over a ripe plant and the strong cues setting.
 var _twinkled := false
 var _cues := false
+## Set by the estate while the plot is on screen or close to it, since one further off needs no looking after.
+var near := true
 
 
 func _ready() -> void:
@@ -52,6 +54,12 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	if near:
+		refresh()
+
+
+## Shows the plot's crop as it stands now.
+func refresh() -> void:
 	var visual := Game.plot_visual(index)
 	var crop := String(Game.plots[index]["crop"])
 	_crop.modulate = SEASON_LOOK.get(Game.calendar.season_id(), Color.WHITE)

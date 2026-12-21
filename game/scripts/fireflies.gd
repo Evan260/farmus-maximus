@@ -11,15 +11,16 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	var shown := Lighting.night_amount(Game.day_time) >= 0.3
+	# By day nothing is drawn, so the flies rest and the empty drawing is kept until night comes.
+	if not shown and not _shown:
+		return
 	for f in _flies:
 		f["phase"] += delta
 		f["pos"] += (f["drift"] + Vector2(sin(f["phase"] * 0.7) * 3.0, cos(f["phase"] * 0.9) * 2.0)) * delta
 		if f["pos"].x < 0 or f["pos"].x > 2400 or f["pos"].y < 160 or f["pos"].y > 260:
 			f["pos"] = Vector2(randf_range(10, 2390), randf_range(170, 255))
-	# By day nothing is drawn, so the empty drawing is kept until night comes.
-	var shown := Lighting.night_amount(Game.day_time) >= 0.3
-	if shown or _shown:
-		queue_redraw()
+	queue_redraw()
 	_shown = shown
 
 
