@@ -975,7 +975,9 @@ func _show_away(news: Dictionary) -> void:
 		lines.append(tr("Made in the workshops  %d") % int(summary["made"]))
 	if int(summary.get("earned", 0)) > 0:
 		lines.append(tr("Earned  %d sestertii") % int(summary["earned"]))
-	if int(summary.get("ready", 0)) > 0:
+	if int(summary.get("ready", 0)) == 1:
+		lines.append(tr("1 plant is ready to harvest"))
+	elif int(summary.get("ready", 0)) > 1:
 		lines.append(tr("%d plants are ready to harvest") % int(summary["ready"]))
 	if summary.get("storage_full", false):
 		lines.append(tr("The storehouse and the cart are full"))
