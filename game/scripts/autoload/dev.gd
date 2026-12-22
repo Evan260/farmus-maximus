@@ -7,6 +7,7 @@ extends Node
 ## a second apart from --keys-at seconds; --no-save writes nothing anywhere.
 
 const TRAILER_SHOTS := "res://tools/trailer/shots.gd"
+const STORE_CAPTION := "res://tools/store/caption.gd"
 const BENCH := "res://tools/bench.gd"
 
 var args := {}
@@ -22,6 +23,9 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		var kv: PackedStringArray = a.trim_prefix("--").split("=", true, 1)
 		args[kv[0]] = kv[1] if kv.size() > 1 else ""
+	if args.has("seed"):
+		# The same seed brings the same people, animals and weather, so a store picture can be taken again.
+		seed(int(args["seed"]))
 	if args.has("shot"):
 		_shots.append([num("shot-at", 0.75), args["shot"]])
 	if args.has("burst"):
@@ -200,12 +204,20 @@ func open_panel(which: String) -> void:
 		m.hud.show_building(which)
 
 
+func _set_weather(weather: String) -> void:
+	Game.calendar.weather = weather
+	Game.calendar.weather_left = 9999.0
+	Game.calendar.wet_left = 9999.0 if weather == "rain" else 0.0
+
+
 ## Fills the farm with plants at every stage, for screenshots and clips; saving is switched off so a real save is never touched.
 func load_demo_state() -> void:
 	Saves.enabled = false
 	Saves.pending_summary = {}
 	Settings.show_tutorial = false
 	Game.new_game()
+	if args.has("seed"):
+		Game.rng.seed = int(args["seed"])
 	Game.intro_seen = true
 	Game.pets_chosen = true
 	Game.farm_name = "Villa Aurelia"
@@ -289,6 +301,30 @@ func load_demo_state() -> void:
 				shot.m = m
 				shot.shot = arg.trim_prefix("--trailer-shot=")
 				m.add_child.call_deferred(shot)
+		elif arg.begins_with("--caption="):
+			# A store screenshot's caption, drawn by the store tools, which are left out of the exported game too.
+			if ResourceLoader.exists(STORE_CAPTION):
+				var caption: Node = load(STORE_CAPTION).new()
+				caption.text = arg.trim_prefix("--caption=")
+				caption.font_name = get_arg("caption-font", "")
+				m.add_child.call_deferred(caption)
+		elif arg.begins_with("--away="):
+			# The farm plays on for so many hours as if the game had been closed, and the summary greets the player.
+			var hours := float(arg.trim_prefix("--away="))
+			(func() -> void:
+				var summary := Game.simulate_offline(hours * 3600.0)
+				# Weather named on the command line outlasts the hours away, so the picture shows the sky it asked for.
+				if args.has("weather"):
+					_set_weather(args["weather"])
+				Game.caught_up.emit(summary)).call_deferred()
+		elif arg.begins_with("--for-sale"):
+			# The maxed farm keeps every good at home, so these are marked for sale as on a player's farm: all or those listed.
+			var listed := arg.trim_prefix("--for-sale").trim_prefix("=").split(",", false)
+			for good in Game.keep_goods.keys():
+				if listed.is_empty() or good in listed:
+					Game.keep_goods.erase(good)
+		elif arg == "--no-float-text":
+			(func() -> void: m.hud.float_texts = false).call_deferred()
 		elif arg == "--galaxy":
 			(func() -> void: m._sky_view.force_galaxy = true).call_deferred()
 		elif arg == "--hoopoe":
@@ -298,9 +334,7 @@ func load_demo_state() -> void:
 		elif arg == "--rainbow":
 			(func() -> void: m._sky_view.fx.show_rainbow(40.0)).call_deferred()
 		elif arg.begins_with("--weather="):
-			Game.calendar.weather = arg.trim_prefix("--weather=")
-			Game.calendar.weather_left = 9999.0
-			Game.calendar.wet_left = 9999.0 if Game.calendar.weather == "rain" else 0.0
+			_set_weather(arg.trim_prefix("--weather="))
 		elif arg.begins_with("--day="):
 			Game.calendar.day = int(arg.trim_prefix("--day="))
 		elif arg.begins_with("--cart="):

@@ -100,6 +100,8 @@ var _cards: Array = []
 var _bar_armed := false
 ## Time until the panels' numbers are read again.
 var _text_wait := 0.0
+## Store pictures turn off the numbers that rise over the estate, which a still picture would catch half faded.
+var float_texts := true
 ## The title screen's button that opened a window over it, which takes the focus back when the window closes.
 var _title_focus := {}
 var _debug_layer: CanvasLayer
@@ -701,6 +703,8 @@ func say(spot: Callable, text: String) -> void:
 
 ## Text that floats up from a spot on screen; pos is in estate pixels relative to the view's corner.
 func float_text(pos: Vector2, text: String) -> void:
+	if not float_texts:
+		return
 	var l := Ui.label(_root, text, true)
 	pos = (pos * Windowing.zoom / Windowing.ui_scale).round()
 	l.position = pos

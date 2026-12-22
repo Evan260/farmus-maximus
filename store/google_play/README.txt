@@ -6,9 +6,13 @@ app, then Store presence > Main store listing > Graphics.
 The pictures are made by python tools/phone/make_store_art.py, which has the game render each scene with its phone
 interface (--phone) at the store's exact size, so they always match the game. Run it again after the art or the
 interface changes, then look at every picture: people and animals walk about, so one can land in front of another.
-Like the Steam screenshots, they carry no captions. The estate is drawn at a whole number of screen pixels to the game
-pixel in every picture (4 on the phone and the 7-inch tablet, 5 on the 10-inch tablet), and nothing is resized with
-smoothing.
+Each screenshot is taken with its own --seed, which puts them in the same places on every run. The estate is drawn at
+a whole number of screen pixels to the game pixel in every picture (4 on the phone and the 7-inch tablet, 5 on the
+10-inch tablet), and nothing is resized with smoothing.
+
+Each screenshot carries a short caption at its top, drawn by the game itself: the game's own panel and its 10-pixel
+font, two font pixels to the estate pixel, in the room the interface leaves when it is moved down as under a phone's
+camera. So the caption never covers the interface or the scene's action, and it still reads at a quarter of the size.
 
 
 APP ICON
@@ -31,44 +35,45 @@ feature_graphic_1024x500.png   1024x500, 24-bit PNG, no alpha.
 
 PHONE SCREENSHOTS (phone_screenshots/, all 1920x1080 landscape, 24-bit PNG)
 
-Upload them in this order; the first three show first on the listing.
+Upload them in this order; the first three show first on the listing, and show the farm's loop: grow, make, sell.
 
-01_estate_golden_hour.png        The restored estate at golden hour: the farmhouse, the lavender beds, the dog, the
-                                 stork, and the phone interface (money panel, zone buttons, side buttons, tool button).
-02_grape_harvest.png             The vineyard in autumn, the vines heavy with grapes, the wine press, the cellar and
-                                 the unguent workshop.
-03_market_town.png               The market town: the temple, the fountain, the stalls and the townsfolk.
-04_farmhouse_by_night.png        Inside the furnished farmhouse at night: the fire, the lamps, the loom, the cat on the
-                                 table and the dog asleep on the rug.
-05_northern_lights.png           The estate at night under the northern lights, its windows lit. The one picture
-                                 without the interface, which would sit over the lights.
-06_rainbow_over_the_pasture.png  A rainbow after rain over the pasture, the goats and chickens out, the barn and the
-                                 dairy behind them.
-07_bakery_window.png             A workshop's window on the workshop yard: the bakery turning flour into bread.
-08_journal.png                   The farmer's journal open at the animals, all sixteen found, on the honeybees.
+01_lavender_farm.png   "Grow lavender on a Roman farm"
+                       The restored estate at golden hour: the farmhouse, the lavender beds, the dog on the path, the
+                       stork, and the phone interface (money panel, zone buttons, side buttons, tool button).
+02_bakery.png          "Make bread, oil and wine"
+                       The workshop yard on a spring morning with the bakery oven's window open: flour into bread, or
+                       herb bread, with the oven, the fountain, the vine pergola and the cart behind it.
+03_market_town.png     "Sell your goods in town"
+                       The market town: the temple, the fountain, the stalls and the townsfolk.
+04_time_away.png       "Your farm grows while you're away"
+                       The olive grove on coming back after eight hours, with the summary of time away: what was
+                       harvested, made in the workshops and earned.
+05_ruined_villa.png    "Restore a ruined villa"
+                       A new farm: the farmhouse a roofless ruin beside the cottage, the first lavender beds planted.
+06_pasture.png         "Raise goats and chickens"
+                       A rainbow after rain over the pasture, the goats and chickens out, the barn and the dairy behind.
+07_farmhouse.png       "Furnish a cozy farmhouse"
+                       Inside the furnished farmhouse at night: the fire, the lamps, the loom, the cat on the table and
+                       the dog asleep on the rug.
+08_milky_way.png       "Find rare sights for your journal"
+                       The Milky Way rising over the vineyard on a clear night, the one picture without the interface,
+                       which would sit over the sky.
 
 Meets: 2 to 8 phone screenshots, JPEG or 24-bit PNG without alpha, each side 320 to 3,840 px, 16:9. A game needs at
 least three 16:9 landscape screenshots of at least 1920x1080 to be shown in Google Play's game recommendations; all
-eight qualify.
+eight qualify. Captions are short, in sentence case, with no prices, rankings or calls to action.
 
 
 TABLET SCREENSHOTS
 
-tablet_7_inch_screenshots/    1920x1080 landscape (16:9), 24-bit PNG
+tablet_7_inch_screenshots/    1920x1080 landscape (16:9), 24-bit PNG, the phone's pictures as they are
 tablet_10_inch_screenshots/   2560x1440 landscape (16:9), 24-bit PNG
 
-Each folder holds the phone's eight scenes in the same order, taken at that window size with the phone interface, so
-the layout is the one a tablet of that shape gets. The 7-inch pictures have the phone's size and layout. In the journal
-a farmhand can walk along the path under the open window; take it again if only his legs show.
-
-01_estate_golden_hour.png
-02_grape_harvest.png
-03_market_town.png               The market with its place buttons along the bottom.
-04_farmhouse_by_night.png
-05_northern_lights.png
-06_rainbow_over_the_pasture.png
-07_bakery_window.png
-08_journal.png
+Each folder holds the phone's eight scenes and captions, with the same file names and in the same order. The 10-inch
+pictures are taken at that window size with the phone interface, five screen pixels to the game pixel, so the layout
+is the one a tablet of that shape gets. A tablet crops the town, so its row of place buttons would stand over the
+townsfolk; its 03_market_town.png shows the market stalls' window instead, with bath oil, truffles and lavender oil
+brought on the cart and ready to sell at full price.
 
 Meets: up to 8 screenshots for each tablet size, JPEG or 24-bit PNG without alpha, each side 320 to 3,840 px, the long
 side at most 2.3 times the short one. They are 16:9, as Google's large-screen guidance asks for a game to be featured on tablets.
