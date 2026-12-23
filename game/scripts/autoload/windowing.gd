@@ -128,7 +128,14 @@ func _rescale() -> void:
 		if arg.begins_with("--scale="):
 			scale = maxi(1, int(arg.trim_prefix("--scale=")))
 			zoom = float(scale)
-	ui_scale = ui_scale_for(size, Settings.ui_scale_step)
+	# A window smaller than the screen keeps the interface as large as the whole screen would draw it, as far as its
+	# layout fits, so shrinking the window, or a window on a dense screen such as a Mac's, never shrinks the words;
+	# the player's interface size then steps from there.
+	ui_scale = ui_scale_for(size, 0)
+	var screen := DisplayServer.screen_get_size(get_window().current_screen)
+	if screen.x > 0:
+		ui_scale = maxi(ui_scale, mini(ui_scale_for(screen, 0), roomiest_ui_scale(size)))
+	ui_scale = clampi(ui_scale + Settings.ui_scale_step, 1, roomiest_ui_scale(size))
 	if phone:
 		ui_scale = phone_ui_scale(size, Settings.ui_scale_step)
 		var insets := phone_insets(size, _safe_area(size), ui_scale)
@@ -138,14 +145,19 @@ func _rescale() -> void:
 
 ## The interface's scale in a full window of this size at the player's interface size step.
 static func ui_scale_for(size: Vector2i, step: int) -> int:
-	# The money panel and the zone buttons need about 560 interface pixels side by side, and the windows about 225 down.
-	var most := maxi(1, mini(size.x / 560, size.y / 225))
+	var most := roomiest_ui_scale(size)
 	# One step under what fits the window itself, rather than the estate's scale, so a tall narrow window stays readable.
 	var fit := maxi(1, mini(size.x / 400, size.y / BASE.y))
 	# Under three scenes tall, as at 1280x720 and on the Steam Deck, that step leaves text too small to read comfortably.
 	if size.y < BASE.y * 3:
 		fit += 1
 	return clampi(fit - 1 + step, 1, most)
+
+
+## The largest interface scale whose layout fits a window of this size: the money panel and the zone buttons need
+## about 560 interface pixels side by side, and the windows about 225 down.
+static func roomiest_ui_scale(size: Vector2i) -> int:
+	return maxi(1, mini(size.x / 560, size.y / 225))
 
 
 ## The estate's scale on a phone or tablet of this size: PHONE_ROWS rows tall, unless that would show less than
