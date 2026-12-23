@@ -60,6 +60,8 @@ var _update_button: Button
 var _update_closed := false
 ## The waiting messages that are news rather than an answer to the player, which wait while a window or card is open.
 var _queued_news := {}
+## The waiting messages that may still be shown once the title screen is up, which only the store's answers are.
+var _queued_over_title := {}
 var _achievements: Control
 ## The achievements that are happy moments to ask Google Play for a rating, and the moment each one asks for.
 const REVIEW_MOMENTS := {"first_building": "first_building", "all_festivals": "year_of_feasts"}
@@ -627,8 +629,12 @@ func toast(text: String, over_title := false, is_news := false) -> void:
 		_toast_queue.append(text)
 		if is_news:
 			_queued_news[text] = true
+		if over_title:
+			_queued_over_title[text] = true
 		if _toast_queue.size() > 4:
-			_queued_news.erase(_toast_queue.pop_front())
+			var dropped := String(_toast_queue.pop_front())
+			_queued_news.erase(dropped)
+			_queued_over_title.erase(dropped)
 		return
 	_show_toast(text)
 
@@ -648,11 +654,16 @@ func _next_toast() -> void:
 	if not visible or (_toast_tween and _toast_tween.is_running()):
 		return
 	for text in _toast_queue:
-		if not (_queued_news.has(text) and _covered()):
-			_toast_queue.erase(text)
-			_queued_news.erase(text)
-			_show_toast(text)
-			return
+		if _queued_news.has(text) and _covered():
+			continue
+		# Going back to the title leaves the farm's messages behind: only the store still has something to say there.
+		if _title != null and not _queued_over_title.has(text):
+			continue
+		_toast_queue.erase(text)
+		_queued_news.erase(text)
+		_queued_over_title.erase(text)
+		_show_toast(text)
+		return
 
 
 func _show_toast(text: String) -> void:
@@ -712,6 +723,12 @@ func float_text(pos: Vector2, text: String) -> void:
 	t.tween_property(l, "position:y", pos.y - 12, 0.9)
 	t.tween_property(l, "modulate:a", 0.0, 0.9).set_delay(0.3)
 	t.chain().tween_callback(l.queue_free)
+
+
+## Opens Settings, which carries the game's version. The About item in macOS's app menu comes here.
+func open_settings() -> void:
+	if not _settings.visible:
+		_open(_settings)
 
 
 func _open(w: WindowPanel) -> void:

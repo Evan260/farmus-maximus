@@ -491,6 +491,10 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and Windowing.phone and Time.get_ticks_msec() - _back_at > 300:
 		_back_at = Time.get_ticks_msec()
 		_go_back()
+	# macOS keeps an About item in the app menu and only tells the game it was chosen; nothing happens unless the
+	# game answers. Settings is where the game's name and version are, and it opens over the title screen too.
+	if what == NOTIFICATION_WM_ABOUT:
+		hud.open_settings()
 
 
 ## A phone's back gesture steps back one place at a time, and on the title asks whether to quit.
