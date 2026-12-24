@@ -483,6 +483,94 @@ func _decor_view() -> Node:
 	return null
 
 
+# "Did you know" short shots: small things the estate really does, each set up to happen in the first seconds.
+
+## The hoopoe lands on the path up to the farmhouse door, is clicked, calls and flies off.
+func _shot_dyk_hoopoe() -> void:
+	for helper in m._helpers.values():
+		helper.visible = false
+	m.dog.position.x = Estate.VILLA_BASE.x - 70.0
+	_look_at(Estate.VILLA_BASE.x)
+	await _wait(0.8)
+	var bird: Sprite2D = m._wildlife._hoopoe
+	m._wildlife.land_hoopoe(Rect2(Estate.VILLA_BASE.x - 1, 0, 2, 270))
+	bird.position = Vector2(Estate.VILLA_BASE.x + 2, 254)
+	bird.flip_h = false
+	await _wait(1.0)
+	await _click_on(bird.position + Vector2(-2, -8))
+	await _wait(0.6)
+	_pointer.visible = false
+
+
+## Rain over the farmhouse clears, and a rainbow gathers over the hills; the game shows one after some showers by day.
+func _shot_dyk_rainbow() -> void:
+	_look_at(Estate.VILLA_BASE.x)
+	await _wait(1.8)
+	Game.calendar.weather = "sun"
+	Game.calendar.weather_left = 9999.0
+	Game.calendar.wet_left = 0.0
+	Game.weather_changed.emit("sun", "rain")
+	var fx: Node = m._sky_view.fx
+	fx.show_rainbow(0.0)
+	# Its top over the left of the farmhouse, so one end comes down to the hills in the narrow view.
+	fx._rainbow_x = 70.0
+	# The bow gathers over ten seconds in the game; here it comes through in under three.
+	create_tween().tween_method(func(age: float) -> void: fx._rainbow_age = age, 0.0, 10.0, 2.6)
+
+
+## Nightfall at the farmhouse: the dog and the cat get up from the path and go indoors to sleep.
+func _shot_dyk_bedtime() -> void:
+	for helper in m._helpers.values():
+		helper.visible = false
+	_look_at(Estate.VILLA_BASE.x)
+	m.dog.position.x = Estate.VILLA_BASE.x - 52.0
+	m.dog.sprite.flip_h = false
+	m.dog._sit()
+	m.dog._timer = 60.0
+	m.cat.position = Vector2(Estate.VILLA_BASE.x + 46.0, 268)
+	m.world.move_child(m.cat, -1)
+	m.cat._sit(60.0)
+	# The evening is run on quickly until the light goes, then the pets keep their own pace.
+	Game.speed = 40.0
+	while not Game.is_night():
+		await get_tree().process_frame
+	Game.speed = 1.0
+
+
+## A fox trots across the meadow at the estate's west end, and runs off when it is clicked.
+const FOX_FIELD := 240.0
+func _shot_dyk_fox() -> void:
+	_look_at(FOX_FIELD)
+	var w: Node = m._wildlife
+	var fox: AnimatedSprite2D = w._fox
+	w._rare_timer = 9999.0
+	w._fox_dir = 1.0
+	fox.flip_h = false
+	fox.position = Vector2(m.cam_x + 30.0, 262)
+	fox.visible = true
+	fox.play()
+	await _wait(2.6)
+	await _click_on(fox.position + Vector2(14, -6), true, func() -> void: w.startle_fox(fox.position + Vector2(-20, 0)))
+	await _wait(0.5)
+	_pointer.visible = false
+
+
+## The bakery in the dead of night, its oven still burning.
+func _shot_bread_night() -> void:
+	_shot_bakery()
+
+
+## The cart sets off for market loaded with the bakery's bread.
+func _shot_bread_cart() -> void:
+	_look_at(Estate.CART_HOME_X + 120)
+	Game.market.favourites = []
+	Game.storage = {"bread": 16, "herb_bread": 10}
+	# The finished estate keeps its bread back for building; here all of it is for sale.
+	Game.keep_goods = {}
+	await _wait(1.6)
+	Game.send_cart()
+
+
 ## The square picture for the game's social media profiles: the finished villa centred, as it shows in a circle.
 func _shot_profile() -> void:
 	_look_at(Estate.VILLA_BASE.x)

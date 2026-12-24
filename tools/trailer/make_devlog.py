@@ -105,7 +105,54 @@ EPISODES = {
         "description": "Rome really did tell the time by a sundial made for Sicily, wrong, for 99 years. Farmus Maximus is a "
                        "cozy Roman farming game, out now and free to try at slowsundaygames.com. Follow for day 6.",
     },
+    # The ads below are voiced by the studio's local voice, Chatterbox cloning a blend of Kokoro's Puck and Fenrir, whose
+    # takes and word timings are written straight into marketing/recordings/content/devlog/<name>, so `voice` is never run
+    # for them. Each renders into its own folder among the ads rather than the dev logs.
+    "gonna_flop": {
+        "ad": "short_gonna_flop",
+        "takes": [
+            "My farming game is gonna flop. Nobody needs another farming game. You already have one. And you never have "
+            "time to play it.",
+            "Fair. So I made one you don't have to play. It lives on your taskbar, on top of everything. While you work, "
+            "it farms. While you play something else, it bakes bread. The dog does nothing. You can pet him anyway. Close "
+            "it, and it keeps farming while you're gone. And slowly, a ruined Roman farmhouse turns into this.",
+            "So maybe... it won't flop?",
+        ],
+        "shots": ["helper", "pasture", "vineyard", "desk", "staff_farmhand", "bakery", "pet", "timelapse", "stages"],
+        "title": "My Farming Game Is Gonna Flop",
+        "description": "Free to try at slowsundaygames.com (link in bio)\n\n"
+                       "Nobody needs another farming game, so I made one you don't have to play. It sits on your taskbar "
+                       "and farms while you work. Farmus Maximus is a cozy Roman farming game.\n\n"
+                       "Music: \"Bard's Tales: Peaceful Harp Music Pack\" by Amos Cháb (Mythago Music)\n"
+                       "Stork bill clattering by dobroide (freesound.org), CC BY 4.0\n"
+                       "Hoopoe call from 20070407.morning.hoopoe by dobroide (freesound.org), CC BY 4.0\n"
+                       "Licence: https://creativecommons.org/licenses/by/4.0/\n\n"
+                       "#cozygames #indiegame #pixelart #farmingsim #shorts",
+    },
+    "roman_bread": {
+        "ad": "short_roman_bread",
+        "takes": [
+            "This bread sat in a Roman oven for almost eighteen hundred years. A volcano buried a whole Roman town, bakery "
+            "and all. When diggers finally opened the oven, eighty-one loaves were still inside. Burnt black. But you can "
+            "still see where the baker scored each loaf into slices, so it was easy to share.",
+            "So my Roman farm has a bakery with the same kind of oven. It bakes all night.",
+            "And unlike his bread, mine actually makes it to market.",
+        ],
+        "shots": ["dev_bakery", "dev_hills", "bread_night", "bakery", "bread_cart"],
+        "title": "This Bread Sat in a Roman Oven for 1,800 Years",
+        "description": "Free to try at slowsundaygames.com (link in bio)\n\n"
+                       "When a volcano buried the Roman town of Pompeii in AD 79, a bakery's oven was sealed with its "
+                       "bread inside. Diggers opened it in 1862 and found 81 loaves, charred black and still scored into "
+                       "slices. Farmus Maximus is a cozy Roman farming game with a bakery of its own.\n\n"
+                       "Music: \"Bard's Tales: Peaceful Harp Music Pack\" by Amos Cháb (Mythago Music)\n"
+                       "Stork bill clattering by dobroide (freesound.org), CC BY 4.0\n"
+                       "Hoopoe call from 20070407.morning.hoopoe by dobroide (freesound.org), CC BY 4.0\n"
+                       "Licence: https://creativecommons.org/licenses/by/4.0/\n\n"
+                       "#cozygames #indiegame #pixelart #farmingsim #shorts",
+    },
 }
+# The ads' sound is brought to this loudness, in LUFS.
+AD_LUFS = -16.0
 
 
 def voice(episode, out):
@@ -165,25 +212,32 @@ def words(alignment):
     return found
 
 
+def folder_of(episode):
+    return trailer.VIDEOS / "ads" / episode["ad"] if "ad" in episode else DEV_LOGS / episode["folder"]
+
+
 def render(name, episode, voice_dir, music):
     fmt = trailer.FORMATS["short"]
-    folder = DEV_LOGS / episode["folder"]
+    folder = folder_of(episode)
     folder.mkdir(parents=True, exist_ok=True)
-    stem = episode["folder"] + ("" if music else "_no_music")
+    stem = folder.name + ("" if music else "_no_music")
     avi = trailer.WORK / f"{stem}.avi"
+    desk = trailer.desktop_frame(fmt["size"], trailer.WORK / f"desktop_{fmt['size'][0]}x{fmt['size'][1]}.png")
+    desk_args = [f"--desktop={desk[0]}", f"--taskbar={desk[1]}"] if desk else []
     trailer.godot(["--write-movie", str(avi), "--fixed-fps", str(trailer.FPS), "--quit-after", str(90 * trailer.FPS),
                    "res://tools/trailer/devlog.tscn", "--", "--readonly", *trailer.window(fmt), f"--shots={fmt['shots']}",
-                   f"--voice={voice_dir}", f"--episode={name}", *([] if music else ["--no-music"])], fmt["size"])
+                   f"--voice={voice_dir}", f"--episode={name}", *([] if music else ["--no-music"]), *desk_args], fmt["size"])
     mp4 = folder / f"{stem}.mp4"
-    encode(avi, mp4)
+    encode(avi, mp4, AD_LUFS if "ad" in episode else -14.0)
     avi.unlink()
     print(f"ready: {mp4}")
 
 
-def encode(avi, mp4):
+def encode(avi, mp4, lufs=-14.0):
     """H.264 in the standard HD colours for the phone apps, the sound brought to -14 LUFS, where Shorts, Reels and TikTok
-    play it, in two passes so the level is set once for the whole video rather than pumped from moment to moment."""
-    target = "I=-14:TP=-1.5:LRA=11"
+    play it, or to `lufs`, in two passes so the level is set once for the whole video rather than pumped from moment to
+    moment."""
+    target = f"I={lufs:g}:TP=-1.5:LRA=11"
     # The first frame goes, picture and sound together, since the captions' layer is only drawn from the second.
     source = ["-ss", f"{1 / trailer.FPS:.6f}", "-i", str(avi)]
     probe = subprocess.run([str(trailer.FFMPEG), "-hide_banner", *source, "-af", f"loudnorm={target}:print_format=json",
@@ -219,10 +273,12 @@ def main():
             if not (fmt["shots"] / shot / "f.wav").exists():
                 trailer.record(shot, fmt)
     if step in ("", "render"):
-        folder = DEV_LOGS / episode["folder"]
+        folder = folder_of(episode)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "title.txt").write_text(episode["title"] + "\n", encoding="utf-8")
-        (folder / "description.txt").write_text(episode["description"] + "\n\n" + LINK + "\n", encoding="utf-8")
+        # An ad's description is written out whole, in the same form as the other ads'.
+        tail = "\n" if "ad" in episode else "\n\n" + LINK + "\n"
+        (folder / "description.txt").write_text(episode["description"] + tail, encoding="utf-8")
         render(name, episode, voice_dir, True)
 
 

@@ -92,7 +92,46 @@ const SUNDIAL := { "day": 5, "follow": "Follow for day 6", "gaps": [0.4, 0.1],
 		{"kind": "label", "text": "FIX COMING", "under": "IN 99 YEARS", "at": "1:fix", "until": "2:Follow"} ],
 	"sounds": [ {"at": "0:sundial", "sound": "thump_2", "after": 0.25} ],
 	"end": "2:Follow" }
-const EPISODES := {"lead_wine": LEAD_WINE, "day_1": DAY_1, "roof": ROOF, "northern_lights": NORTHERN_LIGHTS, "sundial": SUNDIAL}
+## The ads in the dev log's voice: no day number, bigger captions, and an end card with only the logo and the website.
+## "last" is the moment the last word ends; a `desk` segment lays the strip's shot over a desktop, and `speed` plays a
+## shot faster than it was recorded.
+const GONNA_FLOP := { "title": "", "follow": "slowsundaygames.com", "site": false, "caption_size": 32, "gaps": [0.35, 1.3],
+	"segments": [ {"shot": "helper", "at": "start", "from": 1.5, "amb": "day"},
+		{"shot": "pasture", "at": "0:You", "from": 1.5},
+		{"shot": "vineyard", "at": "0:And", "from": 1.5},
+		{"shot": "desk", "desk": true, "at": "1:So", "from": 1.0},
+		{"shot": "staff_farmhand", "at": "1:While", "from": 2.0, "zoom": 2.0, "centre": Vector2(540, 1440)},
+		{"shot": "bakery", "at": "1:While#2", "from": 1.5, "zoom": 2.0, "centre": Vector2(640, 1300), "amb": "night"},
+		{"shot": "pet", "at": "1:The", "from": 1.6, "zoom": 2.0, "centre": Vector2(540, 1440), "amb": "day"},
+		{"shot": "timelapse", "at": "1:Close", "from": 1.5, "mute": true},
+		{"shot": "stages", "at": "1:And#2", "from": 0.4, "mute": true},
+		{"shot": "stages", "at": "1:farmhouse", "sync": ["1:this", 10.75], "speed": 8.0, "mute": true},
+		{"shot": "stages", "at": "1:this", "from": 10.75, "mute": true},
+		{"shot": "desk", "desk": true, "at": "2:So", "from": 6.2} ],
+	"pops": [ {"kind": "bubble", "text": "Nobody needs\nanother farming\ngame.", "at": "start", "until": "0:You", "y": 110},
+		{"kind": "arrow", "label": "MY GAME", "at": "1:lives", "until": "1:While", "y": 396} ],
+	"end": "last" }
+const ROMAN_BREAD := { "title": "", "follow": "slowsundaygames.com", "site": false, "caption_size": 32, "gaps": [0.45, 0.35],
+	"segments": [ {"shot": "dev_bakery", "at": "start", "from": 1.0, "zoom": 2.0, "centre": Vector2(640, 1300), "amb": "night"},
+		{"shot": "dev_hills", "at": "0:volcano", "from": 2.0, "amb": "day"},
+		{"shot": "dev_bakery", "at": "0:When", "from": 2.5, "zoom": 2.0, "centre": Vector2(640, 1300), "amb": "night"},
+		{"shot": "bread_night", "at": "0:Burnt", "from": 1.0, "zoom": 2.0, "centre": Vector2(640, 1300)},
+		{"shot": "dev_bakery", "at": "0:see", "from": 3.5, "zoom": 2.0, "centre": Vector2(480, 1300)},
+		{"shot": "bread_night", "at": "0:so", "from": 3.0},
+		{"shot": "bakery", "at": "1:So", "from": 1.5},
+		{"shot": "bread_night", "at": "1:It", "from": 2.5, "zoom": 2.0, "centre": Vector2(640, 1300)},
+		{"shot": "bread_cart", "at": "2:And", "from": 1.2, "zoom": 2.0, "centre": Vector2(540, 1600), "amb": "day"} ],
+	"dim": [["0:volcano", "0:When"], ["0:Burnt", "1:So"]],
+	"pops": [ {"kind": "loaf", "label": "ROMAN BREAD", "at": "start", "until": "0:eighteen"},
+		{"kind": "stat", "value": "1,800", "unit": "YEARS", "at": "0:eighteen", "until": "0:volcano"},
+		{"kind": "volcano", "label": "A VOLCANO", "at": "0:volcano", "until": "0:When"},
+		{"kind": "label", "text": "POMPEII", "under": "A ROMAN TOWN", "at": "0:town", "until": "0:When", "y": 330},
+		{"kind": "stat", "value": "81", "unit": "LOAVES INSIDE", "at": "0:eighty-one", "until": "0:Burnt"},
+		{"kind": "loaf", "label": "SCORED INTO SLICES", "at": "0:Burnt", "until": "1:So"},
+		{"kind": "icon", "icon": "bread", "label": "TO MARKET", "sound": "tab_2", "at": "2:market", "until": "last"} ],
+	"end": "last" }
+const EPISODES := {"lead_wine": LEAD_WINE, "day_1": DAY_1, "roof": ROOF, "northern_lights": NORTHERN_LIGHTS, "sundial": SUNDIAL,
+	"gonna_flop": GONNA_FLOP, "roman_bread": ROMAN_BREAD}
 
 var ep: Dictionary
 ## Each take's words, with their times in the take.
@@ -128,6 +167,8 @@ func cue(c: String) -> float:
 func _find(c: String) -> float:
 	if c == "start":
 		return 0.0
+	if c == "last":
+		return total - END_HOLD
 	if c.begins_with("gap:"):
 		return gap_start[int(c.trim_prefix("gap:"))]
 	var take := int(c.get_slice(":", 0))

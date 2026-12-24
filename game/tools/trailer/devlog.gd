@@ -17,6 +17,19 @@ const POISON_RED := Color(0.8, 0.16, 0.14)
 const TERRACOTTA := Color(0.78, 0.42, 0.26)
 const TERRACOTTA_DARK := Color(0.66, 0.33, 0.2)
 const TERRACOTTA_DEEP := Color(0.45, 0.21, 0.13)
+## The volcano's rock, ash and glow, and the buried bread's charred crust and the cuts scored into it.
+const ROCK := Color(0.47, 0.37, 0.31)
+const ROCK_DARK := Color(0.34, 0.26, 0.22)
+const ASH := Color(0.36, 0.34, 0.35)
+const ASH_LIGHT := Color(0.52, 0.5, 0.5)
+const LAVA := Color(1.0, 0.45, 0.12)
+const WALL := Color(0.93, 0.84, 0.66)
+const ROOF := Color(0.75, 0.33, 0.2)
+const CHAR := Color(0.2, 0.13, 0.09)
+const CHAR_MID := Color(0.3, 0.19, 0.12)
+const CHAR_LIGHT := Color(0.42, 0.27, 0.16)
+const CHAR_HIGH := Color(0.55, 0.37, 0.22)
+const CHAR_CUT := Color(0.09, 0.06, 0.05)
 const SITE_LEAD := "Free to try at"
 const SITE_LINE := "slowsundaygames.com"
 ## The scroll's dark edge, tan band and shadow, which the website's plate repeats so it looks part of the card.
@@ -99,6 +112,11 @@ var _fps_label: Label
 ## While the estate struggles, the picture holds on one moment of the shot until the next frame would be drawn.
 var _held := 0.0
 var _next_picture := 0.0
+## A real desktop's screenshot and the farm's strip laid along its bottom, above a taskbar this many pixels tall.
+var _desktop: Texture2D
+var _taskbar := 0
+var _strip: TextureRect
+var _strip_texture: ImageTexture
 
 
 func _ready() -> void:
@@ -117,6 +135,12 @@ func _ready() -> void:
 			episode = arg.trim_prefix("--episode=")
 		elif arg == "--no-music":
 			_music_on = false
+		elif arg.begins_with("--desktop="):
+			var shot := Image.load_from_file(arg.trim_prefix("--desktop="))
+			if shot:
+				_desktop = ImageTexture.create_from_image(shot)
+		elif arg.begins_with("--taskbar="):
+			_taskbar = int(arg.trim_prefix("--taskbar="))
 	_key_rng.seed = 3
 	_plan = DevlogPlan.new(episode, voice_dir)
 	_ep = _plan.ep
@@ -159,7 +183,7 @@ func _lay_out() -> void:
 		s["time"] = _plan.cue(String(seg["at"]))
 		# A shot can be lined up so the moment it was recorded for, given in seconds into it, falls on a word.
 		if seg.has("sync"):
-			s["from"] = float(seg["sync"][1]) - (_plan.cue(String(seg["sync"][0])) - float(s["time"]))
+			s["from"] = float(seg["sync"][1]) - (_plan.cue(String(seg["sync"][0])) - float(s["time"])) * float(seg.get("speed", 1.0))
 		_segments.append(s)
 	for pop in _ep["pops"]:
 		var p: Dictionary = pop.duplicate()
@@ -191,6 +215,9 @@ func _lay_out() -> void:
 		if k + 1 < _chunks.size():
 			until = float(_chunks[k + 1][0]["start"])
 		_chunks[k] = {"words": _chunks[k], "start": float(_chunks[k][0]["start"]), "end": until}
+	# An ad has words on screen from its very first frame, so its first line is up before the narrator starts.
+	if _ep.has("caption_size") and not _chunks.is_empty():
+		_chunks[0]["start"] = 0.0
 
 
 ## The herd's brays and thuds, more of them as more donkeys fall, each with its own pitch.
@@ -227,6 +254,10 @@ func _build() -> void:
 	_picture.size = SIZE
 	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_picture)
+	_strip = TextureRect.new()
+	_strip.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_strip.visible = false
+	add_child(_strip)
 	var area := SIZE / PIXEL
 	_overlay = SubViewport.new()
 	_overlay.size = Vector2i(area)
@@ -239,18 +270,28 @@ func _build() -> void:
 	shown.size = SIZE
 	shown.stretch_mode = TextureRect.STRETCH_SCALE
 	add_child(shown)
-	_title = _label("DAY %d" % int(_ep["day"]), 32, Vector2(0, 74), area.x)
+	_title = _label("DAY %d" % int(_ep["day"]) if _ep.has("day") else String(_ep.get("title", "")), 32, Vector2(0, 74), area.x)
 	_caption = RichTextLabel.new()
 	_caption.bbcode_enabled = true
 	_caption.fit_content = true
 	_caption.scroll_active = false
 	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_caption.add_theme_font_override("normal_font", UiTheme._crisp(UiTheme.FONT))
-	_caption.add_theme_font_size_override("normal_font_size", 24)
+	var caption_size := int(_ep.get("caption_size", 24))
+	_caption.add_theme_font_size_override("normal_font_size", caption_size)
 	_caption.add_theme_color_override("default_color", CREAM)
 	_caption.add_theme_color_override("font_outline_color", INK)
 	_caption.add_theme_constant_override("outline_size", 4)
-	_caption.add_theme_constant_override("line_separation", -10)
+	_caption.add_theme_constant_override("line_separation", -roundi(caption_size * 0.42))
+	# The ads' bigger words are white in a thick black outline, to read over a cream wall as well as the sky.
+	if _ep.has("caption_size"):
+		_caption.add_theme_color_override("default_color", Color.WHITE)
+		_caption.add_theme_color_override("font_outline_color", Color.BLACK)
+		_caption.add_theme_constant_override("outline_size", 8)
+		_caption.add_theme_color_override("font_shadow_color", Color.BLACK)
+		_caption.add_theme_constant_override("shadow_offset_x", 0)
+		_caption.add_theme_constant_override("shadow_offset_y", 2)
+		_caption.add_theme_constant_override("shadow_outline_size", 8)
 	_caption.position = Vector2(14, 236)
 	_caption.size = Vector2(area.x - 28, 80)
 	_overlay.add_child(_caption)
@@ -381,7 +422,51 @@ func _pop_node(p: Dictionary) -> Control:
 				for at in [Vector2(36, 48), Vector2(54, 28), Vector2(72, 48)]:
 					_paw(node, at))
 			_light(_child_label(node, String(p.get("label", "")), 16, Vector2(0, 72), 108))
+		"bubble":
+			# A quote in a white speech bubble with black words, the way a comment is pasted over a video.
+			var width := area.x - 40.0
+			# Lines are broken by hand in the plan, because a label reports one line until it has been laid out.
+			var text := String(p["text"])
+			var l := _child_label(node, text, 24, Vector2(10, 10), width - 20.0)
+			l.add_theme_color_override("font_color", Color.BLACK)
+			l.add_theme_constant_override("line_spacing", -6)
+			var tall := (text.count("\n") + 1) * 26.0 + 18.0
+			node.size = Vector2(width, tall + 8)
+			node.draw.connect(func() -> void:
+				var box := Rect2(Vector2.ZERO, Vector2(width, tall))
+				node.draw_rect(box, Color.BLACK)
+				node.draw_rect(box.grow(-2), Color.WHITE)
+				for k in 8:
+					node.draw_rect(Rect2(Vector2(30 + k, tall - 2 + k), Vector2(10 - k, 1)), Color.BLACK)
+					node.draw_rect(Rect2(Vector2(32 + k, tall - 2 + k), Vector2(maxf(6 - k, 0), 1)), Color.WHITE))
+		"arrow":
+			# A word with a fat arrow under it, pointing down at something on the screen.
+			node.size = Vector2(160, 70)
+			_light(_child_label(node, String(p.get("label", "")), 24, Vector2(0, 0), 160))
+			node.draw.connect(func() -> void:
+				# Drawn twice: in ink a little larger, then in cream, so it has an outline like the words.
+				for layer in [[INK, 2.0], [CREAM, 0.0]]:
+					var g: float = layer[1]
+					node.draw_rect(Rect2(74 - g, 30 - g, 12 + 2 * g, 18 + g), layer[0])
+					for r in 14 + int(g):
+						node.draw_rect(Rect2(66 - g + r, 48 + r, 28 + 2 * g - 2 * r, 1), layer[0]))
+		"volcano":
+			# A volcano drawn in the game's pixels: a cone with a glowing crater and ash billowing up from it.
+			node.size = Vector2(140, 120)
+			node.add_child(_art(Vector2(70, 50), _draw_volcano))
+			_light(_child_label(node, String(p.get("label", "")), 16, Vector2(0, 102), 140))
+		"loaf":
+			# A Roman round loaf from above, scored into eight before baking; charred black as the buried loaves were.
+			node.size = Vector2(150, 112)
+			var loaf := TextureRect.new()
+			loaf.texture = _loaf_texture(23)
+			loaf.scale = Vector2(2, 2)
+			loaf.position = Vector2(75 - 24 * 2, 0)
+			node.add_child(loaf)
+			_light(_child_label(node, String(p.get("label", "")), 16, Vector2(0, 96), 150))
 	node.pivot_offset = node.size / 2.0
+	if p.has("y"):
+		middle.y = float(p["y"])
 	node.position = (middle - node.size / 2.0).round()
 	node.visible = false
 	_overlay.add_child(node)
@@ -400,6 +485,78 @@ func _child_label(parent: Control, text: String, size: int, at: Vector2, width: 
 	l.size = Vector2(width, size + 4)
 	parent.add_child(l)
 	return l
+
+
+## A filled circle in whole pixels, row by row.
+func _disc(node: Control, centre: Vector2, radius: float, colour: Color) -> void:
+	for dy in range(-int(radius), int(radius) + 1):
+		var half := floorf(sqrt(radius * radius - dy * dy))
+		node.draw_rect(Rect2(centre.x - half, centre.y + dy, half * 2.0 + 1.0, 1), colour)
+
+
+## A picture drawn in the game's own pixel size, twice the captions' pixels, by `paint` on a canvas of `size`.
+func _art(size: Vector2, paint: Callable) -> Control:
+	var art := Control.new()
+	art.size = size
+	art.scale = Vector2(2, 2)
+	art.draw.connect(func() -> void: paint.call(art))
+	return art
+
+
+func _draw_volcano(art: Control) -> void:
+	var puffs := [[Vector2(35, 15), 8.0], [Vector2(26, 10), 5.0], [Vector2(44, 8), 6.0], [Vector2(36, 5), 4.0]]
+	for puff in puffs:
+		_disc(art, puff[0], puff[1] + 1.0, INK)
+	for puff in puffs:
+		_disc(art, puff[0], puff[1], ASH)
+		_disc(art, puff[0] - Vector2(2, 2), roundf(puff[1] * 0.5), ASH_LIGHT)
+	# The cone widens from the crater down, its right side in shade.
+	for r in 24:
+		var half := roundf(6.0 + r * 0.65)
+		art.draw_rect(Rect2(35 - half - 1, 24 + r, half * 2 + 2, 1), INK)
+		art.draw_rect(Rect2(35 - half, 24 + r, half, 1), ROCK)
+		art.draw_rect(Rect2(35, 24 + r, half, 1), ROCK_DARK)
+	art.draw_rect(Rect2(28, 23, 14, 1), INK)
+	art.draw_rect(Rect2(29, 24, 12, 2), LAVA)
+	for streak in [[31, 7], [38, 11], [34, 4]]:
+		art.draw_rect(Rect2(streak[0], 25, 1, streak[1]), LAVA)
+	# A little town of red roofs at its foot, the town it buried.
+	for house in [[6, 7], [14, 5], [21, 6], [44, 6], [51, 5], [58, 7]]:
+		var x: int = house[0]
+		var tall: int = house[1]
+		art.draw_rect(Rect2(x - 1, 47 - tall, 8, tall + 1), INK)
+		art.draw_rect(Rect2(x, 48 - tall, 6, tall), WALL)
+		art.draw_rect(Rect2(x - 1, 46 - tall, 8, 2), ROOF)
+		art.draw_rect(Rect2(x + 2, 46 - tall + 4, 2, 2), INK)
+	art.draw_rect(Rect2(4, 48, 62, 1), INK)
+
+
+## A Roman round loaf seen from above, its eight wedges scored before baking and each risen into a bulge, charred dark
+## as the buried loaves were.
+func _loaf_texture(radius: int) -> ImageTexture:
+	var side := radius * 2 + 3
+	var img := Image.create(side, side, false, Image.FORMAT_RGBA8)
+	var middle := Vector2(radius + 1, radius + 1)
+	var tones := [CHAR_CUT, CHAR, CHAR_MID, CHAR_LIGHT, CHAR_HIGH]
+	for y in side:
+		for x in side:
+			var v := Vector2(x, y) - middle
+			var d := v.length()
+			if d > radius + 1.0:
+				continue
+			if d > radius:
+				img.set_pixel(x, y, INK)
+				continue
+			var off := fposmod(v.angle(), TAU / 8.0) - TAU / 16.0
+			var from_cut := d * sin(TAU / 16.0 - absf(off))
+			if from_cut < 0.6 and d > 2.5:
+				img.set_pixel(x, y, CHAR_CUT)
+				continue
+			# Each wedge is lit from the top left and falls away towards its cuts and the rim.
+			var light := 0.7 - 0.45 * pow(d / radius, 2.0) + 0.25 * v.normalized().dot(Vector2(-0.7, -0.7)) * d / radius
+			light -= 0.25 * clampf(1.0 - from_cut / 3.0, 0.0, 1.0)
+			img.set_pixel(x, y, tones[clampi(int(light * 5.0), 1, 4)])
+	return ImageTexture.create_from_image(img)
 
 
 ## A paw print pressed into clay: the pad with four toes above it.
@@ -539,7 +696,7 @@ func _start_segment(seg: Dictionary, t: float) -> void:
 	_sound.stop()
 	if seg.has("amb"):
 		_bed = String(seg["amb"])
-	if seg.get("commit", false) or not _ep.get("shot_sound", true):
+	if seg.get("commit", false) or seg.get("mute", false) or not _ep.get("shot_sound", true):
 		return
 	var wav := _shots_dir.path_join(String(seg["shot"])).path_join("f.wav")
 	if FileAccess.file_exists(wav):
@@ -549,12 +706,24 @@ func _start_segment(seg: Dictionary, t: float) -> void:
 
 func _draw_shot(seg: Dictionary, local: float) -> void:
 	var dir := _shots_dir.path_join(String(seg["shot"]))
-	var index := int(round((float(seg["from"]) + local) * FPS))
+	# A shot can be played faster than it was recorded, such as the farmhouse's stages going by in a moment.
+	var index := int(round((float(seg["from"]) + local * float(seg.get("speed", 1.0))) * FPS))
 	# A shot shorter than its part of the edit holds on its last frame.
 	while index > 0 and not FileAccess.file_exists(dir.path_join("f%08d.png" % index)):
 		index -= 1
 	var img := Image.load_from_file(dir.path_join("f%08d.png" % index))
-	if img:
+	var desk: bool = seg.get("desk", false) and _desktop != null
+	_strip.visible = desk
+	_picture.texture = _desktop if desk else _texture
+	if img and desk:
+		img.convert(Image.FORMAT_RGBA8)
+		# The strip's frames are sized as it ran; it sits centred along the bottom of the desktop, above its taskbar.
+		if _strip_texture == null:
+			_strip_texture = ImageTexture.create_from_image(img)
+			_strip.texture = _strip_texture
+			_strip.position = Vector2(roundf((SIZE.x - img.get_width()) / 2.0), SIZE.y - _taskbar - img.get_height())
+		_strip_texture.update(img)
+	elif img:
 		img.convert(Image.FORMAT_RGB8)
 		_texture.update(img)
 	var zoom := float(seg.get("zoom", 1.0))
@@ -567,7 +736,11 @@ func _draw_shot(seg: Dictionary, local: float) -> void:
 	_picture.position = at
 	var t := float(_frame) / FPS
 	var dim: Array = _ep.get("dim", [])
-	var dark := not dim.is_empty() and t >= _plan.cue(String(dim[0])) and t < _plan.cue(String(dim[1]))
+	var dark := false
+	# One stretch is given as a pair of cues, several as a list of pairs.
+	for pair in (dim if not dim.is_empty() and dim[0] is Array else [dim]):
+		if not pair.is_empty() and t >= _plan.cue(String(pair[0])) and t < _plan.cue(String(pair[1])):
+			dark = true
 	_picture.modulate = Color(0.42, 0.42, 0.46) if dark else Color.WHITE
 
 
@@ -598,7 +771,7 @@ func _draw_terminal(local: float) -> void:
 func _draw_overlay(t: float, committing: bool) -> void:
 	var end_at := _plan.cue(String(_ep["end"]))
 	var ending := t >= end_at
-	_title.visible = not committing and not ending
+	_title.visible = not committing and not ending and _title.text != ""
 	_fps_label.visible = _ep.has("flood") and not ending
 	var chunk := {}
 	for c in _chunks:
@@ -615,7 +788,8 @@ func _draw_overlay(t: float, committing: bool) -> void:
 			var text := String(chunk["words"][i]["text"])
 			if not text.ends_with("..."):
 				text = text.rstrip(".,")
-			parts.append("[color=#%s]%s[/color]" % [(GOLD if i == lit else CREAM).to_html(false), text])
+			var plain := Color.WHITE if _ep.has("caption_size") else CREAM
+			parts.append("[color=#%s]%s[/color]" % [(GOLD if i == lit else plain).to_html(false), text])
 		_caption.text = "[center]%s[/center]" % " ".join(parts)
 		var since := t - float(chunk["start"])
 		_caption.pivot_offset = _caption.size / 2.0
@@ -625,7 +799,7 @@ func _draw_overlay(t: float, committing: bool) -> void:
 	_logo.visible = ending
 	_scroll.visible = ending
 	_line.visible = ending
-	_site.visible = ending
+	_site.visible = ending and _ep.get("site", true)
 	if ending:
 		var local := t - end_at
 		_logo.modulate.a = clampf(local / 0.6, 0.0, 1.0)
@@ -669,9 +843,9 @@ func _draw_pop(p: Dictionary, t: float, committing: bool) -> void:
 		node.scale = Vector2.ONE * lerpf(2.4, 1.0, land)
 		node.modulate.a = land
 	else:
-		# Everything else pops up past its size and settles.
-		var grow := clampf(local / 0.16, 0.0, 1.0)
-		var settle := clampf((local - 0.16) / 0.1, 0.0, 1.0)
+		# Everything else pops up past its size and settles, except what is already there on the first frame.
+		var grow := clampf(local / 0.16, 0.0, 1.0) if start > 0.0 else 1.0
+		var settle := clampf((local - 0.16) / 0.1, 0.0, 1.0) if start > 0.0 else 1.0
 		node.scale = Vector2.ONE * (lerpf(0.0, 1.15, grow) if grow < 1.0 else lerpf(1.15, 1.0, settle))
 		node.modulate.a = 1.0
 	node.modulate.a *= clampf((stop - t) / 0.15, 0.0, 1.0)

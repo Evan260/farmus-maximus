@@ -42,6 +42,7 @@ NAMES = {
     "on_my_desktop": "ads/short_on_my_desktop/short_on_my_desktop.avi",
     "meet_the_staff": "ads/short_meet_the_staff/short_meet_the_staff.avi",
     "one_day": "ads/short_one_day/short_one_day.avi",
+    "did_you_know": "ads/short_did_you_know/short_did_you_know.avi",
     "play_store": "play_store_trailer/play_store_trailer.avi",
     # The App Store preview is kept as the frames Godot wrote rather than an .avi, so the one encode it is given is the
     # H.264 Apple takes; pixel art loses something to every encode it passes through.
@@ -97,6 +98,12 @@ SHOTS = {
     "staff_presser": (6, ["--maxed", "--zone=vineyard", "--hour=16.5", *HUD_OFF]),
     "staff_stablehand": (6, ["--maxed", "--zone=pasture", "--hour=10", *HUD_OFF]),
     "full_day": (22, ["--maxed", "--zone=home", "--hour=5", "--aurora=horizontal", *HUD_OFF]),
+    "bread_night": (7, ["--estate", "--zone=yard", "--hour=23.5", "--weather=sun", *HUD_OFF]),
+    "bread_cart": (8, ["--maxed", "--zone=home", "--hour=10", "--weather=sun", *HUD_OFF]),
+    "dyk_hoopoe": (7, ["--maxed", "--zone=home", "--hour=10", "--weather=sun", *HUD_OFF]),
+    "dyk_rainbow": (7, ["--maxed", "--zone=home", "--hour=11", "--weather=rain", *HUD_OFF]),
+    "dyk_bedtime": (9, ["--maxed", "--zone=home", "--hour=19.6", "--weather=sun", *HUD_OFF]),
+    "dyk_fox": (7, ["--maxed", "--zone=home", "--hour=20.9", "--weather=sun", *HUD_OFF]),
     # The dev log shorts' shots, made by tools/trailer/make_devlog.py.
     "dev_hills": (9, ["--maxed", "--zone=vineyard", "--hour=17.8", *HUD_OFF]),
     # Day 1 acts on the narrator's words, so it reads the narration's timings and is recorded again whenever it is voiced.
@@ -127,6 +134,7 @@ CUT_SHOTS = {
     "on_my_desktop": ["desk", "helper", "bakery", "pet", "endcard"],
     "meet_the_staff": ["staff_farmhand", "staff_beekeeper", "staff_presser", "staff_stablehand", "endcard"],
     "one_day": ["full_day", "endcard"],
+    "did_you_know": ["dyk_hoopoe", "dyk_rainbow", "dyk_bedtime", "dyk_fox", "dev_aurora", "endcard"],
     "play_store": ["estate", "rebuild", "plant", "market_ui", "bakery_ui", "vineyard", "timelapse", "inside",
                    "night", "endcard"],
     "app_store": ["estate", "rebuild", "plant", "market_ui", "bakery_ui", "vineyard", "timelapse", "night", "endcard"],
@@ -147,6 +155,8 @@ FORMATS = {
     # and the encode crops the two spare rows away. Nothing is ever resized by a fraction.
     "app_store": {"shots": WORK / "app_store_shots", "size": (1920, 888), "scale": 4, "flags": ["--phone"]},
 }
+# The cuts whose .mp4 is brought to a set loudness, in LUFS, rather than left as the edit mixed it.
+LOUDNESS = {"did_you_know": -16.0}
 # The cuts with a format of their own; every other cut is a short.
 CUT_FORMATS = {"trailer": "trailer", "website": "trailer", "play_store": "phone", "app_store": "app_store"}
 
@@ -199,6 +209,11 @@ def render(fmt, cut, start=0.0):
           fmt["size"])
     if start:
         print(f"ready: {out}")
+    elif cut in LOUDNESS:
+        import make_devlog
+        make_devlog.encode(out, out.with_suffix(".mp4"), LOUDNESS[cut])
+        out.unlink()
+        print(f"ready: {out.with_suffix('.mp4')}")
     elif out.suffix == ".avi":
         mp4_copy(out)
         print(f"ready: {out}")

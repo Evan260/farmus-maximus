@@ -19,6 +19,7 @@ const INK := Color(0.29, 0.18, 0.14)
 const SCROLL_TEXT_TOP := -1
 const SCROLL_TEXT_HEIGHT := 54
 const CREAM := Color(0.99, 0.95, 0.86)
+const BANNER_RED := Color(0.75, 0.16, 0.13)
 ## The trailer's cut list, told in order: the farm as it was left, then the farmhouse restored stage by stage to the
 ## grand estate. A shot plays from `from` seconds into its recording; a card is black with one line of text. `amb` is
 ## the ambience from then on: day, night or rain.
@@ -152,6 +153,23 @@ const ONE_DAY := [
 	{"shot": "full_day", "from": 17.14, "beats": 4, "caption": "goodnight", "caption_at": 0.0, "mute": true},
 	{"end": "endcard", "from": 1.0, "beats": 6},
 ]
+## Did you know: small things the estate really does, one to a shot, under a label that stays up the whole time.
+const DID_YOU_KNOW := [
+	{"shot": "dyk_hoopoe", "from": 1.6, "beats": 5, "zoom": 2.0, "centre": Vector2(552, 1500), "caption": "click this rare
+bird and
+it sings", "caption_at": 0.0, "amb": "day"},
+	{"shot": "dyk_rainbow", "from": 0.9, "beats": 5, "caption": "after the rain,
+sometimes
+a rainbow", "caption_at": 0.0, "amb": "rain", "amb_then": ["day", 0.9]},
+	{"shot": "dyk_bedtime", "from": 1.2, "beats": 5, "zoom": 2.0, "centre": Vector2(540, 1500), "caption": "at bedtime the
+dog and cat
+go inside", "caption_at": 0.0, "amb": "night"},
+	{"shot": "dyk_fox", "from": 1.2, "beats": 4, "zoom": 2.0, "centre": Vector2(540, 1600), "caption": "a fox sneaks by
+on dark nights", "caption_at": 0.0},
+	{"shot": "dev_aurora", "from": 5.4, "beats": 5, "caption": "and some nights
+look like this", "caption_at": 0.0},
+	{"end": "endcard", "from": 1.0, "beats": 3},
+]
 ## How each cut is laid out: its frame, how many screen pixels make one overlay pixel, its caption size, where its text
 ## and logo sit in overlay pixels, where the music starts, and optionally no music, louder ambience or the scroll's line.
 const CUTS := {
@@ -165,6 +183,7 @@ const CUTS := {
 	"cozy_sounds": {"edit": ASMR, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 24, "caption_y": 100, "logo_y": 150, "scroll_y": 262, "music_from": 0.0, "music": false, "ambience_db": 4.0},
 	"on_my_desktop": {"edit": DESKTOP, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 24, "caption_y": 100, "logo_y": 150, "scroll_y": 262, "music_from": 41.1},
 	"meet_the_staff": {"edit": STAFF, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 24, "caption_y": 100, "logo_y": 150, "scroll_y": 262, "music_from": 41.1},
+	"did_you_know": {"edit": DID_YOU_KNOW, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 32, "caption_y": 92, "banner": "DID YOU KNOW?", "banner_size": 24, "banner_y": 46, "logo_y": 150, "scroll_y": 262, "music_from": 41.1, "quick_end": true, "line": "slowsundaygames.com", "white_captions": true},
 	"one_day": {"edit": ONE_DAY, "size": Vector2i(1080, 1920), "pixel": 3, "caption_size": 24, "caption_y": 100, "logo_y": 150, "scroll_y": 262, "music_from": 0.0},
 }
 
@@ -190,6 +209,8 @@ var _caption: Label
 var _logo: TextureRect
 var _scroll: TextureRect
 var _line: Label
+## The label that stays at the top through every shot of a cut that has one, on its own plate.
+var _banner: Control
 var _music: AudioStreamPlayer
 var _sound: AudioStreamPlayer
 var _current := -1
@@ -291,6 +312,16 @@ func _build() -> void:
 	_caption.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_caption.add_theme_color_override("font_outline_color", INK)
 	_caption.add_theme_constant_override("outline_size", 3)
+	# White words in a thick black outline read over a cream wall and a night sky alike.
+	if _cut.get("white_captions", false):
+		_caption.add_theme_color_override("font_color", Color.WHITE)
+		_caption.add_theme_color_override("font_outline_color", Color.BLACK)
+		_caption.add_theme_constant_override("outline_size", 8)
+		_caption.add_theme_color_override("font_shadow_color", Color.BLACK)
+		_caption.add_theme_constant_override("shadow_offset_x", 0)
+		_caption.add_theme_constant_override("shadow_offset_y", 2)
+		_caption.add_theme_constant_override("shadow_outline_size", 8)
+		_caption.add_theme_constant_override("line_spacing", -int(_cut["caption_size"]) / 2 + 5)
 	_logo = TextureRect.new()
 	_logo.texture = load("res://tools/trailer/logo.png")
 	_logo.position = Vector2(roundf((area.x - _logo.texture.get_width()) / 2.0), float(_cut["logo_y"]))
@@ -302,6 +333,26 @@ func _build() -> void:
 	_line = _label(_scroll.position + Vector2(0, SCROLL_TEXT_TOP), _scroll.texture.get_width(), SCROLL_TEXT_HEIGHT)
 	_line.text = String(_cut.get("line", "Wishlist now on Steam"))
 	_line.add_theme_color_override("font_color", INK)
+	if _cut.has("banner"):
+		_banner = _banner_plate(String(_cut["banner"]), area.x)
+
+
+## A label in big cream letters on a red plate edged in ink, centred across the top.
+func _banner_plate(text: String, width: float) -> Control:
+	var font := UiTheme._crisp(UiTheme.FONT)
+	var size := int(_cut.get("banner_size", 24))
+	var plate := Control.new()
+	plate.size = Vector2(ceilf(font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x) + 20, size + 12)
+	plate.position = Vector2(roundf((width - plate.size.x) / 2.0), float(_cut["banner_y"]))
+	plate.draw.connect(func() -> void:
+		plate.draw_rect(Rect2(Vector2(0, plate.size.y), Vector2(plate.size.x, 2)), Color(INK, 0.4))
+		plate.draw_rect(Rect2(Vector2.ZERO, plate.size), INK)
+		plate.draw_rect(Rect2(Vector2(2, 2), plate.size - Vector2(4, 4)), BANNER_RED)
+		# Drawn from its baseline on whole pixels, so the pixel font stays sharp.
+		var x := floorf((plate.size.x - font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x) / 2.0)
+		plate.draw_string(font, Vector2(x, 6 + size - 3), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, CREAM))
+	_overlay.add_child(plate)
+	return plate
 
 
 func _label(at: Vector2, width: float, height: float, size := 16) -> Label:
@@ -340,6 +391,9 @@ func _process(_delta: float) -> void:
 	_music.volume_db = MUSIC_DB + linear_to_db(ending)
 	if seg.has("amb"):
 		_bed = String(seg["amb"])
+	# The rain can stop part way through a shot, and its sound with it.
+	if seg.has("amb_then") and local >= float(seg["amb_then"][1]):
+		_bed = String(seg["amb_then"][0])
 	for name in _beds:
 		_bed_gain[name] = move_toward(_bed_gain[name], 1.0 if name == _bed else 0.0, 1.0 / (AMBIENCE_BLEND * FPS))
 		_beds[name].volume_db = float(_cut.get("ambience_db", AMBIENCE_DB)) + linear_to_db(maxf(_bed_gain[name] * ending, 0.0001))
@@ -367,6 +421,8 @@ func _draw_segment(seg: Dictionary, local: float, length: float) -> void:
 	_logo.visible = is_end
 	_scroll.visible = is_end
 	_line.visible = is_end
+	if _banner:
+		_banner.visible = not is_end and not is_card
 	if is_card:
 		_card_text.text = String(seg["card"])
 		# The line fades in and out on the black, so cards never jump.
@@ -405,10 +461,11 @@ func _draw_segment(seg: Dictionary, local: float, length: float) -> void:
 		var appear := clampf((local - shown_at) / 0.4, 0.0, 1.0) if shown_at > 0.0 else 1.0
 		_caption.modulate.a = minf(appear, clampf((length - local) / 0.4, 0.0, 1.0))
 	if is_end:
-		# The logo settles in first, then the scroll unrolls beneath it.
-		_logo.modulate.a = clampf((local - 0.4) / 0.8, 0.0, 1.0)
+		# The logo settles in first, then the scroll unrolls beneath it; a short end card brings both in at once.
+		var quick: bool = _cut.get("quick_end", false)
+		_logo.modulate.a = clampf(local / 0.4, 0.0, 1.0) if quick else clampf((local - 0.4) / 0.8, 0.0, 1.0)
 		_logo.position.y = float(_cut["logo_y"]) + roundf(4.0 * (1.0 - _logo.modulate.a))
-		var s := clampf((local - 1.6) / 0.6, 0.0, 1.0)
+		var s := clampf((local - 0.3) / 0.4, 0.0, 1.0) if quick else clampf((local - 1.6) / 0.6, 0.0, 1.0)
 		_scroll.modulate.a = s
 		_line.modulate.a = s
 	# Sound from each shot fades in and out quickly at its cuts, so cuts never click.
